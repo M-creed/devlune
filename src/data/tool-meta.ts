@@ -39,30 +39,6 @@ export interface CategoryMeta {
 
 export const categories: CategoryMeta[] = [
   {
-    id: 'json',
-    name: 'JSON',
-    description: 'Format, validate, minify and explore JSON documents.',
-    icon: 'braces',
-  },
-  {
-    id: 'encoding',
-    name: 'Encoding',
-    description: 'Base64, URL, HTML entities and Unicode conversion.',
-    icon: 'binary',
-  },
-  {
-    id: 'generators',
-    name: 'Generators',
-    description: 'UUIDs, passwords, hashes, colours, timestamps and placeholder text.',
-    icon: 'wand',
-  },
-  {
-    id: 'regex',
-    name: 'Regex',
-    description: 'Test patterns, inspect matches and capture groups.',
-    icon: 'regex',
-  },
-  {
     id: 'database',
     name: 'Database',
     description: 'SQL formatting, query breakdown and MongoDB ObjectId decoding.',
@@ -85,6 +61,30 @@ export const categories: CategoryMeta[] = [
     name: 'Web & Network',
     description: 'URL parsing today; DNS, IP and TLS lookups once the backend ships.',
     icon: 'globe',
+  },
+  {
+    id: 'json',
+    name: 'JSON',
+    description: 'Format, validate, minify and explore JSON documents.',
+    icon: 'braces',
+  },
+  {
+    id: 'encoding',
+    name: 'Encoding',
+    description: 'Base64, URL, HTML entities and Unicode conversion.',
+    icon: 'binary',
+  },
+  {
+    id: 'generators',
+    name: 'Generators',
+    description: 'UUIDs, passwords, hashes, colours, timestamps and placeholder text.',
+    icon: 'wand',
+  },
+  {
+    id: 'regex',
+    name: 'Regex',
+    description: 'Test patterns, inspect matches and capture groups.',
+    icon: 'regex',
   },
 ];
 
