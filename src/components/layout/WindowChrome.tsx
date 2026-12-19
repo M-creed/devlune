@@ -17,7 +17,7 @@ export function WindowChrome() {
       : `devlune — ${path.replace(/^\//, '') || 'home'} — zsh`;
 
   return (
-    <div className="chrome">
+    <div className="chrome" dir="ltr">
       <div className="container-page chrome-in">
         <span className="chrome-dots" aria-hidden="true">
           <i />

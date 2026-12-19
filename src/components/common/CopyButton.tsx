@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { useI18n } from '../../i18n';
 
 async function writeToClipboard(text: string): Promise<boolean> {
   try {
@@ -28,7 +29,7 @@ async function writeToClipboard(text: string): Promise<boolean> {
 
 export function CopyButton({
   value,
-  label = 'Copy',
+  label,
   disabled,
   className = '',
   compact,
@@ -39,6 +40,8 @@ export function CopyButton({
   className?: string;
   compact?: boolean;
 }) {
+  const { t } = useI18n();
+  const text = label ?? t.common.copy;
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const timer = useRef<number | null>(null);
 
@@ -61,8 +64,8 @@ export function CopyButton({
       onClick={onClick}
       disabled={disabled || !value}
       className={`btn btn-sm ${compact ? 'btn-icon' : ''} ${className}`}
-      aria-label={label}
-      title={label}
+      aria-label={text}
+      title={text}
     >
       {state === 'copied' ? (
         <Check size={14} className="text-ok" />
@@ -70,7 +73,9 @@ export function CopyButton({
         <Copy size={14} className={state === 'failed' ? 'text-danger' : ''} />
       )}
       {!compact && (
-        <span>{state === 'copied' ? 'Copied' : state === 'failed' ? 'Failed' : label}</span>
+        <span>
+          {state === 'copied' ? t.common.copied : state === 'failed' ? t.common.copyFailed : text}
+        </span>
       )}
     </button>
   );

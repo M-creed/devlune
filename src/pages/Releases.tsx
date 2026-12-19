@@ -3,29 +3,15 @@ import { ExternalLink, RefreshCw, Tag } from 'lucide-react';
 import { site } from '../config/site';
 import { useSeo } from '../lib/seo';
 import { useApiCall } from '../features/web-tools/network-ui';
-import { renderMarkdown } from '../lib/markdown';
-
-interface ReleaseEntry {
-  tag: string;
-  name: string | null;
-  publishedAt: string | null;
-  url: string;
-  prerelease: boolean;
-  draft: boolean;
-  notes: string;
-}
-
-function formatDate(value: string | null): string {
-  if (!value) return 'unpublished';
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? value : date.toISOString().slice(0, 10);
-}
+import { useI18n } from '../i18n';
+import { ReleaseCard } from '../components/common/ReleaseCard';
+import type { ReleaseEntry } from '../lib/releases';
 
 export function ReleasesPage() {
+  const { t } = useI18n();
   useSeo({
-    title: 'Releases',
-    description:
-      'Every published DevLune version, loaded live from GitHub, with the release notes for each tag.',
+    title: t.releasesPage.seoTitle,
+    description: t.releasesPage.seoDescription,
     path: '/releases',
   });
 
@@ -48,16 +34,13 @@ export function ReleasesPage() {
     <div className="container-page py-8 sm:py-10">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-2xl">
-          <p className="font-mono text-[0.7rem] text-muted">releases</p>
-          <h1 className="mt-2 h-page">Versions</h1>
-          <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">
-            Every published version, read live from the repository's GitHub releases. The notes
-            below are the release notes themselves, not a summary written for this page.
-          </p>
+          <p className="font-mono text-[0.7rem] text-muted">{t.releasesPage.kicker}</p>
+          <h1 className="mt-2 h-page">{t.releasesPage.title}</h1>
+          <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">{t.releasesPage.intro}</p>
         </div>
         <a href={site.releases} target="_blank" rel="noreferrer noopener" className="btn">
           <ExternalLink size={15} />
-          Open on GitHub
+          {t.releasesPage.openOnGitHub}
         </a>
       </div>
 
@@ -66,7 +49,7 @@ export function ReleasesPage() {
           <div className="space-y-3" role="status">
             <div className="flex items-center gap-2 font-mono text-[0.72rem] text-muted">
               <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-line border-t-brand" />
-              loading versions from GitHub...
+              {t.releasesPage.loading}
             </div>
             {[0, 1].map((row) => (
               <div key={row} className="card-c">
@@ -82,13 +65,13 @@ export function ReleasesPage() {
           <div className="card-c">
             <h2 className="h-section flex items-center gap-2">
               <Tag size={15} className="text-warn" />
-              Could not load the versions
+              {t.releasesPage.couldNotLoadTitle}
             </h2>
             <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">{error}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" className="btn btn-sm" onClick={load}>
                 <RefreshCw size={14} />
-                Try again
+                {t.releasesPage.tryAgain}
               </button>
               <a
                 href={site.releases}
@@ -97,7 +80,7 @@ export function ReleasesPage() {
                 className="btn btn-sm"
               >
                 <ExternalLink size={14} />
-                View on GitHub
+                {t.releasesPage.viewOnGitHub}
               </a>
             </div>
           </div>
@@ -107,16 +90,15 @@ export function ReleasesPage() {
           <div className="card-c">
             <h2 className="h-section flex items-center gap-2">
               <Tag size={15} className="text-muted" />
-              No releases yet
+              {t.releasesPage.noReleasesTitle}
             </h2>
             <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">
-              The repository has no published releases at the moment. Tags appear here as soon as a
-              release is published on GitHub.
+              {t.releasesPage.noReleasesBody}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" className="btn btn-sm" onClick={load}>
                 <RefreshCw size={14} />
-                Check again
+                {t.releasesPage.checkAgain}
               </button>
               <a
                 href={site.releases}
@@ -125,7 +107,7 @@ export function ReleasesPage() {
                 className="btn btn-sm"
               >
                 <ExternalLink size={14} />
-                View on GitHub
+                {t.releasesPage.viewOnGitHub}
               </a>
             </div>
           </div>
@@ -134,42 +116,16 @@ export function ReleasesPage() {
         {!loading && !error && releases.length > 0 ? (
           <div className="space-y-4">
             {releases.map((release, index) => (
-              <article key={release.tag} className="card-c" aria-labelledby={`rel-${release.tag}`}>
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h2 id={`rel-${release.tag}`} className="font-mono text-[0.95rem] font-semibold">
-                    {release.tag}
-                  </h2>
-                  {release.name && release.name !== release.tag ? (
-                    <span className="text-[0.85rem] text-fg-soft">{release.name}</span>
-                  ) : null}
-                  <span className="font-mono text-[0.7rem] text-muted">
-                    {formatDate(release.publishedAt)}
-                  </span>
-                  {index === 0 ? <span className="badge badge-ok">latest</span> : null}
-                  {release.prerelease ? (
-                    <span className="badge badge-warn">pre-release</span>
-                  ) : null}
-                  <a
-                    href={release.url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="ml-auto font-mono text-[0.7rem] text-brand hover:underline"
-                  >
-                    GitHub release →
-                  </a>
-                </div>
-                {release.notes ? (
-                  <div className="mt-3 text-[0.78rem] leading-relaxed text-fg-soft">
-                    {renderMarkdown(release.notes)}
-                  </div>
-                ) : (
-                  <p className="mt-2 text-[0.8rem] text-muted">This release has no notes.</p>
-                )}
-              </article>
+              <ReleaseCard
+                key={release.tag}
+                release={release}
+                latest={index === 0}
+                anchor={`rel-${release.tag}`}
+              />
             ))}
             {meta ? (
               <p className="font-mono text-[0.68rem] text-muted">
-                loaded from {meta.source} · {meta.durationMs} ms · cached for a few minutes
+                {t.releasesPage.loadedFrom(meta.source, meta.durationMs)}
               </p>
             ) : null}
           </div>

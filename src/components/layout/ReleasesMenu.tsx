@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Tag } from 'lucide-react';
 import type { ApiCallState } from '../../features/web-tools/network-ui';
+import { useI18n } from '../../i18n';
 
 export interface ReleaseSummary {
   tag: string;
@@ -33,9 +34,10 @@ function VersionRow({
   onNavigate: () => void;
   className?: string;
 }) {
+  const { t } = useI18n();
   return (
     <Link
-      to={`/releases#rel-${release.tag}`}
+      to={`/releases/${release.tag}`}
       role="menuitem"
       onClick={onNavigate}
       className={className}
@@ -44,10 +46,10 @@ function VersionRow({
         <span className="font-mono text-[0.8rem] text-fg">{release.tag}</span>
         {latest ? (
           <span className="badge badge-ok px-1.5 py-0 font-mono text-[0.6rem] uppercase tracking-wider">
-            latest
+            {t.releasesMenu.latest}
           </span>
         ) : null}
-        <span className="ml-auto font-mono text-[0.65rem] text-muted">
+        <span className="ms-auto font-mono text-[0.65rem] text-muted">
           {formatDate(release.publishedAt)}
         </span>
       </span>
@@ -56,21 +58,23 @@ function VersionRow({
 }
 
 function LoadingRow() {
+  const { t } = useI18n();
   return (
     <p
       role="status"
       className="flex items-center gap-2 px-2.5 py-2 font-mono text-[0.72rem] text-muted"
     >
       <span className="h-3 w-3 animate-spin rounded-full border-2 border-line border-t-brand" />
-      loading versions…
+      {t.releasesMenu.loading}
     </p>
   );
 }
 
 function ErrorRow() {
+  const { t } = useI18n();
   return (
     <p className="px-2.5 py-2 text-[0.76rem] leading-relaxed text-muted">
-      Could not load versions. All versions still works.
+      {t.releasesMenu.loadError}
     </p>
   );
 }
@@ -86,6 +90,7 @@ export function ReleasesMenu({
   releases: ReleasesState;
   onOpen: () => void;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -152,11 +157,11 @@ export function ReleasesMenu({
         aria-expanded={open}
         aria-controls="releases-menu"
         aria-haspopup="true"
-        aria-label="Releases"
+        aria-label={t.nav.releases}
         className="btn btn-ghost h-9 items-center gap-1.5 px-2.5 text-[0.8rem] text-muted hover:text-fg"
       >
         <Tag size={15} />
-        Releases
+        {t.nav.releases}
         <ChevronDown
           size={13}
           className={`transition-transform ${open ? 'rotate-180' : ''}`}
@@ -169,9 +174,9 @@ export function ReleasesMenu({
           id="releases-menu"
           ref={menuRef}
           role="menu"
-          aria-label="Releases"
+          aria-label={t.nav.releases}
           onKeyDown={onMenuKeyDown}
-          className="absolute right-0 z-50 mt-1.5 w-64 rounded-xl border border-line bg-surface p-1.5 shadow-lg"
+          className="absolute end-0 z-50 mt-1.5 w-64 rounded-xl border border-line bg-surface p-1.5 shadow-lg"
         >
           <Link
             role="menuitem"
@@ -180,7 +185,7 @@ export function ReleasesMenu({
             className={menuItemClass}
           >
             <Tag size={14} className="text-muted" />
-            All versions
+            {t.releasesMenu.allVersions}
           </Link>
           <div className="my-1 h-px bg-line" />
           {releases.loading ? <LoadingRow /> : null}
@@ -212,6 +217,7 @@ export function ReleasesMenuMobile({
   onOpen: () => void;
   onNavigate: () => void;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const versions = releases.data?.releases ?? [];
 
@@ -227,21 +233,21 @@ export function ReleasesMenuMobile({
         }}
         className="flex w-full items-center gap-2 rounded-lg px-2 py-2.5 text-sm text-fg-soft hover:bg-surface-2"
       >
-        <Tag size={15} /> Releases
+        <Tag size={15} /> {t.nav.releases}
         <ChevronDown
           size={14}
-          className={`ml-auto transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`ms-auto transition-transform ${open ? 'rotate-180' : ''}`}
           aria-hidden="true"
         />
       </button>
       {open ? (
-        <div id="mobile-releases" className="ml-4 border-l border-line pl-2">
+        <div id="mobile-releases" className="ms-4 border-s border-line ps-2">
           <Link
             to="/releases"
             onClick={onNavigate}
             className="flex items-center gap-2 rounded-lg px-2 py-2 text-[0.82rem] text-fg-soft hover:bg-surface-2"
           >
-            All versions
+            {t.releasesMenu.allVersions}
           </Link>
           {releases.loading ? <LoadingRow /> : null}
           {!releases.loading && releases.error ? <ErrorRow /> : null}

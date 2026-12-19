@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 import { site } from '../config/site';
 import { useSeo } from '../lib/seo';
+import { EnglishOnlyNotice } from '../components/common/EnglishOnlyNotice';
 
 const mit = `MIT License
 
@@ -53,9 +54,10 @@ export function LicensePage() {
 
   return (
     <div className="container-page py-8 sm:py-10">
-      <div className="max-w-3xl">
+      <div className="max-w-3xl" dir="ltr">
         <p className="font-mono text-[0.7rem] text-muted">license</p>
         <h1 className="mt-2 h-page">MIT License</h1>
+        <EnglishOnlyNotice />
         <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">
           DevLune is open source under the MIT licence. It is one of the most permissive licences
           available: you can use the code for almost anything, including commercial work, as long as

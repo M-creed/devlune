@@ -824,3 +824,41 @@
     border-bottom: 1px solid var(--line);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Languages
+   The interface is published in English, Arabic and Simplified Chinese. The
+   html element carries lang and dir, so text alignment and logical spacing
+   follow the language on their own; these are the few things that do not.
+   --------------------------------------------------------------------------- */
+
+/* An arrow that points "forward" has to point the other way in Arabic. */
+[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Arabic sits better with a little more line height, and needs a font that
+   prefers its own glyph shapes before the Latin fallbacks. */
+html[lang='ar'] {
+  --font-sans:
+    'Noto Sans Arabic', 'Segoe UI', Tahoma, ui-sans-serif, system-ui, -apple-system,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+html[lang='ar'] body {
+  line-height: 1.75;
+}
+
+/* Chinese: the browser picks the right CJK face; keep the Latin stack for code. */
+html[lang='zh-Hans'] {
+  --font-sans:
+    'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+}
+
+/* Uppercase tracking on small labels looks broken with Arabic letters. */
+html[lang='ar'] .font-mono.uppercase,
+html[lang='ar'] .uppercase {
+  letter-spacing: 0;
+  text-transform: none;
+}

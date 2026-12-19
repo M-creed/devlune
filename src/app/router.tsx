@@ -11,6 +11,7 @@ import { ContactPage } from '../pages/Contact';
 import { GuidePage } from '../pages/Guide';
 import { ChangelogPage } from '../pages/Changelog';
 import { ReleasesPage } from '../pages/Releases';
+import { ReleaseVersionPage } from '../pages/ReleaseVersion';
 import { LicensePage } from '../pages/License';
 import { NotFoundPage } from '../pages/NotFound';
 
@@ -30,6 +31,7 @@ export const router = createBrowserRouter([
       { path: 'guide', element: <GuidePage /> },
       { path: 'changelog', element: <ChangelogPage /> },
       { path: 'releases', element: <ReleasesPage /> },
+      { path: 'releases/:tag', element: <ReleaseVersionPage /> },
       { path: 'license', element: <LicensePage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

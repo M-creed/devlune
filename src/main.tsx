@@ -4,6 +4,7 @@ import { RouterProvider } from 'react-router-dom';
 import { router } from './app/router';
 import { ThemeProvider } from './hooks/useTheme';
 import { PreferencesProvider } from './hooks/usePreferences';
+import { I18nProvider } from './i18n';
 import { ToastProvider } from './hooks/useToast';
 import './styles/index.css';
 
@@ -13,11 +14,13 @@ if (!container) throw new Error('Root element not found');
 createRoot(container).render(
   <StrictMode>
     <ThemeProvider>
-      <PreferencesProvider>
-        <ToastProvider>
-          <RouterProvider router={router} />
-        </ToastProvider>
-      </PreferencesProvider>
+      <I18nProvider>
+        <PreferencesProvider>
+          <ToastProvider>
+            <RouterProvider router={router} />
+          </ToastProvider>
+        </PreferencesProvider>
+      </I18nProvider>
     </ThemeProvider>
   </StrictMode>,
 );

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useI18n } from '../../i18n';
 import { Info, TriangleAlert } from 'lucide-react';
 
 export function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -16,8 +17,8 @@ export function PanelHeader({ title, actions }: { title: string; actions?: React
 
 export function Output({
   value,
-  empty = 'Output appears here.',
-  label = 'Output',
+  empty,
+  label,
   actions,
 }: {
   value: string;
@@ -25,18 +26,25 @@ export function Output({
   label?: string;
   actions?: ReactNode;
 }) {
+  const { t } = useI18n();
+  const resolvedLabel = label ?? t.common.output;
+  const resolvedEmpty = empty ?? t.common.outputEmpty;
   return (
     <div>
       <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted">{label}</span>
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+          {resolvedLabel}
+        </span>
         {actions}
       </div>
       {value ? (
-        <pre className="tool-output scrollbar-thin" tabIndex={0} aria-label={label}>
+        <pre className="tool-output scrollbar-thin" tabIndex={0} aria-label={resolvedLabel}>
           {value}
         </pre>
       ) : (
-        <div className="tool-output flex items-center justify-center text-muted">{empty}</div>
+        <div className="tool-output flex items-center justify-center text-muted">
+          {resolvedEmpty}
+        </div>
       )}
     </div>
   );

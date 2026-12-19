@@ -1,5 +1,6 @@
 import { site } from '../config/site';
 import { useSeo } from '../lib/seo';
+import { EnglishOnlyNotice } from '../components/common/EnglishOnlyNotice';
 
 export function TermsPage() {
   useSeo({
@@ -11,8 +12,9 @@ export function TermsPage() {
 
   return (
     <div className="container-page py-10 sm:py-14">
-      <div className="prose-page mx-auto max-w-3xl">
+      <div className="prose-page mx-auto max-w-3xl" dir="ltr">
         <h1 className="h-page">Terms of use</h1>
+        <EnglishOnlyNotice />
         <p className="mt-2 text-sm text-muted">Last updated: 19 December 2026</p>
 
         <h2>Using DevLune</h2>

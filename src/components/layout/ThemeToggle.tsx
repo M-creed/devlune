@@ -2,17 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Monitor, Moon, Sun } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
 import type { ThemePreference } from '../../hooks/useTheme';
-
-const options: { value: ThemePreference; label: string; icon: typeof Sun }[] = [
-  { value: 'light', label: 'Light', icon: Sun },
-  { value: 'dark', label: 'Dark', icon: Moon },
-  { value: 'system', label: 'System', icon: Monitor },
-];
+import { useI18n } from '../../i18n';
 
 export function ThemeToggle() {
+  const { t } = useI18n();
   const { preference, resolved, setPreference } = useTheme();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+
+  const options: { value: ThemePreference; label: string; icon: typeof Sun }[] = [
+    { value: 'light', label: t.theme.light, icon: Sun },
+    { value: 'dark', label: t.theme.dark, icon: Moon },
+    { value: 'system', label: t.theme.system, icon: Monitor },
+  ];
 
   useEffect(() => {
     if (!open) return;
@@ -39,7 +41,7 @@ export function ThemeToggle() {
         className="btn btn-icon btn-ghost"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Change theme"
+        aria-label={t.a11y.changeTheme}
         onClick={() => setOpen((value) => !value)}
       >
         <Icon size={17} />
@@ -47,7 +49,7 @@ export function ThemeToggle() {
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 top-11 z-50 w-40 overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-lg"
+          className="absolute end-0 top-11 z-50 w-40 overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-lg"
         >
           {options.map((option) => {
             const OptionIcon = option.icon;
@@ -57,7 +59,7 @@ export function ThemeToggle() {
                 role="menuitemradio"
                 aria-checked={preference === option.value}
                 type="button"
-                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm text-fg hover:bg-surface-2"
+                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-start text-sm text-fg hover:bg-surface-2"
                 onClick={() => {
                   setPreference(option.value);
                   setOpen(false);

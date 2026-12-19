@@ -1,27 +1,22 @@
 import { Link } from 'react-router-dom';
 import { site } from '../config/site';
-import { releases, sectionLabels } from '../data/releases';
+import { releases } from '../data/releases';
 import { renderInline } from '../lib/markdown';
 import { useSeo } from '../lib/seo';
+import { useI18n } from '../i18n';
 
 export function ChangelogPage() {
-  useSeo({
-    title: 'Changelog',
-    description:
-      'Every DevLune release with what changed, what was fixed and what is still missing. The same notes that ship with each GitHub release.',
-    path: '/changelog',
-  });
+  const { t } = useI18n();
+  const c = t.changelogPage;
+
+  useSeo({ title: c.seoTitle, description: c.seoDescription, path: '/changelog' });
 
   return (
     <div className="container-page py-8 sm:py-10">
       <div className="max-w-2xl">
-        <p className="font-mono text-[0.7rem] text-muted">changelog</p>
-        <h1 className="mt-2 h-page">What changed</h1>
-        <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">
-          Every release, with what was added and what is still missing. These are the same notes
-          that ship with the GitHub release for each version, generated from one source so the site
-          and the repository cannot drift apart.
-        </p>
+        <p className="font-mono text-[0.7rem] text-muted">{c.kicker}</p>
+        <h1 className="mt-2 h-page">{c.title}</h1>
+        <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">{c.intro}</p>
       </div>
 
       <div className="mt-8 max-w-3xl space-y-4">
@@ -43,55 +38,57 @@ export function ChangelogPage() {
                 href={`${site.github}/releases/tag/v${release.version}`}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="ml-auto font-mono text-[0.7rem] text-brand hover:underline"
+                className="ms-auto font-mono text-[0.7rem] text-brand hover:underline"
               >
-                GitHub release →
+                {c.githubRelease}
               </a>
             </div>
-            {release.title ? (
-              <p className="mt-2 text-[0.9rem] font-semibold text-fg">{release.title}</p>
-            ) : null}
-            <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">
-              {renderInline(release.summary)}
-            </p>
+            <div dir="ltr">
+              {release.title ? (
+                <p className="mt-2 text-[0.9rem] font-semibold text-fg">{release.title}</p>
+              ) : null}
+              <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">
+                {renderInline(release.summary)}
+              </p>
 
-            <div className="mt-3 space-y-3">
-              {release.sections.map((section) => (
-                <section key={section.type}>
-                  <h3 className="h-sub mb-1.5">{sectionLabels[section.type]}</h3>
-                  <ul className="space-y-1.5">
-                    {section.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex gap-2 text-[0.85rem] leading-relaxed text-muted"
-                      >
-                        <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-line-strong" />
-                        <span>{renderInline(item)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
+              <div className="mt-3 space-y-3">
+                {release.sections.map((section) => (
+                  <section key={section.type}>
+                    <h3 className="h-sub mb-1.5">{c.sections[section.type]}</h3>
+                    <ul className="space-y-1.5">
+                      {section.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex gap-2 text-[0.85rem] leading-relaxed text-muted"
+                        >
+                          <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-line-strong" />
+                          <span>{renderInline(item)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
             </div>
           </article>
         ))}
       </div>
 
       <p className="mt-6 text-[0.82rem] text-muted">
-        Following the project? Watch the{' '}
+        {c.following}{' '}
         <a
           href={site.github}
           target="_blank"
           rel="noreferrer noopener"
           className="text-brand hover:underline"
         >
-          repository
+          {c.followingRepository}
         </a>{' '}
-        for releases, or read the{' '}
+        {c.followingMiddle}{' '}
         <Link to="/guide" className="text-brand hover:underline">
-          guide
+          {c.followingGuide}
         </Link>{' '}
-        to see what the tools do.
+        {c.followingEnd}
       </p>
     </div>
   );

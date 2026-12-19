@@ -8,6 +8,7 @@ export const STORAGE_KEYS = {
   theme: 'devlune.theme',
   favorites: 'devlune.favorites',
   recent: 'devlune.recent',
+  language: 'devlune.language',
 } as const;
 
 export function readString(key: string): string | null {

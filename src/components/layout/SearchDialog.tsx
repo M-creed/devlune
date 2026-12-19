@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { useI18n } from '../../i18n';
 import { ToolSearch } from '../common/ToolSearch';
 
 export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useI18n();
+
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -28,28 +31,25 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Search tools"
+        aria-label={t.search.dialogTitle}
         className="w-full max-w-xl rounded-2xl border border-line bg-surface p-3 shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-2 flex items-center justify-between px-1">
           <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Search tools
+            {t.search.dialogTitle}
           </span>
           <button
             type="button"
             className="btn btn-icon btn-ghost btn-sm"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label={t.search.close}
           >
             <X size={15} />
           </button>
         </div>
         <ToolSearch autoFocus onNavigate={onClose} />
-        <p className="hint mt-2 px-1">
-          Use the arrow keys to move through results and Enter to open a tool. Press Escape to
-          close.
-        </p>
+        <p className="hint mt-2 px-1">{t.search.hint}</p>
       </div>
     </div>
   );
