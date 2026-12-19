@@ -7,7 +7,7 @@
  * from.
  */
 import { isIP } from 'node:net';
-import type { ApiRequest, ApiResponse } from './_lib/http';
+import type { ApiRequest, ApiResponse } from './_lib/http.js';
 import {
   clientAddress,
   elapsedSince,
@@ -16,8 +16,8 @@ import {
   queryParam,
   sendError,
   sendOk,
-} from './_lib/http';
-import { allowRequest, GuardError, isBlockedAddress } from './_lib/net';
+} from './_lib/http.js';
+import { allowRequest, GuardError, isBlockedAddress } from './_lib/net.js';
 
 interface IpReport {
   ip: string;

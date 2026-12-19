@@ -8,7 +8,7 @@
  */
 import { checkServerIdentity, connect } from 'node:tls';
 import type { DetailedPeerCertificate, TLSSocket } from 'node:tls';
-import type { ApiRequest, ApiResponse } from './_lib/http';
+import type { ApiRequest, ApiResponse } from './_lib/http.js';
 import {
   clientAddress,
   elapsedSince,
@@ -17,8 +17,8 @@ import {
   queryParam,
   sendError,
   sendOk,
-} from './_lib/http';
-import { allowRequest, GuardError, normalizeHostname, resolvePublicHost } from './_lib/net';
+} from './_lib/http.js';
+import { allowRequest, GuardError, normalizeHostname, resolvePublicHost } from './_lib/net.js';
 
 export interface ChainEntry {
   subject: string;

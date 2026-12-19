@@ -5,7 +5,7 @@
  * arbitrary DNS queries themselves. Google's resolver is tried first, then
  * Cloudflare's; `meta.source` names the one that answered.
  */
-import type { ApiRequest, ApiResponse } from './_lib/http';
+import type { ApiRequest, ApiResponse } from './_lib/http.js';
 import {
   clientAddress,
   elapsedSince,
@@ -14,8 +14,8 @@ import {
   queryParam,
   sendError,
   sendOk,
-} from './_lib/http';
-import { allowRequest, GuardError, normalizeHostname } from './_lib/net';
+} from './_lib/http.js';
+import { allowRequest, GuardError, normalizeHostname } from './_lib/net.js';
 
 export const DNS_TYPES = [
   'A',

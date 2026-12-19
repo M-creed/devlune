@@ -6,7 +6,7 @@
  * no credentials in the URL, no loopback or private addresses, at most three
  * redirects with each destination validated, and a hard timeout.
  */
-import type { ApiRequest, ApiResponse } from './_lib/http';
+import type { ApiRequest, ApiResponse } from './_lib/http.js';
 import {
   clientAddress,
   elapsedSince,
@@ -15,8 +15,8 @@ import {
   queryParam,
   sendError,
   sendOk,
-} from './_lib/http';
-import { allowRequest, fetchHeaders, GuardError, parseTargetUrl } from './_lib/net';
+} from './_lib/http.js';
+import { allowRequest, fetchHeaders, GuardError, parseTargetUrl } from './_lib/net.js';
 
 /** Headers worth calling out, in the order the UI shows them. */
 export const SECURITY_HEADERS = [

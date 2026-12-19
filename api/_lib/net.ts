@@ -16,7 +16,7 @@ import { lookup } from 'node:dns/promises';
 import { request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import { domainToASCII } from 'node:url';
-import type { ErrorCode } from './http';
+import type { ErrorCode } from './http.js';
 
 export class GuardError extends Error {
   readonly code: ErrorCode;

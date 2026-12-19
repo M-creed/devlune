@@ -7,9 +7,9 @@
  * answer is cached at the edge for a few minutes, which also keeps us well
  * inside GitHub's unauthenticated rate limit.
  */
-import type { ApiRequest, ApiResponse } from './_lib/http';
-import { clientAddress, elapsedSince, methodNotAllowed, nowIso, sendError } from './_lib/http';
-import { allowRequest } from './_lib/net';
+import type { ApiRequest, ApiResponse } from './_lib/http.js';
+import { clientAddress, elapsedSince, methodNotAllowed, nowIso, sendError } from './_lib/http.js';
+import { allowRequest } from './_lib/net.js';
 
 const REPO = 'M-creed/devlune';
 

@@ -6,7 +6,7 @@
  * request headers Vercel sets.
  */
 import { isIP } from 'node:net';
-import type { ApiRequest, ApiResponse } from './_lib/http';
+import type { ApiRequest, ApiResponse } from './_lib/http.js';
 import {
   clientAddress,
   elapsedSince,
@@ -14,8 +14,8 @@ import {
   nowIso,
   sendError,
   sendOk,
-} from './_lib/http';
-import { allowRequest } from './_lib/net';
+} from './_lib/http.js';
+import { allowRequest } from './_lib/net.js';
 
 export default function handler(req: ApiRequest, res: ApiResponse): void {
   const startedAt = performance.now();
