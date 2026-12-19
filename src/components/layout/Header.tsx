@@ -12,6 +12,7 @@ const navItems = [
   { to: '/', label: 'Home' },
   { to: '/tools', label: 'Tools' },
   { to: '/categories', label: 'Categories' },
+  { to: '/guide', label: 'Guide' },
   { to: '/about', label: 'About' },
 ];
 

@@ -32,14 +32,16 @@ export function Footer() {
             <h4>Product</h4>
             <Link to="/tools">All tools</Link>
             <Link to="/categories">Categories</Link>
+            <Link to="/guide">Guide</Link>
+            <Link to="/changelog">Changelog</Link>
             <Link to="/about">About</Link>
-            <Link to="/contact">Contact</Link>
           </div>
 
           <div>
             <h4>Legal</h4>
             <Link to="/privacy">Privacy policy</Link>
             <Link to="/terms">Terms of use</Link>
+            <Link to="/license">License</Link>
             <a href={site.githubIssues} target="_blank" rel="noreferrer noopener">
               Feedback
             </a>

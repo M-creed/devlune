@@ -8,6 +8,9 @@ import { AboutPage } from '../pages/About';
 import { PrivacyPage } from '../pages/Privacy';
 import { TermsPage } from '../pages/Terms';
 import { ContactPage } from '../pages/Contact';
+import { GuidePage } from '../pages/Guide';
+import { ChangelogPage } from '../pages/Changelog';
+import { LicensePage } from '../pages/License';
 import { NotFoundPage } from '../pages/NotFound';
 
 export const router = createBrowserRouter([
@@ -23,6 +26,9 @@ export const router = createBrowserRouter([
       { path: 'privacy', element: <PrivacyPage /> },
       { path: 'terms', element: <TermsPage /> },
       { path: 'contact', element: <ContactPage /> },
+      { path: 'guide', element: <GuidePage /> },
+      { path: 'changelog', element: <ChangelogPage /> },
+      { path: 'license', element: <LicensePage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

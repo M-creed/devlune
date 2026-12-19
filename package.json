@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "npm run sitemap && npm run sizes && tsc --noEmit && vite build",
+    "build": "npm run sitemap && npm run sizes && npm run changelog && tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "sitemap": "tsx scripts/generate-sitemap.ts",
-    "sizes": "tsx scripts/measure-tool-sizes.ts"
+    "sizes": "tsx scripts/measure-tool-sizes.ts",
+    "changelog": "tsx scripts/generate-changelog.ts"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",

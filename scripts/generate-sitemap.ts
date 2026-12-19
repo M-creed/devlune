@@ -10,7 +10,18 @@ import { availableTools } from '../src/data/tool-meta';
 const baseUrl = (process.env.VITE_SITE_URL ?? 'https://devlune.vercel.app').replace(/\/+$/, '');
 const today = new Date().toISOString().slice(0, 10);
 
-const staticPaths = ['/', '/tools', '/categories', '/about', '/privacy', '/terms', '/contact'];
+const staticPaths = [
+  '/',
+  '/tools',
+  '/categories',
+  '/guide',
+  '/changelog',
+  '/about',
+  '/privacy',
+  '/terms',
+  '/license',
+  '/contact',
+];
 const toolPaths = availableTools.map((tool) => `/tools/${tool.slug}`);
 
 const entries = [...staticPaths, ...toolPaths].map((path) => {
