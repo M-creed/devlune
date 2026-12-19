@@ -59,7 +59,7 @@ export const categories: CategoryMeta[] = [
   {
     id: 'web',
     name: 'Web & Network',
-    description: 'URL parsing today; DNS, IP and TLS lookups once the backend ships.',
+    description: 'URL parsing, DNS, IP, HTTP header and TLS certificate lookups.',
     icon: 'globe',
   },
   {
