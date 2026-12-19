@@ -20,7 +20,7 @@ export const toolSizes: Record<string, number> = {
   "mongodb-objectid-decoder": 4,
   "sql-explainer": 5,
   "cron-generator": 5,
-  "nginx-config-helper": 5,
+  "nginx-config-helper": 6,
   "linux-command-reference": 5,
   "jwt-decoder": 5,
   "password-strength-checker": 3,

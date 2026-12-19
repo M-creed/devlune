@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Keyboard, Lock, Plus, Search, ShieldAlert } from 'lucide-react';
 import { site } from '../config/site';
+import { availableTools } from '../data/tool-meta';
 import { useSeo } from '../lib/seo';
 
 const shortcuts = [
@@ -46,9 +47,10 @@ export function GuidePage() {
         </h1>
         <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
           DevLune is a set of small developer tools that open in a browser tab. There is nothing to
-          install, no account to create, and nothing you paste is sent to a server. This page
-          explains how the site works, how to move around it quickly, and how to add a tool if one
-          is missing.
+          install and no account to create. Most tools run entirely in your browser and never send
+          what you paste anywhere. The five network tools are the exception: they send one query to
+          an endpoint on this domain, which answers it and keeps no copy. This page explains how the
+          site works, how to move around it quickly, and how to add a tool if one is missing.
         </p>
       </div>
 
@@ -59,14 +61,15 @@ export function GuidePage() {
               What DevLune is
             </h2>
             <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">
-              Twenty-seven utilities for the work between the interesting parts: formatting a JSON
-              payload before you send it, decoding a token to see why it expired, generating a UUID
-              for a fixture, checking what 755 actually grants. Each one is a page with an input, an
-              output, and the explanation you would otherwise search for.
+              {availableTools.length} utilities for the work between the interesting parts:
+              formatting a JSON payload before you send it, decoding a token to see why it expired,
+              generating a UUID for a fixture, checking what 755 actually grants, resolving a domain
+              or reading a certificate. Each one is a page with an input, an output, and the
+              explanation you would otherwise search for.
             </p>
             <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">
-              Tools are grouped into eight categories: JSON, encoding, generators, regex, database,
-              Linux, security, and web. The{' '}
+              Tools are grouped into eight categories: database, Linux, security, web and network,
+              JSON, encoding, generators and regex. The{' '}
               <Link to="/tools" className="text-brand hover:underline">
                 tools directory
               </Link>{' '}

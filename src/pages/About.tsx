@@ -37,8 +37,10 @@ export function AboutPage() {
           </div>
           <div className="card p-4">
             <Lock size={18} className="text-brand" />
-            <p className="mt-2 text-2xl font-semibold">100%</p>
-            <p className="text-xs text-muted">processed locally</p>
+            <p className="mt-2 text-2xl font-semibold">
+              {availableTools.filter((tool) => tool.processing === 'local').length}
+            </p>
+            <p className="text-xs text-muted">run in your browser</p>
           </div>
         </div>
 
@@ -46,17 +48,19 @@ export function AboutPage() {
           <h2>How it works</h2>
           <p>
             DevLune is a single-page application built with React, TypeScript, Vite and Tailwind
-            CSS. Every tool that is available today runs entirely in your browser: parsing,
-            formatting, hashing and generation all use browser APIs such as the Web Crypto API.
-            There is no account system, no database and no upload path, so there is nothing for the
-            site to store about your input.
+            CSS. Most tools run entirely in your browser: parsing, formatting, hashing and
+            generation all use browser APIs such as the Web Crypto API. There is no account system
+            and no database, and nothing you paste into a local tool is sent anywhere.
           </p>
           <p>
-            A few tools on the roadmap genuinely need a server, because a browser cannot query DNS,
-            read arbitrary response headers or inspect a TLS certificate. Those tools are labelled
-            <span className="badge ml-1.5 align-middle">Planned</span> in the directory and will be
-            added with a backend proxy that validates input, blocks private and metadata addresses
-            and rate-limits requests. They will not be shipped as half-working placeholders.
+            Five tools genuinely need a server, because a browser cannot query DNS, read another
+            site's response headers or inspect a TLS certificate: DNS Lookup, IP Lookup, HTTP
+            Headers Checker, SSL/TLS Certificate Checker and My Public IP. Each one is marked{' '}
+            <span className="badge ml-1.5 align-middle">server-assisted</span> in the directory and
+            on its own page, which also says what is sent and which service answers. They run
+            through one endpoint on this domain that validates the input, refuses loopback, private,
+            link-local and cloud metadata addresses, limits redirects, times out, and keeps no copy
+            of the query.
           </p>
 
           <h2>Principles</h2>

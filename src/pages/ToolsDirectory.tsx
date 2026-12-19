@@ -25,7 +25,7 @@ export function ToolsDirectoryPage() {
   useSeo({
     title: 'All tools',
     description:
-      'Browse every DevLune tool: JSON formatters, encoders, generators, a regex tester, SQL and Linux helpers and security utilities. All free, all running in your browser.',
+      'Browse every DevLune tool: JSON formatters, encoders, generators, a regex tester, SQL and Linux helpers, security utilities and network lookups. All free, and most run entirely in your browser.',
     path: '/tools',
   });
 

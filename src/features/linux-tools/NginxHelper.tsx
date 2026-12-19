@@ -1,13 +1,19 @@
 import { useMemo, useState } from 'react';
-import { Panel, PanelHeader, Output, InfoNote } from '../../components/tools/Panel';
+import { Panel, PanelHeader, Output, InfoNote, ErrorNote } from '../../components/tools/Panel';
 import { CopyButton } from '../../components/common/CopyButton';
 import { Toggle } from '../../components/common/Toggle';
-import { defaultNginxOptions, generateNginxConfig, nginxWarnings } from '../../lib/nginx';
+import {
+  checkDomain,
+  defaultNginxOptions,
+  generateNginxConfig,
+  nginxWarnings,
+} from '../../lib/nginx';
 import type { NginxOptions, NginxScenario } from '../../lib/nginx';
 
 export default function NginxHelper() {
   const [options, setOptions] = useState<NginxOptions>(defaultNginxOptions);
 
+  const check = useMemo(() => checkDomain(options.domain), [options.domain]);
   const config = useMemo(() => generateNginxConfig(options), [options]);
   const warnings = useMemo(() => nginxWarnings(options), [options]);
 
@@ -45,7 +51,13 @@ export default function NginxHelper() {
               onChange={(event) => update({ domain: event.target.value })}
               placeholder="example.com"
               spellCheck={false}
+              aria-invalid={!check.ok}
+              aria-describedby="nginx-domain-help"
             />
+            {!check.ok ? <ErrorNote>{check.message}</ErrorNote> : null}
+            <p id="nginx-domain-help" className="hint mt-1.5">
+              The host name only, without https:// or a path.
+            </p>
           </div>
           {options.scenario === 'proxy' ? (
             <div className="grid grid-cols-[minmax(0,1fr)_6rem] gap-2">
@@ -122,19 +134,28 @@ export default function NginxHelper() {
       <Panel>
         <PanelHeader
           title="Generated server block"
-          actions={<CopyButton value={config} label="Copy" />}
+          actions={<CopyButton value={check.ok ? config : ''} label="Copy" disabled={!check.ok} />}
         />
-        <Output value={config} label="Nginx configuration" />
-        <InfoNote>
-          This is a starting template, not a tested configuration. Certificates, upstream health and
-          file ownership depend on your server, so run <code className="font-mono">nginx -t</code>{' '}
-          before reloading.
-        </InfoNote>
-        <ul className="mt-3 space-y-1 text-[0.8rem] text-muted">
-          {warnings.map((warning) => (
-            <li key={warning}>{warning}</li>
-          ))}
-        </ul>
+        {check.ok ? (
+          <>
+            <Output value={config} label="Nginx configuration" />
+            <InfoNote>
+              This is a starting template, not a tested configuration. Certificates, upstream health
+              and file ownership depend on your server, so run{' '}
+              <code className="font-mono">nginx -t</code> before reloading.
+            </InfoNote>
+            <ul className="mt-3 space-y-1 text-[0.8rem] text-muted">
+              {warnings.map((warning) => (
+                <li key={warning}>{warning}</li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <div className="rounded-lg border border-dashed border-line px-3 py-6 text-center text-xs leading-relaxed text-muted">
+            Fix the domain on the left and the configuration appears here. Nothing is generated from
+            a name that cannot work.
+          </div>
+        )}
       </Panel>
     </div>
   );

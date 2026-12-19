@@ -40,7 +40,7 @@ export function HomePage() {
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-relaxed text-muted sm:text-base">
               A free toolkit for everyday work: format JSON, encode strings, generate IDs, test
-              regex, decode tokens. Fast, quiet, and built to run in your browser.
+              regex, decode tokens, resolve DNS. Fast, quiet, and almost entirely in your browser.
             </p>
             <div className="mx-auto mt-6 max-w-xl">
               <ToolSearch size="lg" />

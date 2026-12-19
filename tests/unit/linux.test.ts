@@ -7,7 +7,12 @@ import {
   toOctal,
   toSymbolic,
 } from '../../src/lib/permissions';
-import { defaultNginxOptions, generateNginxConfig, nginxWarnings } from '../../src/lib/nginx';
+import {
+  checkDomain,
+  defaultNginxOptions,
+  generateNginxConfig,
+  nginxWarnings,
+} from '../../src/lib/nginx';
 
 describe('cron', () => {
   it('accepts standard five-field expressions', () => {
@@ -139,6 +144,47 @@ describe('nginx', () => {
     expect(config).toContain('server_name example.com');
   });
 
+  it('never redirects to https from an HTTP-only scenario', () => {
+    const config = generateNginxConfig({ ...defaultNginxOptions, scenario: 'static' });
+    expect(config).not.toContain('https://');
+    expect(config).toContain('return 301 http://example.com$request_uri');
+    expect(config).not.toContain('listen 443');
+  });
+
+  it('lists www in the redirect block only, never twice in one server_name', () => {
+    const config = generateNginxConfig({ ...defaultNginxOptions, scenario: 'static' });
+    const serverNames = config
+      .split('\n')
+      .filter((line) => line.trim().startsWith('server_name'))
+      .map((line) => line.trim());
+    expect(serverNames).toEqual(['server_name www.example.com;', 'server_name example.com;']);
+    for (const line of serverNames) {
+      expect(line.split('www.').length - 1).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('keeps the 443 block on the bare domain and redirects both names to it', () => {
+    const config = generateNginxConfig({ ...defaultNginxOptions, scenario: 'https' });
+    const serverNames = config
+      .split('\n')
+      .filter((line) => line.trim().startsWith('server_name'))
+      .map((line) => line.trim());
+    expect(serverNames).toEqual([
+      'server_name example.com www.example.com;',
+      'server_name example.com;',
+    ]);
+  });
+
+  it('serves both names when the www redirect is off', () => {
+    const config = generateNginxConfig({
+      ...defaultNginxOptions,
+      scenario: 'static',
+      redirectWww: false,
+    });
+    expect(config).toContain('server_name example.com www.example.com;');
+    expect(config).not.toContain('return 301');
+  });
+
   it('warns about the assumptions it cannot check', () => {
     expect(nginxWarnings({ ...defaultNginxOptions, scenario: 'https' }).join(' ')).toMatch(
       /certificate/i,
@@ -146,5 +192,46 @@ describe('nginx', () => {
     expect(nginxWarnings({ ...defaultNginxOptions, scenario: 'proxy' }).join(' ')).toMatch(
       /upstream/i,
     );
+  });
+  describe('nginx domain check', () => {
+    it('accepts a real domain without a warning', () => {
+      const check = checkDomain('example.org');
+      expect(check.ok).toBe(true);
+      expect(check.warning).toBeUndefined();
+    });
+
+    it('cleans a pasted URL before judging it', () => {
+      expect(checkDomain('https://Example.org/path').domain).toBe('example.org');
+    });
+
+    it('flags a reserved TLD instead of staying silent', () => {
+      const check = checkDomain('audit.example');
+      expect(check.ok).toBe(true);
+      expect(check.warning).toMatch(/reserved/i);
+      expect(nginxWarnings({ ...defaultNginxOptions, domain: 'audit.example' }).join(' ')).toMatch(
+        /reserved/i,
+      );
+    });
+
+    it('rejects names that cannot work', () => {
+      for (const value of [
+        '',
+        '   ',
+        'two words.com',
+        'localhost',
+        '192.168.1.10',
+        '*.example.com',
+        '-bad.com',
+        'example.c',
+      ]) {
+        expect(checkDomain(value).ok, value).toBe(false);
+      }
+    });
+
+    it('explains why a name is rejected', () => {
+      expect(checkDomain('two words.com').message).toMatch(/space/i);
+      expect(checkDomain('192.168.1.10').message).toMatch(/IP address/i);
+      expect(checkDomain('localhost').message).toBeTruthy();
+    });
   });
 });
