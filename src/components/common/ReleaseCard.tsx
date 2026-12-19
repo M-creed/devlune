@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { renderMarkdown } from '../../lib/markdown';
+import { localizedReleaseNotes } from '../../lib/release-notes';
 import { formatReleaseDate } from '../../lib/releases';
 import type { ReleaseEntry } from '../../lib/releases';
 import { useI18n } from '../../i18n';
@@ -14,8 +15,11 @@ export function ReleaseCard({
   /** Set on the all-versions page so old /releases#rel-<tag> links still land. */
   anchor?: string;
 }) {
-  const { t } = useI18n();
+  const { lang, t, tr } = useI18n();
   const date = formatReleaseDate(release.publishedAt);
+  const translated =
+    lang === 'en' ? null : localizedReleaseNotes(release.tag, tr, t.changelogPage.sections);
+  const notes = translated ?? release.notes;
 
   return (
     <article className="card-c" aria-labelledby={anchor ? anchor : undefined}>
@@ -43,14 +47,16 @@ export function ReleaseCard({
           <ExternalLink size={12} />
         </a>
       </div>
-      {release.notes ? (
+      {notes ? (
         <div className="mt-3 text-[0.78rem] leading-relaxed text-fg-soft" dir="ltr">
-          {renderMarkdown(release.notes)}
+          {renderMarkdown(notes)}
         </div>
       ) : (
         <p className="mt-2 text-[0.8rem] text-muted">{t.releasesPage.noNotes}</p>
       )}
-      <p className="mt-3 font-mono text-[0.62rem] text-muted">{t.releasesPage.notesInEnglish}</p>
+      {translated ? null : (
+        <p className="mt-3 font-mono text-[0.62rem] text-muted">{t.releasesPage.notesInEnglish}</p>
+      )}
     </article>
   );
 }

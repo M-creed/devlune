@@ -3,11 +3,13 @@ import { Panel, PanelHeader, Output, InfoNote } from '../../components/tools/Pan
 import { CopyButton } from '../../components/common/CopyButton';
 import { Toggle } from '../../components/common/Toggle';
 import { formatSql } from '../../lib/sql-format';
+import { useTr } from '../../i18n';
 
 const SAMPLE =
   "select u.id, u.name, count(o.id) as orders from users u left join orders o on o.user_id = u.id where u.created_at > now() - interval '30 days' group by u.id, u.name order by orders desc limit 20;";
 
 export default function SqlFormatter() {
+  const tr = useTr();
   const [input, setInput] = useState('');
   const [indent, setIndent] = useState(2);
   const [uppercase, setUppercase] = useState(true);
@@ -21,11 +23,11 @@ export default function SqlFormatter() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="SQL input"
+          title={tr('SQL input')}
           actions={
             <>
               <button type="button" className="btn btn-sm" onClick={() => setInput(SAMPLE)}>
-                Load example
+                {tr('Load example')}
               </button>
               <button
                 type="button"
@@ -33,13 +35,13 @@ export default function SqlFormatter() {
                 onClick={() => setInput('')}
                 disabled={!input}
               >
-                Clear
+                {tr('Clear')}
               </button>
             </>
           }
         />
         <label className="sr-only" htmlFor="sql-input">
-          SQL input
+          {tr('SQL input')}
         </label>
         <textarea
           id="sql-input"
@@ -51,7 +53,7 @@ export default function SqlFormatter() {
         />
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <label className="flex items-center gap-2 text-xs text-muted">
-            Indent
+            {tr('Indent')}
             <select
               className="select h-8 w-20 text-xs"
               value={indent}
@@ -65,19 +67,31 @@ export default function SqlFormatter() {
             id="sql-uppercase"
             checked={uppercase}
             onChange={setUppercase}
-            label="Uppercase keywords"
+            label={tr('Uppercase keywords')}
           />
         </div>
         <InfoNote>
-          String literals, quoted identifiers and comments are preserved exactly. The formatter does
-          not validate SQL: it reformats the tokens it recognises and leaves anything else alone.
+          {tr(
+            'String literals, quoted identifiers and comments are preserved exactly. The formatter does not validate SQL: it reformats the tokens it recognises and leaves anything else alone.',
+          )}
         </InfoNote>
       </Panel>
 
       <Panel>
-        <PanelHeader title="Formatted" actions={<CopyButton value={output} label="Copy" />} />
-        <Output value={output} empty="Formatted SQL appears here." label="Formatted SQL" />
-        {output ? <p className="hint mt-2">{output.split('\n').length} lines</p> : null}
+        <PanelHeader
+          title={tr('Formatted')}
+          actions={<CopyButton value={output} label={tr('Copy')} />}
+        />
+        <Output
+          value={output}
+          empty={tr('Formatted SQL appears here.')}
+          label={tr('Formatted SQL')}
+        />
+        {output ? (
+          <p className="hint mt-2">
+            {output.split('\n').length} {tr('lines')}
+          </p>
+        ) : null}
       </Panel>
     </div>
   );

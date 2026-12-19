@@ -3,6 +3,7 @@ import { Search, TriangleAlert } from 'lucide-react';
 import { Panel, PanelHeader } from '../../components/tools/Panel';
 import { CopyButton } from '../../components/common/CopyButton';
 import { linuxCommands } from '../../data/linux-commands';
+import { useTr } from '../../i18n';
 
 const CATEGORIES = [
   'all',
@@ -16,6 +17,7 @@ const CATEGORIES = [
 ] as const;
 
 export default function LinuxCommandReference() {
+  const tr = useTr();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('all');
   const [open, setOpen] = useState<string | null>('ls');
@@ -37,7 +39,7 @@ export default function LinuxCommandReference() {
   return (
     <div className="space-y-4">
       <Panel>
-        <PanelHeader title="Find a command" />
+        <PanelHeader title={tr('Find a command')} />
         <div className="relative">
           <Search
             size={16}
@@ -47,8 +49,8 @@ export default function LinuxCommandReference() {
             className="input pl-9"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by command or task, for example chmod or find files"
-            aria-label="Search commands"
+            placeholder={tr('Search by command or task, for example chmod or find files')}
+            aria-label={tr('Search commands')}
           />
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -67,7 +69,9 @@ export default function LinuxCommandReference() {
             </button>
           ))}
         </div>
-        <p className="mt-3 text-xs text-muted">{results.length} commands</p>
+        <p className="mt-3 text-xs text-muted">
+          {results.length} {tr('commands')}
+        </p>
       </Panel>
 
       <div className="space-y-2">
@@ -117,7 +121,7 @@ export default function LinuxCommandReference() {
                           </code>
                           <p className="mt-0.5 text-[0.72rem] text-muted">{example.description}</p>
                         </div>
-                        <CopyButton value={example.command} compact label="Copy command" />
+                        <CopyButton value={example.command} compact label={tr('Copy command')} />
                       </div>
                     ))}
                   </div>
@@ -128,7 +132,7 @@ export default function LinuxCommandReference() {
         })}
         {results.length === 0 ? (
           <div className="card p-6 text-center text-sm text-muted">
-            No command matches that search. Try a shorter word.
+            {tr('No command matches that search. Try a shorter word.')}
           </div>
         ) : null}
       </div>

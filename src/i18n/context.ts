@@ -14,9 +14,19 @@ export interface I18nValue {
   toolDescription: (tool: Pick<ToolMeta, 'slug' | 'description'>) => string;
   categoryName: (category: Pick<CategoryMeta, 'id' | 'name'>) => string;
   categoryDescription: (category: Pick<CategoryMeta, 'id' | 'description'>) => string;
+  /**
+   * Translates a piece of copy that belongs to a tool, keyed by its English
+   * text. Unknown strings come back in English rather than blank.
+   */
+  tr: (english: string) => string;
 }
 
 export const I18nContext = createContext<I18nValue | null>(null);
+
+/** Shorthand for the tool-copy translator. */
+export function useTr(): (english: string) => string {
+  return useI18n().tr;
+}
 
 export function useI18n(): I18nValue {
   const context = useContext(I18nContext);

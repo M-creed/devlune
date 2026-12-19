@@ -6,8 +6,10 @@ import { Segmented } from '../../components/common/Segmented';
 import { Toggle } from '../../components/common/Toggle';
 import { generateLorem } from '../../lib/lorem';
 import type { LoremUnit } from '../../lib/lorem';
+import { useTr } from '../../i18n';
 
 export default function LoremIpsumGenerator() {
+  const tr = useTr();
   const [unit, setUnit] = useState<LoremUnit>('paragraphs');
   const [count, setCount] = useState(3);
   const [startWithLorem, setStartWithLorem] = useState(true);
@@ -16,12 +18,12 @@ export default function LoremIpsumGenerator() {
   return (
     <div className="grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
       <Panel>
-        <PanelHeader title="Options" />
+        <PanelHeader title={tr('Options')} />
         <div className="space-y-4">
           <div>
-            <span className="label">Unit</span>
+            <span className="label">{tr('Unit')}</span>
             <Segmented
-              label="Unit"
+              label={tr('Unit')}
               value={unit}
               onChange={setUnit}
               options={[
@@ -33,7 +35,7 @@ export default function LoremIpsumGenerator() {
           </div>
           <div>
             <label className="label" htmlFor="lorem-count">
-              How many
+              {tr('How many')}
             </label>
             <input
               id="lorem-count"
@@ -50,7 +52,7 @@ export default function LoremIpsumGenerator() {
               id="lorem-start"
               checked={startWithLorem}
               onChange={setStartWithLorem}
-              label="Start with Lorem ipsum"
+              label={tr('Start with Lorem ipsum')}
               description="Opens with the traditional line."
             />
           ) : null}
@@ -61,16 +63,19 @@ export default function LoremIpsumGenerator() {
               setOutput(generateLorem(unit, Math.max(1, Math.min(count, 2000)), startWithLorem))
             }
           >
-            <RefreshCw size={14} /> Generate
+            <RefreshCw size={14} /> {tr('Generate')}
           </button>
         </div>
       </Panel>
 
       <Panel>
-        <PanelHeader title="Output" actions={<CopyButton value={output} label="Copy" />} />
-        <Output value={output} empty="Press Generate." label="Generated text" />
+        <PanelHeader
+          title={tr('Output')}
+          actions={<CopyButton value={output} label={tr('Copy')} />}
+        />
+        <Output value={output} empty={tr('Press Generate.')} label={tr('Generated text')} />
         <p className="hint mt-2">
-          {output.length} characters. Placeholder text only: replace it before publishing.
+          {output.length} {tr('characters. Placeholder text only: replace it before publishing.')}
         </p>
       </Panel>
     </div>

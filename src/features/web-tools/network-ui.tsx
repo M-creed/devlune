@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import { Info } from 'lucide-react';
 import { callApi } from '../../lib/api';
 import type { ApiMeta } from '../../lib/api';
+import { useTr } from '../../i18n';
 
 export interface ApiCallState<T> {
   loading: boolean;
@@ -49,21 +50,24 @@ export function useApiCall<T>(): ApiCallState<T> {
 }
 
 export function ServerNote({ children }: { children: ReactNode }) {
+  const tr = useTr();
   return (
     <p className="mt-2 flex items-start gap-1.5 rounded-lg border border-line bg-surface-2 px-2.5 py-2 text-xs leading-relaxed text-muted">
       <Info size={14} className="mt-0.5 shrink-0" />
       <span>
-        <strong className="font-medium text-fg-soft">Runs on our server.</strong> {children}
+        <strong className="font-medium text-fg-soft">{tr('Runs on our server.')}</strong> {children}
       </span>
     </p>
   );
 }
 
 export function MetaLine({ meta }: { meta: ApiMeta | null }) {
+  const tr = useTr();
   if (!meta) return null;
   return (
     <p className="mt-2 font-mono text-[0.68rem] leading-relaxed text-muted">
-      source: {meta.source} · {meta.durationMs} ms · {new Date(meta.fetchedAt).toLocaleTimeString()}
+      {tr('source:')} {meta.source} · {meta.durationMs} ms ·{' '}
+      {new Date(meta.fetchedAt).toLocaleTimeString()}
     </p>
   );
 }

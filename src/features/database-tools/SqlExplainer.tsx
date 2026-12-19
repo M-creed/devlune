@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Panel, PanelHeader, ErrorNote } from '../../components/tools/Panel';
 import { splitClauses } from '../../lib/sql-format';
+import { useTr } from '../../i18n';
 
 const CLAUSE_HELP: Record<string, string> = {
   SELECT: 'Chooses the columns and expressions that appear in the result.',
@@ -35,6 +36,7 @@ const EXECUTION_ORDER = [
 ];
 
 export default function SqlExplainer() {
+  const tr = useTr();
   const [input, setInput] = useState('');
 
   const clauses = useMemo(() => (input.trim() ? splitClauses(input) : []), [input]);
@@ -55,7 +57,7 @@ export default function SqlExplainer() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="SQL query"
+          title={tr('SQL query')}
           actions={
             <button
               type="button"
@@ -63,12 +65,12 @@ export default function SqlExplainer() {
               onClick={() => setInput('')}
               disabled={!input}
             >
-              Clear
+              {tr('Clear')}
             </button>
           }
         />
         <label className="sr-only" htmlFor="explain-input">
-          SQL query
+          {tr('SQL query')}
         </label>
         <textarea
           id="explain-input"
@@ -79,18 +81,19 @@ export default function SqlExplainer() {
           spellCheck={false}
         />
         <p className="hint mt-2">
-          Nothing is executed and no database is contacted. This is a reading aid for understanding
-          a query, not an execution plan.
+          {tr(
+            'Nothing is executed and no database is contacted. This is a reading aid for understanding a query, not an execution plan.',
+          )}
         </p>
         {input.trim() && clauses.length === 0 ? (
-          <ErrorNote>No recognised SQL clause was found in this text.</ErrorNote>
+          <ErrorNote>{tr('No recognised SQL clause was found in this text.')}</ErrorNote>
         ) : null}
       </Panel>
 
       <Panel>
-        <PanelHeader title="Breakdown" />
+        <PanelHeader title={tr('Breakdown')} />
         {clauses.length === 0 ? (
-          <p className="text-sm text-muted">Paste a query to see its clauses explained.</p>
+          <p className="text-sm text-muted">{tr('Paste a query to see its clauses explained.')}</p>
         ) : (
           <div className="space-y-2">
             {clauses.map((clause, index) => (
@@ -114,12 +117,13 @@ export default function SqlExplainer() {
             ))}
             {tables.length > 0 ? (
               <p className="text-xs text-muted">
-                Tables referenced: <span className="font-mono text-fg">{tables.join(', ')}</span>
+                {tr('Tables referenced:')}{' '}
+                <span className="font-mono text-fg">{tables.join(', ')}</span>
               </p>
             ) : null}
             <details className="rounded-lg border border-line bg-surface-2 px-3 py-2">
               <summary className="cursor-pointer text-xs font-semibold text-fg-soft">
-                Logical execution order
+                {tr('Logical execution order')}
               </summary>
               <ol className="mt-2 list-decimal space-y-1 pl-4 text-[0.78rem] text-muted">
                 {EXECUTION_ORDER.map((step) => (

@@ -6,7 +6,7 @@ import { useSeo } from '../lib/seo';
 import { useI18n } from '../i18n';
 
 export function ChangelogPage() {
-  const { t } = useI18n();
+  const { t, tr } = useI18n();
   const c = t.changelogPage;
 
   useSeo({ title: c.seoTitle, description: c.seoDescription, path: '/changelog' });
@@ -45,10 +45,10 @@ export function ChangelogPage() {
             </div>
             <div dir="ltr">
               {release.title ? (
-                <p className="mt-2 text-[0.9rem] font-semibold text-fg">{release.title}</p>
+                <p className="mt-2 text-[0.9rem] font-semibold text-fg">{tr(release.title)}</p>
               ) : null}
               <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">
-                {renderInline(release.summary)}
+                {renderInline(tr(release.summary))}
               </p>
 
               <div className="mt-3 space-y-3">
@@ -62,7 +62,7 @@ export function ChangelogPage() {
                           className="flex gap-2 text-[0.85rem] leading-relaxed text-muted"
                         >
                           <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-line-strong" />
-                          <span>{renderInline(item)}</span>
+                          <span>{renderInline(tr(item))}</span>
                         </li>
                       ))}
                     </ul>

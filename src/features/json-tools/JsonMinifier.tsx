@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react';
 import { Panel, PanelHeader, Output, ErrorNote, Stat } from '../../components/tools/Panel';
 import { CopyButton } from '../../components/common/CopyButton';
 import { formatBytes, minifyJson } from '../../lib/json';
+import { useTr } from '../../i18n';
 
 export default function JsonMinifier() {
+  const tr = useTr();
   const [input, setInput] = useState('');
 
   const result = useMemo(() => (input.trim() ? minifyJson(input) : null), [input]);
@@ -17,7 +19,7 @@ export default function JsonMinifier() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Input"
+          title={tr('Input')}
           actions={
             <button
               type="button"
@@ -25,12 +27,12 @@ export default function JsonMinifier() {
               onClick={() => setInput('')}
               disabled={!input}
             >
-              Clear
+              {tr('Clear')}
             </button>
           }
         />
         <label className="sr-only" htmlFor="minify-input">
-          JSON input
+          {tr('JSON input')}
         </label>
         <textarea
           id="minify-input"
@@ -45,13 +47,20 @@ export default function JsonMinifier() {
       </Panel>
 
       <Panel>
-        <PanelHeader title="Minified" actions={<CopyButton value={output} label="Copy" />} />
-        <Output value={output} empty="Minified JSON appears here." label="Minified output" />
+        <PanelHeader
+          title={tr('Minified')}
+          actions={<CopyButton value={output} label={tr('Copy')} />}
+        />
+        <Output
+          value={output}
+          empty={tr('Minified JSON appears here.')}
+          label={tr('Minified output')}
+        />
         {output ? (
           <div className="mt-3 grid grid-cols-3 gap-2">
-            <Stat label="Original" value={formatBytes(originalSize)} />
-            <Stat label="Minified" value={formatBytes(minifiedSize)} />
-            <Stat label="Saved" value={`${saved.toFixed(1)}%`} />
+            <Stat label={tr('Original')} value={formatBytes(originalSize)} />
+            <Stat label={tr('Minified')} value={formatBytes(minifiedSize)} />
+            <Stat label={tr('Saved')} value={`${saved.toFixed(1)}%`} />
           </div>
         ) : null}
       </Panel>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { Panel, PanelHeader, ErrorNote } from '../../components/tools/Panel';
 import { EmptyNote, LoadingNote, MetaLine, Rows, ServerNote, useApiCall } from './network-ui';
+import { useTr } from '../../i18n';
 
 interface IpReport {
   ip: string;
@@ -24,6 +25,7 @@ function place(report: IpReport): string {
 }
 
 export default function IpLookup() {
+  const tr = useTr();
   const [input, setInput] = useState('');
   const { loading, data, meta, error, run } = useApiCall<IpReport>();
 
@@ -35,7 +37,7 @@ export default function IpLookup() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="IP address"
+          title={tr('IP address')}
           actions={
             <button
               type="button"
@@ -49,7 +51,7 @@ export default function IpLookup() {
           }
         />
         <label className="sr-only" htmlFor="ip-lookup-input">
-          IPv4 or IPv6 address
+          {tr('IPv4 or IPv6 address')}
         </label>
         <input
           id="ip-lookup-input"
@@ -64,19 +66,19 @@ export default function IpLookup() {
           autoComplete="off"
         />
         <p className="hint mt-2">
-          IPv4 and IPv6 are both accepted. The address is validated before anything is sent.
+          {tr('IPv4 and IPv6 are both accepted. The address is validated before anything is sent.')}
         </p>
         <ServerNote>
-          The address you enter is sent to a public IP information service (ipwho.is, with
-          ip-api.com as a fallback) and nothing else is. The service is named under the result so
-          you know where the answer came from.
+          {tr(
+            'The address you enter is sent to a public IP information service (ipwho.is, with ip-api.com as a fallback) and nothing else is. The service is named under the result so you know where the answer came from.',
+          )}
         </ServerNote>
         <MetaLine meta={meta} />
       </Panel>
 
       <Panel>
-        <PanelHeader title="Network information" />
-        {loading ? <LoadingNote label="Asking the IP information service..." /> : null}
+        <PanelHeader title={tr('Network information')} />
+        {loading ? <LoadingNote label={tr('Asking the IP information service...')} /> : null}
         {!loading && error ? <ErrorNote>{error}</ErrorNote> : null}
         {!loading && !error && data ? (
           <div className="space-y-3">
@@ -106,14 +108,15 @@ export default function IpLookup() {
               ]}
             />
             <p className="hint">
-              Geolocation is approximate. It usually points at a city or an ISP, never at a street
-              address, and it is often wrong for mobile networks and VPNs.
+              {tr(
+                'Geolocation is approximate. It usually points at a city or an ISP, never at a street address, and it is often wrong for mobile networks and VPNs.',
+              )}
             </p>
           </div>
         ) : null}
         {!loading && !error && !data ? (
           <EmptyNote>
-            Enter an IPv4 or IPv6 address to see its public network information.
+            {tr('Enter an IPv4 or IPv6 address to see its public network information.')}
           </EmptyNote>
         ) : null}
       </Panel>

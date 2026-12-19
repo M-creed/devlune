@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react';
 import { Panel, PanelHeader, Output, ErrorNote } from '../../components/tools/Panel';
 import { CopyButton } from '../../components/common/CopyButton';
 import { formatJson, formatBytes } from '../../lib/json';
+import { useTr } from '../../i18n';
 
 const SAMPLE = '{"name":"DevLune","tags":["json","developer"],"open":true,"version":1}';
 
 export default function JsonFormatter() {
+  const tr = useTr();
   const [input, setInput] = useState('');
   const [indent, setIndent] = useState<'2' | '4' | '8' | 'tab'>('2');
   const [sortKeys, setSortKeys] = useState(false);
@@ -21,11 +23,11 @@ export default function JsonFormatter() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Input"
+          title={tr('Input')}
           actions={
             <>
               <button type="button" className="btn btn-sm" onClick={() => setInput(SAMPLE)}>
-                Load example
+                {tr('Load example')}
               </button>
               <button
                 type="button"
@@ -33,35 +35,35 @@ export default function JsonFormatter() {
                 onClick={() => setInput('')}
                 disabled={!input}
               >
-                Clear
+                {tr('Clear')}
               </button>
             </>
           }
         />
         <label className="sr-only" htmlFor="json-input">
-          JSON input
+          {tr('JSON input')}
         </label>
         <textarea
           id="json-input"
           className="textarea scrollbar-thin h-72 w-full"
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder='Paste JSON here, for example {"hello":"world"}'
+          placeholder={tr('Paste JSON here, for example {"hello":"world"}')}
           spellCheck={false}
           aria-invalid={result?.ok === false}
         />
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-xs text-muted">
-            Indent
+            {tr('Indent')}
             <select
               className="select h-8 w-24 text-xs"
               value={indent}
               onChange={(event) => setIndent(event.target.value as typeof indent)}
             >
-              <option value="2">2 spaces</option>
-              <option value="4">4 spaces</option>
-              <option value="8">8 spaces</option>
-              <option value="tab">Tab</option>
+              <option value="2">{tr('2 spaces')}</option>
+              <option value="4">{tr('4 spaces')}</option>
+              <option value="8">{tr('8 spaces')}</option>
+              <option value="tab">{tr('Tab')}</option>
             </select>
           </label>
           <label className="flex items-center gap-1.5 text-xs text-muted">
@@ -71,7 +73,7 @@ export default function JsonFormatter() {
               onChange={(event) => setSortKeys(event.target.checked)}
               className="accent-[var(--brand)]"
             />
-            Sort keys alphabetically
+            {tr('Sort keys alphabetically')}
           </label>
           {output ? (
             <span className="ml-auto text-xs text-muted">
@@ -83,11 +85,14 @@ export default function JsonFormatter() {
       </Panel>
 
       <Panel>
-        <PanelHeader title="Formatted JSON" actions={<CopyButton value={output} label="Copy" />} />
+        <PanelHeader
+          title={tr('Formatted JSON')}
+          actions={<CopyButton value={output} label={tr('Copy')} />}
+        />
         <Output
           value={output}
-          empty="Formatted JSON appears here as you type."
-          label="Formatted output"
+          empty={tr('Formatted JSON appears here as you type.')}
+          label={tr('Formatted output')}
         />
       </Panel>
     </div>

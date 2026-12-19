@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react';
 import { Check, Eye, EyeOff, X } from 'lucide-react';
 import { Panel, PanelHeader } from '../../components/tools/Panel';
 import { assessPassword } from '../../lib/password-strength';
+import { useTr } from '../../i18n';
 
 const COLORS = ['bg-danger', 'bg-danger', 'bg-warn', 'bg-ok', 'bg-ok'];
 
 export default function PasswordStrength() {
+  const tr = useTr();
   const [password, setPassword] = useState('');
   const [visible, setVisible] = useState(false);
   const report = useMemo(() => assessPassword(password), [password]);
@@ -13,9 +15,9 @@ export default function PasswordStrength() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
-        <PanelHeader title="Password" />
+        <PanelHeader title={tr('Password')} />
         <label className="label" htmlFor="strength-input">
-          Type a password
+          {tr('Type a password')}
         </label>
         <div className="relative">
           <input
@@ -24,7 +26,7 @@ export default function PasswordStrength() {
             className="input pr-10 font-mono"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            placeholder="Type the password to test"
+            placeholder={tr('Type the password to test')}
             autoComplete="off"
             spellCheck={false}
           />
@@ -52,17 +54,19 @@ export default function PasswordStrength() {
           {password ? (
             <span className="text-muted">
               {' '}
-              - about {report.entropyBits} bits of entropy (estimate)
+              {tr('- about')} {report.entropyBits} {tr('bits of entropy (estimate)')}
             </span>
           ) : null}
         </p>
         <p className="hint mt-3">
-          The check runs in this page. The password is never stored, logged or sent anywhere.
+          {tr(
+            'The check runs in this page. The password is never stored, logged or sent anywhere.',
+          )}
         </p>
       </Panel>
 
       <Panel>
-        <PanelHeader title="Checks" />
+        <PanelHeader title={tr('Checks')} />
         <ul className="space-y-1.5">
           {report.checks.map((check) => (
             <li key={check.id} className="flex items-center gap-2 text-[0.83rem]">
@@ -76,7 +80,7 @@ export default function PasswordStrength() {
           ))}
         </ul>
         <div className="mt-4 rounded-lg border border-line bg-surface-2 px-3 py-2">
-          <p className="text-[0.7rem] uppercase tracking-wider text-muted">Suggestions</p>
+          <p className="text-[0.7rem] uppercase tracking-wider text-muted">{tr('Suggestions')}</p>
           <ul className="mt-1 space-y-1 text-[0.8rem] text-muted">
             {report.suggestions.map((suggestion) => (
               <li key={suggestion}>{suggestion}</li>
@@ -84,8 +88,9 @@ export default function PasswordStrength() {
           </ul>
         </div>
         <p className="hint mt-3">
-          This is a heuristic, not a guarantee. A password that scores well here can still be weak
-          if it is reused or has appeared in a breach.
+          {tr(
+            'This is a heuristic, not a guarantee. A password that scores well here can still be weak if it is reused or has appeared in a breach.',
+          )}
         </p>
       </Panel>
     </div>

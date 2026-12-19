@@ -3,10 +3,12 @@ import { Panel, PanelHeader, Output, ErrorNote, InfoNote } from '../../component
 import { CopyButton } from '../../components/common/CopyButton';
 import { Segmented } from '../../components/common/Segmented';
 import { countCodePoints, escapesToText, textToCodePoints, textToEscapes } from '../../lib/unicode';
+import { useTr } from '../../i18n';
 
 type Mode = 'codePoints' | 'escapes' | 'fromEscapes';
 
 export default function UnicodeTool() {
+  const tr = useTr();
   const [mode, setMode] = useState<Mode>('codePoints');
   const [input, setInput] = useState('');
 
@@ -23,7 +25,7 @@ export default function UnicodeTool() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Input"
+          title={tr('Input')}
           actions={
             <button
               type="button"
@@ -31,13 +33,13 @@ export default function UnicodeTool() {
               onClick={() => setInput('')}
               disabled={!input}
             >
-              Clear
+              {tr('Clear')}
             </button>
           }
         />
         <div className="mb-3 flex flex-wrap gap-2">
           <Segmented
-            label="Conversion"
+            label={tr('Conversion')}
             value={mode}
             onChange={setMode}
             options={[
@@ -48,7 +50,7 @@ export default function UnicodeTool() {
           />
         </div>
         <label className="sr-only" htmlFor="unicode-input">
-          Input
+          {tr('Input')}
         </label>
         <textarea
           id="unicode-input"
@@ -65,17 +67,27 @@ export default function UnicodeTool() {
         />
         {!result.ok ? <ErrorNote>{result.error}</ErrorNote> : null}
         {mode !== 'fromEscapes' && input ? (
-          <p className="hint mt-2">{countCodePoints(input)} code points</p>
+          <p className="hint mt-2">
+            {countCodePoints(input)} {tr('code points')}
+          </p>
         ) : null}
         <InfoNote>
-          Code points are shown as U+XXXX. Characters above U+FFFF, such as emoji, need a surrogate
-          pair in JavaScript, which the escape output shows as two \u sequences.
+          {tr(
+            'Code points are shown as U+XXXX. Characters above U+FFFF, such as emoji, need a surrogate pair in JavaScript, which the escape output shows as two \\u sequences.',
+          )}
         </InfoNote>
       </Panel>
 
       <Panel>
-        <PanelHeader title="Output" actions={<CopyButton value={output} label="Copy" />} />
-        <Output value={output} empty="The converted value appears here." label="Output" />
+        <PanelHeader
+          title={tr('Output')}
+          actions={<CopyButton value={output} label={tr('Copy')} />}
+        />
+        <Output
+          value={output}
+          empty={tr('The converted value appears here.')}
+          label={tr('Output')}
+        />
       </Panel>
     </div>
   );

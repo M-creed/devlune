@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 import { site } from '../config/site';
 import { useSeo } from '../lib/seo';
-import { EnglishOnlyNotice } from '../components/common/EnglishOnlyNotice';
+import { useTr } from '../i18n';
 
 const mit = `MIT License
 
@@ -45,6 +45,7 @@ const notRequired = [
 ];
 
 export function LicensePage() {
+  const tr = useTr();
   useSeo({
     title: 'License',
     description:
@@ -55,68 +56,67 @@ export function LicensePage() {
   return (
     <div className="container-page py-8 sm:py-10">
       <div className="max-w-3xl" dir="ltr">
-        <p className="font-mono text-[0.7rem] text-muted">license</p>
-        <h1 className="mt-2 h-page">MIT License</h1>
-        <EnglishOnlyNotice />
+        <p className="font-mono text-[0.7rem] text-muted">{tr('license')}</p>
+        <h1 className="mt-2 h-page">{tr('MIT License')}</h1>
         <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">
-          DevLune is open source under the MIT licence. It is one of the most permissive licences
-          available: you can use the code for almost anything, including commercial work, as long as
-          you keep the copyright notice. The full text is below, followed by what it means in plain
-          English.
+          {tr(
+            'DevLune is open source under the MIT licence. It is one of the most permissive licences available: you can use the code for almost anything, including commercial work, as long as you keep the copyright notice. The full text is below, followed by what it means in plain English.',
+          )}
         </p>
 
         <section className="card-c mt-6" aria-labelledby="plain">
           <h2 id="plain" className="h-section">
-            What it means in practice
+            {tr('What it means in practice')}
           </h2>
           <div className="mt-3 grid gap-4 sm:grid-cols-3">
             <div>
               <h3 className="flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-ok">
-                <Check size={12} /> You can
+                <Check size={12} /> {tr('You can')}
               </h3>
               <ul className="mt-1.5 space-y-1.5">
                 {allowed.map((item) => (
                   <li key={item} className="text-[0.8rem] leading-relaxed text-muted">
-                    {item}
+                    {tr(item)}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
               <h3 className="flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-warn">
-                <Check size={12} /> You must
+                <Check size={12} /> {tr('You must')}
               </h3>
               <ul className="mt-1.5 space-y-1.5">
                 {required.map((item) => (
                   <li key={item} className="text-[0.8rem] leading-relaxed text-muted">
-                    {item}
+                    {tr(item)}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
               <h3 className="flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-muted">
-                <X size={12} /> You do not
+                <X size={12} /> {tr('You do not')}
               </h3>
               <ul className="mt-1.5 space-y-1.5">
                 {notRequired.map((item) => (
                   <li key={item} className="text-[0.8rem] leading-relaxed text-muted">
-                    {item}
+                    {tr(item)}
                   </li>
                 ))}
               </ul>
             </div>
           </div>
           <p className="mt-4 text-[0.8rem] leading-relaxed text-muted">
-            This paragraph is a summary for convenience, not a substitute for the licence. If the
-            two ever disagree, the licence text below wins.
+            {tr(
+              'This paragraph is a summary for convenience, not a substitute for the licence. If the two ever disagree, the licence text below wins.',
+            )}
           </p>
         </section>
 
         <section className="mt-5" aria-labelledby="text">
           <div className="mb-2 flex flex-wrap items-center gap-3">
             <h2 id="text" className="h-section">
-              The full licence
+              {tr('The full licence')}
             </h2>
             <a
               href={`${site.github}/blob/main/LICENSE`}
@@ -124,23 +124,24 @@ export function LicensePage() {
               rel="noreferrer noopener"
               className="font-mono text-[0.7rem] text-brand hover:underline"
             >
-              LICENSE in the repository →
+              {tr('LICENSE in the repository →')}
             </a>
           </div>
           <pre className="tool-output scrollbar-thin max-h-none text-[0.78rem]">{mit}</pre>
         </section>
 
         <p className="mt-5 text-[0.82rem] text-muted">
-          The licence covers the source code. The site's written content, the name and the logo are
-          not part of that grant. See the{' '}
+          {tr(
+            "The licence covers the source code. The site's written content, the name and the logo are not part of that grant. See the",
+          )}{' '}
           <Link to="/terms" className="text-brand hover:underline">
-            terms of use
+            {tr('terms of use')}
           </Link>{' '}
-          for the hosted site and the{' '}
+          {tr('for the hosted site and the')}{' '}
           <Link to="/privacy" className="text-brand hover:underline">
-            privacy policy
+            {tr('privacy policy')}
           </Link>{' '}
-          for what the site stores.
+          {tr('for what the site stores.')}
         </p>
       </div>
     </div>

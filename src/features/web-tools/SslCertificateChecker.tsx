@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { Panel, PanelHeader, ErrorNote } from '../../components/tools/Panel';
 import { EmptyNote, LoadingNote, MetaLine, Rows, ServerNote, useApiCall } from './network-ui';
+import { useTr } from '../../i18n';
 
 interface ChainEntry {
   subject: string;
@@ -41,6 +42,7 @@ function formatDate(value: string): string {
 }
 
 export default function SslCertificateChecker() {
+  const tr = useTr();
   const [host, setHost] = useState('');
   const { loading, data, meta, error, run } = useApiCall<CertificateResult>();
 
@@ -52,7 +54,7 @@ export default function SslCertificateChecker() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Host"
+          title={tr('Host')}
           actions={
             <button
               type="button"
@@ -66,7 +68,7 @@ export default function SslCertificateChecker() {
           }
         />
         <label className="sr-only" htmlFor="ssl-check-host">
-          Host name
+          {tr('Host name')}
         </label>
         <input
           id="ssl-check-host"
@@ -80,17 +82,18 @@ export default function SslCertificateChecker() {
           spellCheck={false}
           autoComplete="off"
         />
-        <p className="hint mt-2">The host name only. Port 443 is always used.</p>
+        <p className="hint mt-2">{tr('The host name only. Port 443 is always used.')}</p>
         <ServerNote>
-          Our server opens a real TLS connection to the host and reads the certificate it presents.
-          The host name is the only thing sent, and private or internal addresses are refused.
+          {tr(
+            'Our server opens a real TLS connection to the host and reads the certificate it presents. The host name is the only thing sent, and private or internal addresses are refused.',
+          )}
         </ServerNote>
         <MetaLine meta={meta} />
       </Panel>
 
       <Panel>
-        <PanelHeader title="Certificate" />
-        {loading ? <LoadingNote label="Completing the TLS handshake..." /> : null}
+        <PanelHeader title={tr('Certificate')} />
+        {loading ? <LoadingNote label={tr('Completing the TLS handshake...')} /> : null}
         {!loading && error ? <ErrorNote>{error}</ErrorNote> : null}
         {!loading && !error && data ? (
           <div className="space-y-3">
@@ -99,10 +102,10 @@ export default function SslCertificateChecker() {
                 {data.expired ? 'expired' : `${data.daysRemaining} days left`}
               </span>
               <span className={`badge ${data.chainTrusted ? 'badge-ok' : 'badge-warn'}`}>
-                chain {data.chainTrusted ? 'trusted' : 'not verified'}
+                {tr('chain')} {data.chainTrusted ? 'trusted' : 'not verified'}
               </span>
               <span className={`badge ${data.hostnameMatches ? 'badge-ok' : 'badge-danger'}`}>
-                hostname {data.hostnameMatches ? 'matches' : 'mismatch'}
+                {tr('hostname')} {data.hostnameMatches ? 'matches' : 'mismatch'}
               </span>
             </div>
 
@@ -123,19 +126,23 @@ export default function SslCertificateChecker() {
 
             {!data.chainTrusted ? (
               <p className="hint">
-                The chain could not be verified against the server's trust store
-                {data.chainError ? ` (${data.chainError})` : ''}. That can mean a self-signed
-                certificate, a missing intermediate, or an expired root. The details above are still
-                what the server presented.
+                {tr("The chain could not be verified against the server's trust store")}
+                {data.chainError ? ` (${data.chainError})` : ''}
+                {tr(
+                  '. That can mean a self-signed certificate, a missing intermediate, or an expired root. The details above are still what the server presented.',
+                )}
               </p>
             ) : null}
             {!data.hostnameMatches && data.hostnameError ? (
-              <p className="hint">Hostname check failed: {data.hostnameError}</p>
+              <p className="hint">
+                {tr('Hostname check failed:')} {data.hostnameError}
+              </p>
             ) : null}
 
             <div>
               <p className="mb-1.5 text-[0.7rem] uppercase tracking-wider text-muted">
-                Chain ({data.chain.length})
+                {tr('Chain (')}
+                {data.chain.length})
               </p>
               <ol className="space-y-1.5">
                 {data.chain.map((entry, index) => (
@@ -144,7 +151,9 @@ export default function SslCertificateChecker() {
                     className="rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 text-[0.72rem]"
                   >
                     <p className="font-mono break-all text-fg">{entry.subject}</p>
-                    <p className="mt-0.5 break-all text-muted">issued by {entry.issuer}</p>
+                    <p className="mt-0.5 break-all text-muted">
+                      {tr('issued by')} {entry.issuer}
+                    </p>
                     <p className="mt-0.5 text-muted">
                       {formatDate(entry.validFrom)} → {formatDate(entry.validTo)}
                       {entry.selfSigned ? ' · self-signed' : ''}
@@ -156,7 +165,7 @@ export default function SslCertificateChecker() {
           </div>
         ) : null}
         {!loading && !error && !data ? (
-          <EmptyNote>Enter a host name to read its certificate.</EmptyNote>
+          <EmptyNote>{tr('Enter a host name to read its certificate.')}</EmptyNote>
         ) : null}
       </Panel>
     </div>

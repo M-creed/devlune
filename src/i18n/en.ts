@@ -187,7 +187,6 @@ export const en = {
       'It is listed here so the roadmap is honest about what exists. Every tool marked as available works fully today.',
     browseAvailable: 'Browse available tools',
     notesHeading: 'Notes',
-    englishLabelsNote: 'This tool\u2019s own labels are in English for now.',
   },
 
   releasesPage: {
@@ -214,7 +213,7 @@ export const en = {
     loadedFrom: (source: string, ms: number) =>
       `loaded from ${source} · ${ms} ms · cached for a few minutes`,
     unpublished: 'unpublished',
-    notesInEnglish: 'Release notes are published in English.',
+    notesInEnglish: 'These notes are only available in English for now.',
   },
 
   releasePage: {
@@ -401,11 +400,6 @@ export const en = {
     body: 'The link may be out of date. The tools directory has everything that is available right now.',
     browseTools: 'Browse tools',
     home: 'Home',
-  },
-
-  legal: {
-    englishOnly:
-      'This page is published in English only, and the English text is the version that applies.',
   },
 
   common: {

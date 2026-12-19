@@ -183,7 +183,6 @@ export const ar: Dictionary = {
       'مذكورة هنا ليكون مخطط الموقع صادقًا عمّا هو موجود فعلًا. كل أداة مكتوب عليها أنها متاحة تعمل بالكامل اليوم.',
     browseAvailable: 'تصفّح الأدوات المتاحة',
     notesHeading: 'ملاحظات',
-    englishLabelsNote: 'عناوين هذه الأداة نفسها بالإنجليزية حاليًا.',
   },
 
   releasesPage: {
@@ -209,7 +208,7 @@ export const ar: Dictionary = {
     loadedFrom: (source: string, ms: number) =>
       `محمّل من ${source} · ${ms} مللي ثانية · محفوظ مؤقتًا لبضع دقائق`,
     unpublished: 'غير منشور',
-    notesInEnglish: 'ملاحظات الإصدار تُنشر بالإنجليزية.',
+    notesInEnglish: 'هذه الملاحظات متاحة بالإنجليزية فقط حاليًا.',
   },
 
   releasePage: {
@@ -393,10 +392,6 @@ export const ar: Dictionary = {
     body: 'قد يكون الرابط قديمًا. دليل الأدوات فيه كل ما هو متاح الآن.',
     browseTools: 'تصفّح الأدوات',
     home: 'الرئيسية',
-  },
-
-  legal: {
-    englishOnly: 'هذه الصفحة منشورة بالإنجليزية فقط، والنص الإنجليزي هو النسخة المعتمدة.',
   },
 
   common: {

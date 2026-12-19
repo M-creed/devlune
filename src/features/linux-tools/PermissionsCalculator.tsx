@@ -10,6 +10,7 @@ import {
   toSymbolic,
 } from '../../lib/permissions';
 import type { PermissionBits } from '../../lib/permissions';
+import { useTr } from '../../i18n';
 
 const GROUPS: { key: 'owner' | 'group' | 'others'; label: string }[] = [
   { key: 'owner', label: 'Owner' },
@@ -24,6 +25,7 @@ const PERMS: { key: 'read' | 'write' | 'execute'; label: string; value: number }
 ];
 
 export default function PermissionsCalculator() {
+  const tr = useTr();
   const [bits, setBits] = useState<PermissionBits>(() => {
     const result = fromOctal('755');
     return result.ok ? result.value : emptyPermissions();
@@ -63,14 +65,14 @@ export default function PermissionsCalculator() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Permissions"
+          title={tr('Permissions')}
           actions={
             <button
               type="button"
               className="btn btn-sm"
               onClick={() => setBits(emptyPermissions())}
             >
-              Reset
+              {tr('Reset')}
             </button>
           }
         />
@@ -78,13 +80,13 @@ export default function PermissionsCalculator() {
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-surface-2 text-[0.7rem] uppercase tracking-wider text-muted">
-                <th className="px-3 py-2 text-left font-medium">Who</th>
+                <th className="px-3 py-2 text-left font-medium">{tr('Who')}</th>
                 {PERMS.map((perm) => (
                   <th key={perm.key} className="px-3 py-2 text-left font-medium">
                     {perm.label}
                   </th>
                 ))}
-                <th className="px-3 py-2 text-left font-medium">Digit</th>
+                <th className="px-3 py-2 text-left font-medium">{tr('Digit')}</th>
               </tr>
             </thead>
             <tbody>
@@ -123,7 +125,7 @@ export default function PermissionsCalculator() {
               onChange={() => setSpecial('setuid')}
               className="accent-[var(--brand)]"
             />
-            setuid
+            {tr('setuid')}
           </label>
           <label className="flex items-center gap-1.5">
             <input
@@ -132,7 +134,7 @@ export default function PermissionsCalculator() {
               onChange={() => setSpecial('setgid')}
               className="accent-[var(--brand)]"
             />
-            setgid
+            {tr('setgid')}
           </label>
           <label className="flex items-center gap-1.5">
             <input
@@ -141,28 +143,34 @@ export default function PermissionsCalculator() {
               onChange={() => setSpecial('sticky')}
               className="accent-[var(--brand)]"
             />
-            sticky bit
+            {tr('sticky bit')}
           </label>
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-2">
           <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
             <div className="flex items-center justify-between">
-              <span className="text-[0.68rem] uppercase tracking-wider text-muted">Octal</span>
-              <CopyButton value={octal} compact label="Copy octal" />
+              <span className="text-[0.68rem] uppercase tracking-wider text-muted">
+                {tr('Octal')}
+              </span>
+              <CopyButton value={octal} compact label={tr('Copy octal')} />
             </div>
             <p className="font-mono text-lg text-fg">{octal}</p>
           </div>
           <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
             <div className="flex items-center justify-between">
-              <span className="text-[0.68rem] uppercase tracking-wider text-muted">Symbolic</span>
-              <CopyButton value={symbolic} compact label="Copy symbolic" />
+              <span className="text-[0.68rem] uppercase tracking-wider text-muted">
+                {tr('Symbolic')}
+              </span>
+              <CopyButton value={symbolic} compact label={tr('Copy symbolic')} />
             </div>
             <p className="font-mono text-lg text-fg">{symbolic}</p>
           </div>
         </div>
 
-        <p className="mt-3 font-mono text-xs text-muted">chmod {octal} path</p>
+        <p className="mt-3 font-mono text-xs text-muted">
+          {tr('chmod')} {octal} {tr('path')}
+        </p>
         <ul className="mt-2 space-y-1 text-[0.8rem] text-muted">
           {notes.map((note) => (
             <li key={note}>{note}</li>
@@ -171,11 +179,11 @@ export default function PermissionsCalculator() {
       </Panel>
 
       <Panel>
-        <PanelHeader title="Convert a mode" />
+        <PanelHeader title={tr('Convert a mode')} />
         <div className="space-y-4">
           <div>
             <label className="label" htmlFor="octal-input">
-              Octal mode
+              {tr('Octal mode')}
             </label>
             <input
               id="octal-input"
@@ -195,7 +203,7 @@ export default function PermissionsCalculator() {
                     className="btn btn-sm ml-2"
                     onClick={() => setBits(octalParsed.value)}
                   >
-                    Use these permissions
+                    {tr('Use these permissions')}
                   </button>
                 </div>
               ) : (
@@ -206,7 +214,7 @@ export default function PermissionsCalculator() {
 
           <div>
             <label className="label" htmlFor="symbolic-input">
-              Symbolic mode
+              {tr('Symbolic mode')}
             </label>
             <input
               id="symbolic-input"
@@ -225,7 +233,7 @@ export default function PermissionsCalculator() {
                     className="btn btn-sm ml-2"
                     onClick={() => setBits(symbolicParsed.value)}
                   >
-                    Use these permissions
+                    {tr('Use these permissions')}
                   </button>
                 </div>
               ) : (
@@ -235,7 +243,9 @@ export default function PermissionsCalculator() {
           </div>
 
           <div>
-            <p className="mb-1.5 text-[0.7rem] uppercase tracking-wider text-muted">Common modes</p>
+            <p className="mb-1.5 text-[0.7rem] uppercase tracking-wider text-muted">
+              {tr('Common modes')}
+            </p>
             <ul className="space-y-1">
               {examples.map((example) => (
                 <li

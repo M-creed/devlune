@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react';
 import { Panel, PanelHeader, ErrorNote } from '../../components/tools/Panel';
 import { CopyButton } from '../../components/common/CopyButton';
 import { parseUrl } from '../../lib/url';
+import { useTr } from '../../i18n';
 
 export default function UrlParser() {
+  const tr = useTr();
   const [input, setInput] = useState('');
   const result = useMemo(() => (input.trim() ? parseUrl(input) : null), [input]);
 
@@ -24,7 +26,7 @@ export default function UrlParser() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="URL"
+          title={tr('URL')}
           actions={
             <button
               type="button"
@@ -32,12 +34,12 @@ export default function UrlParser() {
               onClick={() => setInput('')}
               disabled={!input}
             >
-              Clear
+              {tr('Clear')}
             </button>
           }
         />
         <label className="sr-only" htmlFor="url-parse-input">
-          URL
+          {tr('URL')}
         </label>
         <textarea
           id="url-parse-input"
@@ -49,13 +51,14 @@ export default function UrlParser() {
         />
         {result?.ok === false ? <ErrorNote>{result.error}</ErrorNote> : null}
         <p className="hint mt-2">
-          Parsing uses the browser's own URL parser, so the components follow the WHATWG URL
-          standard exactly.
+          {tr(
+            "Parsing uses the browser's own URL parser, so the components follow the WHATWG URL standard exactly.",
+          )}
         </p>
       </Panel>
 
       <Panel>
-        <PanelHeader title="Components" />
+        <PanelHeader title={tr('Components')} />
         {result?.ok ? (
           <div className="space-y-3">
             <dl className="grid gap-1.5">
@@ -76,16 +79,17 @@ export default function UrlParser() {
             </dl>
             <div>
               <p className="mb-1 text-[0.7rem] uppercase tracking-wider text-muted">
-                Query parameters ({result.value.parameters.length})
+                {tr('Query parameters (')}
+                {result.value.parameters.length})
               </p>
               {result.value.parameters.length === 0 ? (
-                <p className="text-sm text-muted">This URL has no query parameters.</p>
+                <p className="text-sm text-muted">{tr('This URL has no query parameters.')}</p>
               ) : (
                 <table className="w-full overflow-hidden rounded-lg border border-line text-sm">
                   <thead>
                     <tr className="bg-surface-2 text-[0.68rem] uppercase tracking-wider text-muted">
-                      <th className="px-2.5 py-1.5 text-left font-medium">Key</th>
-                      <th className="px-2.5 py-1.5 text-left font-medium">Value</th>
+                      <th className="px-2.5 py-1.5 text-left font-medium">{tr('Key')}</th>
+                      <th className="px-2.5 py-1.5 text-left font-medium">{tr('Value')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -105,7 +109,7 @@ export default function UrlParser() {
             </div>
           </div>
         ) : (
-          <p className="text-sm text-muted">Paste a URL to see its parts.</p>
+          <p className="text-sm text-muted">{tr('Paste a URL to see its parts.')}</p>
         )}
       </Panel>
     </div>

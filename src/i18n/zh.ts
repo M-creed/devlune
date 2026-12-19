@@ -180,7 +180,6 @@ export const zh: Dictionary = {
       '把它列在这里，是为了让路线图诚实地反映现状。所有标注为可用的工具现在都能完整使用。',
     browseAvailable: '浏览可用工具',
     notesHeading: '说明',
-    englishLabelsNote: '这个工具内部的标签目前仍是英文。',
   },
 
   releasesPage: {
@@ -204,7 +203,7 @@ export const zh: Dictionary = {
     noNotes: '这个版本没有发布说明。',
     loadedFrom: (source: string, ms: number) => `来自 ${source} · ${ms} 毫秒 · 缓存几分钟`,
     unpublished: '未发布',
-    notesInEnglish: '发布说明以英文发布。',
+    notesInEnglish: '这些说明目前只有英文版。',
   },
 
   releasePage: {
@@ -376,10 +375,6 @@ export const zh: Dictionary = {
     body: '链接可能已经过期。工具目录里有现在所有可用的内容。',
     browseTools: '浏览工具',
     home: '首页',
-  },
-
-  legal: {
-    englishOnly: '本页仅以英文发布，以英文文本为准。',
   },
 
   common: {

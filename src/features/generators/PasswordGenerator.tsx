@@ -10,8 +10,10 @@ import {
   poolFor,
 } from '../../lib/password';
 import type { PasswordOptions } from '../../lib/password';
+import { useTr } from '../../i18n';
 
 export default function PasswordGenerator() {
+  const tr = useTr();
   const [options, setOptions] = useState<PasswordOptions>(DEFAULT_PASSWORD_OPTIONS);
   const [count, setCount] = useState(3);
   const [passwords, setPasswords] = useState<string[]>(() => {
@@ -54,7 +56,7 @@ export default function PasswordGenerator() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Options"
+          title={tr('Options')}
           actions={
             <button
               type="button"
@@ -62,7 +64,7 @@ export default function PasswordGenerator() {
               onClick={generate}
               disabled={!anySet}
             >
-              <RefreshCw size={13} /> Generate
+              <RefreshCw size={13} /> {tr('Generate')}
             </button>
           }
         />
@@ -70,7 +72,7 @@ export default function PasswordGenerator() {
           <div>
             <div className="flex items-center justify-between">
               <label className="label mb-0" htmlFor="password-length">
-                Length
+                {tr('Length')}
               </label>
               <span className="font-mono text-sm text-fg">{options.length}</span>
             </div>
@@ -90,28 +92,28 @@ export default function PasswordGenerator() {
               id="opt-upper"
               checked={options.uppercase}
               onChange={(value) => update({ uppercase: value })}
-              label="Uppercase"
+              label={tr('Uppercase')}
               description="A-Z"
             />
             <Toggle
               id="opt-lower"
               checked={options.lowercase}
               onChange={(value) => update({ lowercase: value })}
-              label="Lowercase"
+              label={tr('Lowercase')}
               description="a-z"
             />
             <Toggle
               id="opt-numbers"
               checked={options.numbers}
               onChange={(value) => update({ numbers: value })}
-              label="Numbers"
+              label={tr('Numbers')}
               description="0-9"
             />
             <Toggle
               id="opt-symbols"
               checked={options.symbols}
               onChange={(value) => update({ symbols: value })}
-              label="Symbols"
+              label={tr('Symbols')}
               description="!@#$%^&*"
             />
           </div>
@@ -120,13 +122,13 @@ export default function PasswordGenerator() {
             id="opt-ambiguous"
             checked={options.excludeAmbiguous}
             onChange={(value) => update({ excludeAmbiguous: value })}
-            label="Exclude ambiguous characters"
+            label={tr('Exclude ambiguous characters')}
             description="Removes O, 0, o, l, 1, I, | and similar characters that are easy to misread."
           />
 
           <div>
             <label className="label" htmlFor="password-count">
-              How many
+              {tr('How many')}
             </label>
             <input
               id="password-count"
@@ -140,8 +142,11 @@ export default function PasswordGenerator() {
           </div>
 
           <div className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs text-muted">
-            Estimated entropy: <span className="font-mono text-fg">{entropy} bits</span> (
-            {pool.length} possible characters){' '}
+            {tr('Estimated entropy:')}{' '}
+            <span className="font-mono text-fg">
+              {entropy} {tr('bits')}
+            </span>{' '}
+            ({pool.length} {tr('possible characters)')}{' '}
             <span className={strength.tone}>({strength.label})</span>
           </div>
           {error ? (
@@ -154,17 +159,17 @@ export default function PasswordGenerator() {
 
       <Panel>
         <PanelHeader
-          title="Generated passwords"
+          title={tr('Generated passwords')}
           actions={
             <CopyButton
               value={passwords.join('\n')}
-              label="Copy all"
+              label={tr('Copy all')}
               disabled={passwords.length === 0}
             />
           }
         />
         {passwords.length === 0 ? (
-          <Output value="" empty="Choose your options and press Generate." />
+          <Output value="" empty={tr('Choose your options and press Generate.')} />
         ) : (
           <ul className="space-y-1.5">
             {passwords.map((password) => (
@@ -173,14 +178,15 @@ export default function PasswordGenerator() {
                 className="flex items-center gap-2 rounded-lg border border-line bg-code px-2.5 py-2"
               >
                 <code className="flex-1 break-all text-[0.82rem] text-fg">{password}</code>
-                <CopyButton value={password} compact label="Copy password" />
+                <CopyButton value={password} compact label={tr('Copy password')} />
               </li>
             ))}
           </ul>
         )}
         <p className="hint mt-3">
-          Generated with crypto.getRandomValues and never stored, logged or sent anywhere. Save it
-          in a password manager before closing this page.
+          {tr(
+            'Generated with crypto.getRandomValues and never stored, logged or sent anywhere. Save it in a password manager before closing this page.',
+          )}
         </p>
       </Panel>
     </div>

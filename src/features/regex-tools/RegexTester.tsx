@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Panel, PanelHeader, ErrorNote } from '../../components/tools/Panel';
 import { highlight, runRegex } from '../../lib/regex';
 import type { RegexResult } from '../../lib/regex';
+import { useTr } from '../../i18n';
 
 const FLAGS: { flag: string; label: string; description: string }[] = [
   { flag: 'g', label: 'g', description: 'Global: find every match' },
@@ -34,6 +35,7 @@ const EXAMPLES = [
 ];
 
 export default function RegexTester() {
+  const tr = useTr();
   const [pattern, setPattern] = useState('');
   const [flags, setFlags] = useState('g');
   const [text, setText] = useState('');
@@ -87,7 +89,7 @@ export default function RegexTester() {
     <div className="space-y-4">
       <Panel>
         <PanelHeader
-          title="Pattern"
+          title={tr('Pattern')}
           actions={
             <button
               type="button"
@@ -95,7 +97,7 @@ export default function RegexTester() {
               onClick={run}
               disabled={!pattern}
             >
-              Test
+              {tr('Test')}
             </button>
           }
         />
@@ -107,7 +109,7 @@ export default function RegexTester() {
             onChange={(event) => setPattern(event.target.value)}
             placeholder="\\b(\\w+)@(\\w+\\.\\w+)\\b"
             spellCheck={false}
-            aria-label="Regular expression pattern"
+            aria-label={tr('Regular expression pattern')}
           />
           <span className="font-mono text-sm text-muted">/{flags}</span>
         </div>
@@ -148,7 +150,7 @@ export default function RegexTester() {
                 setResult(null);
               }}
             >
-              {example.label} example
+              {example.label} {tr('example')}
             </button>
           ))}
         </div>
@@ -157,7 +159,7 @@ export default function RegexTester() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel>
           <PanelHeader
-            title="Test text"
+            title={tr('Test text')}
             actions={
               <button
                 type="button"
@@ -165,27 +167,29 @@ export default function RegexTester() {
                 onClick={() => setText('')}
                 disabled={!text}
               >
-                Clear
+                {tr('Clear')}
               </button>
             }
           />
           <label className="sr-only" htmlFor="regex-text">
-            Test text
+            {tr('Test text')}
           </label>
           <textarea
             id="regex-text"
             className="textarea scrollbar-thin h-56 w-full"
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder="Paste the text to test the pattern against"
+            placeholder={tr('Paste the text to test the pattern against')}
             spellCheck={false}
           />
-          <p className="hint mt-2">{text.length.toLocaleString()} / 100,000 characters</p>
+          <p className="hint mt-2">
+            {text.length.toLocaleString()} {tr('/ 100,000 characters')}
+          </p>
         </Panel>
 
         <Panel>
           <PanelHeader
-            title="Result"
+            title={tr('Result')}
             actions={
               result?.ok ? (
                 <span className="badge">
@@ -197,18 +201,22 @@ export default function RegexTester() {
           />
           {timedOut ? (
             <ErrorNote>
-              The pattern took longer than 2 seconds and was stopped. That usually means
-              catastrophic backtracking; simplify nested quantifiers such as (a+)+.
+              {tr(
+                'The pattern took longer than 2 seconds and was stopped. That usually means catastrophic backtracking; simplify nested quantifiers such as (a+)+.',
+              )}
             </ErrorNote>
           ) : !result ? (
-            <p className="text-sm text-muted">Enter a pattern and press Test.</p>
+            <p className="text-sm text-muted">{tr('Enter a pattern and press Test.')}</p>
           ) : result.ok === false ? (
             <ErrorNote>{result.error}</ErrorNote>
           ) : (
             <>
-              <div className="tool-output scrollbar-thin max-h-56" aria-label="Highlighted matches">
+              <div
+                className="tool-output scrollbar-thin max-h-56"
+                aria-label={tr('Highlighted matches')}
+              >
                 {segments.length === 0 ? (
-                  <span className="text-muted">No matches.</span>
+                  <span className="text-muted">{tr('No matches.')}</span>
                 ) : (
                   segments.map((segment, index) =>
                     segment.match ? (
@@ -224,7 +232,8 @@ export default function RegexTester() {
               {result.warning ? <ErrorNote>{result.warning}</ErrorNote> : null}
               <div className="mt-3">
                 <p className="mb-1 text-[0.7rem] uppercase tracking-wider text-muted">
-                  Matches ({result.durationMs} ms)
+                  {tr('Matches (')}
+                  {result.durationMs} {tr('ms)')}
                 </p>
                 <ul className="scrollbar-thin max-h-40 space-y-1 overflow-auto">
                   {result.matches.map((match, index) => (
@@ -233,17 +242,18 @@ export default function RegexTester() {
                       className="rounded border border-line bg-code px-2 py-1 text-xs"
                     >
                       <span className="text-muted">
-                        #{index + 1} at {match.index}:{' '}
+                        #{index + 1} {tr('at')} {match.index}:{' '}
                       </span>
                       <span className="font-mono text-fg">{match.value || '(empty)'}</span>
                       {match.groups.length > 0 ? (
                         <span className="block text-[0.7rem] text-muted">
-                          Groups: {match.groups.map((group) => group ?? 'undefined').join(' | ')}
+                          {tr('Groups:')}{' '}
+                          {match.groups.map((group) => group ?? 'undefined').join(' | ')}
                         </span>
                       ) : null}
                       {Object.keys(match.named).length > 0 ? (
                         <span className="block text-[0.7rem] text-muted">
-                          Named:{' '}
+                          {tr('Named:')}{' '}
                           {Object.entries(match.named)
                             .map(([key, value]) => `${key}=${value ?? 'undefined'}`)
                             .join(', ')}

@@ -3,6 +3,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Panel, PanelHeader, ErrorNote } from '../../components/tools/Panel';
 import { CopyButton } from '../../components/common/CopyButton';
 import { jsonType, validateJson, formatBytes } from '../../lib/json';
+import { useTr } from '../../i18n';
 
 type JsonValue = unknown;
 
@@ -100,6 +101,7 @@ function Node({
 }
 
 export default function JsonViewer() {
+  const tr = useTr();
   const [input, setInput] = useState('');
   const [loaded, setLoaded] = useState<JsonValue | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
@@ -154,7 +156,7 @@ export default function JsonViewer() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Input"
+          title={tr('Input')}
           actions={
             <>
               <button
@@ -163,7 +165,7 @@ export default function JsonViewer() {
                 onClick={load}
                 disabled={!input.trim()}
               >
-                Load tree
+                {tr('Load tree')}
               </button>
               <button
                 type="button"
@@ -175,13 +177,13 @@ export default function JsonViewer() {
                 }}
                 disabled={!input}
               >
-                Clear
+                {tr('Clear')}
               </button>
             </>
           }
         />
         <label className="sr-only" htmlFor="viewer-input">
-          JSON input
+          {tr('JSON input')}
         </label>
         <textarea
           id="viewer-input"
@@ -199,7 +201,7 @@ export default function JsonViewer() {
 
       <Panel>
         <PanelHeader
-          title="Tree"
+          title={tr('Tree')}
           actions={
             <>
               <button
@@ -208,7 +210,7 @@ export default function JsonViewer() {
                 onClick={expandAll}
                 disabled={loaded === undefined}
               >
-                Expand all
+                {tr('Expand all')}
               </button>
               <button
                 type="button"
@@ -216,17 +218,17 @@ export default function JsonViewer() {
                 onClick={() => setExpanded(new Set(['$']))}
                 disabled={loaded === undefined}
               >
-                Collapse all
+                {tr('Collapse all')}
               </button>
               <CopyButton
                 value={loaded === undefined ? '' : JSON.stringify(loaded, null, 2)}
-                label="Copy"
+                label={tr('Copy')}
               />
             </>
           }
         />
         {loaded === undefined ? (
-          <p className="text-sm text-muted">Load a document to explore it as a tree.</p>
+          <p className="text-sm text-muted">{tr('Load a document to explore it as a tree.')}</p>
         ) : (
           <div className="scrollbar-thin max-h-[32rem] overflow-auto rounded-lg border border-line bg-code p-3">
             <Node

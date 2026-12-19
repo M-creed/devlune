@@ -4,10 +4,12 @@ import { CopyButton } from '../../components/common/CopyButton';
 import { Segmented } from '../../components/common/Segmented';
 import { Toggle } from '../../components/common/Toggle';
 import { decodeHtmlEntities, encodeHtmlEntities, entityCount } from '../../lib/html-entities';
+import { useTr } from '../../i18n';
 
 type Mode = 'encode' | 'decode';
 
 export default function HtmlEntityTool() {
+  const tr = useTr();
   const [mode, setMode] = useState<Mode>('encode');
   const [encodeQuotes, setEncodeQuotes] = useState(true);
   const [input, setInput] = useState('');
@@ -25,7 +27,7 @@ export default function HtmlEntityTool() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Input"
+          title={tr('Input')}
           actions={
             <button
               type="button"
@@ -33,13 +35,13 @@ export default function HtmlEntityTool() {
               onClick={() => setInput('')}
               disabled={!input}
             >
-              Clear
+              {tr('Clear')}
             </button>
           }
         />
         <div className="mb-3">
           <Segmented
-            label="Direction"
+            label={tr('Direction')}
             value={mode}
             onChange={setMode}
             options={[
@@ -49,7 +51,7 @@ export default function HtmlEntityTool() {
           />
         </div>
         <label className="sr-only" htmlFor="entity-input">
-          Input
+          {tr('Input')}
         </label>
         <textarea
           id="entity-input"
@@ -69,24 +71,34 @@ export default function HtmlEntityTool() {
               id="encode-quotes"
               checked={encodeQuotes}
               onChange={setEncodeQuotes}
-              label="Escape quotes"
+              label={tr('Escape quotes')}
               description='Turns double quotes into " and apostrophes into &#39;. Useful inside HTML attributes.'
             />
           </div>
         ) : (
           <InfoNote>
-            {entityCount()} named entities plus decimal and hexadecimal numeric entities are
-            supported. Unknown entities are left exactly as they are and listed below.
+            {entityCount()}{' '}
+            {tr(
+              'named entities plus decimal and hexadecimal numeric entities are supported. Unknown entities are left exactly as they are and listed below.',
+            )}
           </InfoNote>
         )}
       </Panel>
 
       <Panel>
-        <PanelHeader title="Output" actions={<CopyButton value={output} label="Copy" />} />
-        <Output value={output} empty="The converted value appears here." label="Output" />
+        <PanelHeader
+          title={tr('Output')}
+          actions={<CopyButton value={output} label={tr('Copy')} />}
+        />
+        <Output
+          value={output}
+          empty={tr('The converted value appears here.')}
+          label={tr('Output')}
+        />
         {decoded && decoded.unknown.length > 0 ? (
           <ErrorNote>
-            {decoded.unknown.length} entity or entities were not recognised and were left unchanged:{' '}
+            {decoded.unknown.length}{' '}
+            {tr('entity or entities were not recognised and were left unchanged:')}{' '}
             {decoded.unknown.slice(0, 6).join(', ')}
             {decoded.unknown.length > 6 ? '...' : ''}
           </ErrorNote>

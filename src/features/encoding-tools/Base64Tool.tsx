@@ -4,10 +4,12 @@ import { Panel, PanelHeader, Output, ErrorNote, InfoNote } from '../../component
 import { CopyButton } from '../../components/common/CopyButton';
 import { Segmented } from '../../components/common/Segmented';
 import { decodeBase64, encodeBase64 } from '../../lib/base64';
+import { useTr } from '../../i18n';
 
 type Mode = 'encode' | 'decode';
 
 export default function Base64Tool() {
+  const tr = useTr();
   const [mode, setMode] = useState<Mode>('encode');
   const [input, setInput] = useState('');
 
@@ -26,7 +28,7 @@ export default function Base64Tool() {
           actions={
             <>
               <Segmented
-                label="Direction"
+                label={tr('Direction')}
                 value={mode}
                 onChange={(value) => {
                   setMode(value);
@@ -45,13 +47,13 @@ export default function Base64Tool() {
                 }}
                 disabled={!input}
               >
-                Clear
+                {tr('Clear')}
               </button>
             </>
           }
         />
         <label className="sr-only" htmlFor="base64-input">
-          Input
+          {tr('Input')}
         </label>
         <textarea
           id="base64-input"
@@ -64,8 +66,9 @@ export default function Base64Tool() {
         />
         {!result.ok ? <ErrorNote>{result.error}</ErrorNote> : null}
         <InfoNote>
-          Base64 is an encoding, not encryption: anyone can decode it. It is also a text format, so
-          binary files are usually encoded in a different way for transport.
+          {tr(
+            'Base64 is an encoding, not encryption: anyone can decode it. It is also a text format, so binary files are usually encoded in a different way for transport.',
+          )}
         </InfoNote>
       </Panel>
 
@@ -82,16 +85,24 @@ export default function Base64Tool() {
                   setInput(output);
                 }}
                 disabled={!output}
-                title="Use the output as the new input and reverse the direction"
+                title={tr('Use the output as the new input and reverse the direction')}
               >
-                <ArrowLeftRight size={13} /> Swap
+                <ArrowLeftRight size={13} /> {tr('Swap')}
               </button>
-              <CopyButton value={output} label="Copy" />
+              <CopyButton value={output} label={tr('Copy')} />
             </>
           }
         />
-        <Output value={output} empty="The converted value appears here." label="Output" />
-        {output ? <p className="hint mt-2">{output.length} characters</p> : null}
+        <Output
+          value={output}
+          empty={tr('The converted value appears here.')}
+          label={tr('Output')}
+        />
+        {output ? (
+          <p className="hint mt-2">
+            {output.length} {tr('characters')}
+          </p>
+        ) : null}
       </Panel>
     </div>
   );

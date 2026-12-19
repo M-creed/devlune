@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react';
 import { Panel, PanelHeader, ErrorNote } from '../../components/tools/Panel';
 import { CopyButton } from '../../components/common/CopyButton';
 import { parseColor, relativeLuminance, toHex, toHsl, toRgb } from '../../lib/color';
+import { useTr } from '../../i18n';
 
 const SWATCHES = ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#111827', '#f8fafc'];
 
 export default function ColorConverter() {
+  const tr = useTr();
   const [input, setInput] = useState('#4f46e5');
   const result = useMemo(() => parseColor(input), [input]);
 
@@ -28,9 +30,9 @@ export default function ColorConverter() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
-        <PanelHeader title="Input colour" />
+        <PanelHeader title={tr('Input colour')} />
         <label className="label" htmlFor="color-input">
-          Any supported format
+          {tr('Any supported format')}
         </label>
         <input
           id="color-input"
@@ -71,7 +73,7 @@ export default function ColorConverter() {
       </Panel>
 
       <Panel>
-        <PanelHeader title="Conversions" />
+        <PanelHeader title={tr('Conversions')} />
         {result.ok ? (
           <>
             <ul className="space-y-1.5">
@@ -90,21 +92,22 @@ export default function ColorConverter() {
             </ul>
             <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-muted">
               <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
-                Contrast with white:{' '}
+                {tr('Contrast with white:')}{' '}
                 <span className="font-mono text-fg">{contrastWithWhite}:1</span>
               </div>
               <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
-                Contrast with black:{' '}
+                {tr('Contrast with black:')}{' '}
                 <span className="font-mono text-fg">{contrastWithBlack}:1</span>
               </div>
             </div>
             <p className="hint mt-2">
-              WCAG AA asks for 4.5:1 for normal text and 3:1 for large text. The ratios above use
-              the standard relative luminance formula.
+              {tr(
+                'WCAG AA asks for 4.5:1 for normal text and 3:1 for large text. The ratios above use the standard relative luminance formula.',
+              )}
             </p>
           </>
         ) : (
-          <p className="text-sm text-muted">Enter a valid colour to see every format.</p>
+          <p className="text-sm text-muted">{tr('Enter a valid colour to see every format.')}</p>
         )}
       </Panel>
     </div>

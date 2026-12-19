@@ -3,6 +3,7 @@ import { Search } from 'lucide-react';
 import { Panel, PanelHeader, ErrorNote } from '../../components/tools/Panel';
 import { CopyButton } from '../../components/common/CopyButton';
 import { EmptyNote, LoadingNote, MetaLine, ServerNote, useApiCall } from './network-ui';
+import { useTr } from '../../i18n';
 
 interface DnsRecord {
   name: string;
@@ -28,6 +29,7 @@ function recordsToText(result: DnsResult): string {
 }
 
 export default function DnsLookup() {
+  const tr = useTr();
   const [name, setName] = useState('');
   const [type, setType] = useState<string>('A');
   const { loading, data, meta, error, run } = useApiCall<DnsResult>();
@@ -40,7 +42,7 @@ export default function DnsLookup() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Domain"
+          title={tr('Domain')}
           actions={
             <button
               type="button"
@@ -54,7 +56,7 @@ export default function DnsLookup() {
           }
         />
         <label className="sr-only" htmlFor="dns-lookup-name">
-          Domain name
+          {tr('Domain name')}
         </label>
         <input
           id="dns-lookup-name"
@@ -70,7 +72,7 @@ export default function DnsLookup() {
         />
         <div className="mt-3 flex items-center gap-2">
           <label className="text-xs text-muted" htmlFor="dns-lookup-type">
-            Record type
+            {tr('Record type')}
           </label>
           <select
             id="dns-lookup-type"
@@ -86,21 +88,25 @@ export default function DnsLookup() {
           </select>
         </div>
         <ServerNote>
-          Browsers cannot make DNS queries, so the lookup goes through our endpoint to a
-          DNS-over-HTTPS resolver (Google Public DNS, with Cloudflare as a fallback). Only the
-          domain and record type are sent.
+          {tr(
+            'Browsers cannot make DNS queries, so the lookup goes through our endpoint to a DNS-over-HTTPS resolver (Google Public DNS, with Cloudflare as a fallback). Only the domain and record type are sent.',
+          )}
         </ServerNote>
         <MetaLine meta={meta} />
       </Panel>
 
       <Panel>
         <PanelHeader
-          title="Records"
+          title={tr('Records')}
           actions={
-            <CopyButton value={data ? recordsToText(data) : ''} label="Copy" disabled={!data} />
+            <CopyButton
+              value={data ? recordsToText(data) : ''}
+              label={tr('Copy')}
+              disabled={!data}
+            />
           }
         />
-        {loading ? <LoadingNote label="Asking the resolver..." /> : null}
+        {loading ? <LoadingNote label={tr('Asking the resolver...')} /> : null}
         {!loading && error ? <ErrorNote>{error}</ErrorNote> : null}
         {!loading && !error && data ? (
           <div className="space-y-3">
@@ -109,7 +115,9 @@ export default function DnsLookup() {
                 {data.status}
               </span>
               <span className="badge">{data.type}</span>
-              <span className="text-muted">{data.records.length} record(s)</span>
+              <span className="text-muted">
+                {data.records.length} {tr('record(s)')}
+              </span>
             </div>
 
             {data.records.length > 0 ? (
@@ -117,10 +125,10 @@ export default function DnsLookup() {
                 <table className="w-full text-left text-[0.75rem]">
                   <thead className="bg-surface-2 text-[0.68rem] uppercase tracking-wider text-muted">
                     <tr>
-                      <th className="px-2.5 py-2 font-medium">Name</th>
-                      <th className="px-2.5 py-2 font-medium">Type</th>
-                      <th className="px-2.5 py-2 font-medium">TTL</th>
-                      <th className="px-2.5 py-2 font-medium">Value</th>
+                      <th className="px-2.5 py-2 font-medium">{tr('Name')}</th>
+                      <th className="px-2.5 py-2 font-medium">{tr('Type')}</th>
+                      <th className="px-2.5 py-2 font-medium">{tr('TTL')}</th>
+                      <th className="px-2.5 py-2 font-medium">{tr('Value')}</th>
                     </tr>
                   </thead>
                   <tbody className="font-mono">
@@ -149,7 +157,7 @@ export default function DnsLookup() {
             {data.authority.length > 0 ? (
               <div>
                 <p className="mb-1.5 text-[0.7rem] uppercase tracking-wider text-muted">
-                  Authority section
+                  {tr('Authority section')}
                 </p>
                 <ul className="space-y-1 font-mono text-[0.72rem] text-fg-soft">
                   {data.authority.slice(0, 6).map((record, index) => (
@@ -163,7 +171,7 @@ export default function DnsLookup() {
           </div>
         ) : null}
         {!loading && !error && !data ? (
-          <EmptyNote>Enter a domain and pick a record type.</EmptyNote>
+          <EmptyNote>{tr('Enter a domain and pick a record type.')}</EmptyNote>
         ) : null}
       </Panel>
     </div>

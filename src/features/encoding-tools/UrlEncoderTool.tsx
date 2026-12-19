@@ -8,11 +8,13 @@ import {
   encodeFullUrl,
   encodeUrlComponent,
 } from '../../lib/url';
+import { useTr } from '../../i18n';
 
 type Mode = 'encode' | 'decode';
 type Variant = 'component' | 'full';
 
 export default function UrlEncoderTool() {
+  const tr = useTr();
   const [mode, setMode] = useState<Mode>('encode');
   const [variant, setVariant] = useState<Variant>('component');
   const [input, setInput] = useState('');
@@ -31,7 +33,7 @@ export default function UrlEncoderTool() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Input"
+          title={tr('Input')}
           actions={
             <button
               type="button"
@@ -39,13 +41,13 @@ export default function UrlEncoderTool() {
               onClick={() => setInput('')}
               disabled={!input}
             >
-              Clear
+              {tr('Clear')}
             </button>
           }
         />
         <div className="mb-3 flex flex-wrap gap-2">
           <Segmented
-            label="Direction"
+            label={tr('Direction')}
             value={mode}
             onChange={setMode}
             options={[
@@ -54,7 +56,7 @@ export default function UrlEncoderTool() {
             ]}
           />
           <Segmented
-            label="Scope"
+            label={tr('Scope')}
             value={variant}
             onChange={setVariant}
             options={[
@@ -64,7 +66,7 @@ export default function UrlEncoderTool() {
           />
         </div>
         <label className="sr-only" htmlFor="url-input">
-          Input
+          {tr('Input')}
         </label>
         <textarea
           id="url-input"
@@ -86,9 +88,20 @@ export default function UrlEncoderTool() {
       </Panel>
 
       <Panel>
-        <PanelHeader title="Output" actions={<CopyButton value={output} label="Copy" />} />
-        <Output value={output} empty="The converted value appears here." label="Output" />
-        {output ? <p className="hint mt-2">{output.length} characters</p> : null}
+        <PanelHeader
+          title={tr('Output')}
+          actions={<CopyButton value={output} label={tr('Copy')} />}
+        />
+        <Output
+          value={output}
+          empty={tr('The converted value appears here.')}
+          label={tr('Output')}
+        />
+        {output ? (
+          <p className="hint mt-2">
+            {output.length} {tr('characters')}
+          </p>
+        ) : null}
       </Panel>
     </div>
   );

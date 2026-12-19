@@ -3,8 +3,10 @@ import { Panel, PanelHeader, Output } from '../../components/tools/Panel';
 import { CopyButton } from '../../components/common/CopyButton';
 import { hashAll, hashAlgorithms } from '../../lib/hash';
 import type { HashAlgorithm } from '../../lib/hash';
+import { useTr } from '../../i18n';
 
 export default function HashGenerator() {
+  const tr = useTr();
   const [input, setInput] = useState('');
   const [algorithm, setAlgorithm] = useState<HashAlgorithm>('SHA-256');
   const [digests, setDigests] = useState<Record<string, string>>({});
@@ -38,7 +40,7 @@ export default function HashGenerator() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Text to hash"
+          title={tr('Text to hash')}
           actions={
             <button type="button" className="btn btn-sm btn-primary" onClick={run} disabled={busy}>
               {busy ? 'Hashing...' : 'Hash'}
@@ -46,19 +48,19 @@ export default function HashGenerator() {
           }
         />
         <label className="sr-only" htmlFor="hash-input">
-          Text to hash
+          {tr('Text to hash')}
         </label>
         <textarea
           id="hash-input"
           className="textarea scrollbar-thin h-48 w-full"
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder="Paste the text to hash"
+          placeholder={tr('Paste the text to hash')}
           spellCheck={false}
         />
         <div className="mt-3 flex items-center gap-2">
           <label className="text-xs text-muted" htmlFor="hash-algorithm">
-            Algorithm
+            {tr('Algorithm')}
           </label>
           <select
             id="hash-algorithm"
@@ -72,7 +74,7 @@ export default function HashGenerator() {
               </option>
             ))}
           </select>
-          <span className="hint ml-auto">SHA-256 computes all three digests</span>
+          <span className="hint ml-auto">{tr('SHA-256 computes all three digests')}</span>
         </div>
         {error ? (
           <p className="mt-2 text-xs text-danger" role="alert">
@@ -83,8 +85,8 @@ export default function HashGenerator() {
 
       <Panel>
         <PanelHeader
-          title="Digests"
-          actions={<CopyButton value={output} label="Copy" disabled={!output} />}
+          title={tr('Digests')}
+          actions={<CopyButton value={output} label={tr('Copy')} disabled={!output} />}
         />
         {output ? (
           <div className="space-y-2">
@@ -99,11 +101,12 @@ export default function HashGenerator() {
             ))}
           </div>
         ) : (
-          <Output value="" empty="Digests appear here after you press Hash." />
+          <Output value="" empty={tr('Digests appear here after you press Hash.')} />
         )}
         <p className="hint mt-3">
-          Hashing is one-way: it cannot be reversed. It is not encryption, and a bare hash is not a
-          safe way to store passwords; use bcrypt, scrypt or Argon2 for that.
+          {tr(
+            'Hashing is one-way: it cannot be reversed. It is not encryption, and a bare hash is not a safe way to store passwords; use bcrypt, scrypt or Argon2 for that.',
+          )}
         </p>
       </Panel>
     </div>

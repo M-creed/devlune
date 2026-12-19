@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Panel, PanelHeader, ErrorNote } from '../../components/tools/Panel';
 import { identifyHash } from '../../lib/hash-identify';
+import { useTr } from '../../i18n';
 
 export default function HashIdentifier() {
+  const tr = useTr();
   const [input, setInput] = useState('');
   const result = useMemo(() => (input.trim() ? identifyHash(input) : null), [input]);
 
@@ -10,7 +12,7 @@ export default function HashIdentifier() {
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel>
         <PanelHeader
-          title="Hash"
+          title={tr('Hash')}
           actions={
             <button
               type="button"
@@ -18,12 +20,12 @@ export default function HashIdentifier() {
               onClick={() => setInput('')}
               disabled={!input}
             >
-              Clear
+              {tr('Clear')}
             </button>
           }
         />
         <label className="sr-only" htmlFor="hash-identify-input">
-          Hash
+          {tr('Hash')}
         </label>
         <textarea
           id="hash-identify-input"
@@ -35,26 +37,29 @@ export default function HashIdentifier() {
         />
         {result?.ok === false ? <ErrorNote>{result.error}</ErrorNote> : null}
         <p className="hint mt-2">
-          Paste a hash digest, a crypt-format string such as $2b$12$... or a hex value. Nothing is
-          cracked or looked up online.
+          {tr(
+            'Paste a hash digest, a crypt-format string such as $2b$12$... or a hex value. Nothing is cracked or looked up online.',
+          )}
         </p>
       </Panel>
 
       <Panel>
-        <PanelHeader title="Possible algorithms" />
+        <PanelHeader title={tr('Possible algorithms')} />
         {!result ? (
           <p className="text-sm text-muted">
-            Paste a hash to see which algorithms could produce it.
+            {tr('Paste a hash to see which algorithms could produce it.')}
           </p>
         ) : result.ok ? (
           <div className="space-y-2">
             <p className="text-xs text-muted">
-              Length: <span className="font-mono text-fg">{result.length}</span> characters
+              {tr('Length:')} <span className="font-mono text-fg">{result.length}</span>{' '}
+              {tr('characters')}
             </p>
             {result.guesses.length === 0 ? (
               <p className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm text-muted">
-                No common algorithm matches this length. It may be a truncated digest, a custom
-                format, or not a hash at all.
+                {tr(
+                  'No common algorithm matches this length. It may be a truncated digest, a custom format, or not a hash at all.',
+                )}
               </p>
             ) : (
               <ul className="space-y-2">
@@ -79,9 +84,9 @@ export default function HashIdentifier() {
               </ul>
             )}
             <p className="hint">
-              Length narrows the field but never proves the algorithm: several algorithms produce
-              the same output size, and a salt or pepper changes the value without changing the
-              length.
+              {tr(
+                'Length narrows the field but never proves the algorithm: several algorithms produce the same output size, and a salt or pepper changes the value without changing the length.',
+              )}
             </p>
           </div>
         ) : null}

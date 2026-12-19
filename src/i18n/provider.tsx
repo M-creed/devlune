@@ -9,6 +9,7 @@ import type { Dictionary } from './en';
 import { defaultLang, dirOf, isLang, languageMeta } from './languages';
 import type { Lang } from './languages';
 import { localizedCategory, localizedTool } from './tools';
+import { changelogStrings, guideStrings, legalStrings, toolStrings } from './ui-strings';
 import { zh } from './zh';
 
 const dictionaries: Record<Lang, Dictionary> = { en, ar, zh };
@@ -58,6 +59,16 @@ export function I18nProvider({ children }: { children: ReactNode }) {
           name: '',
           description: category.description,
         }).description,
+      tr: (english) => {
+        if (lang === 'en') return english;
+        return (
+          toolStrings[lang]?.[english] ??
+          legalStrings[lang]?.[english] ??
+          changelogStrings[lang]?.[english] ??
+          guideStrings[lang]?.[english] ??
+          english
+        );
+      },
     }),
     [lang, setLang],
   );

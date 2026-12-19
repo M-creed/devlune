@@ -27,7 +27,7 @@ function ToolSkeleton() {
 
 export function ToolPage() {
   const { slug = '' } = useParams();
-  const { lang, t, toolName, toolDescription, categoryName } = useI18n();
+  const { t, tr, toolName, toolDescription, categoryName } = useI18n();
   const tool = getTool(slug);
   const { recordVisit, isFavorite, toggleFavorite } = usePreferences();
   const available = tool?.status === 'available';
@@ -142,9 +142,6 @@ export function ToolPage() {
           </div>
         )}
       </div>
-      {lang !== 'en' ? (
-        <p className="mt-2 text-[0.68rem] text-muted">{t.toolPage.englishLabelsNote}</p>
-      ) : null}
 
       <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div>
@@ -162,7 +159,7 @@ export function ToolPage() {
                     <span className="font-mono text-[0.72rem] text-brand">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    {step}
+                    {tr(step)}
                   </li>
                 ))}
               </ol>
@@ -170,7 +167,7 @@ export function ToolPage() {
                 <ul className="mt-3 space-y-1.5 border-t border-line pt-2.5">
                   {guide.notes.map((note) => (
                     <li key={note} className="text-[0.78rem] leading-relaxed text-muted">
-                      {note}
+                      {tr(note)}
                     </li>
                   ))}
                 </ul>
