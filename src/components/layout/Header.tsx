@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, Search, Tag, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { site } from '../../config/site';
 import { categories } from '../../data/tool-meta';
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
 import { SearchDialog } from './SearchDialog';
+import { ReleasesMenu, ReleasesMenuMobile } from './ReleasesMenu';
+import type { ReleaseSummary } from './ReleasesMenu';
+import { useApiCall } from '../../features/web-tools/network-ui';
 import { GitHubIcon } from '../common/GitHubIcon';
 
 const navItems = [
@@ -19,6 +22,14 @@ const navItems = [
 export function Header() {
   const [openAtPath, setOpenAtPath] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [releasesLoaded, setReleasesLoaded] = useState(false);
+  const releases = useApiCall<{ releases: ReleaseSummary[]; repository: string }>();
+
+  const loadReleases = () => {
+    if (releasesLoaded && !releases.error) return;
+    setReleasesLoaded(true);
+    void releases.run('/api/releases', {});
+  };
   const location = useLocation();
   const menuOpen = openAtPath === location.pathname;
 
@@ -79,13 +90,7 @@ export function Header() {
           >
             <GitHubIcon size={16} />
           </a>
-          <Link
-            to="/releases"
-            className="btn btn-ghost hidden h-9 items-center gap-1.5 px-2.5 text-[0.8rem] text-muted hover:text-fg lg:inline-flex"
-          >
-            <Tag size={15} />
-            Releases
-          </Link>
+          <ReleasesMenu releases={releases} onOpen={loadReleases} />
           <ThemeToggle />
           <button
             type="button"
@@ -122,13 +127,11 @@ export function Header() {
               >
                 <GitHubIcon size={15} /> GitHub
               </a>
-              <Link
-                to="/releases"
-                className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm text-fg-soft hover:bg-surface-2"
-                onClick={() => setOpenAtPath(null)}
-              >
-                <Tag size={15} /> Releases
-              </Link>
+              <ReleasesMenuMobile
+                releases={releases}
+                onOpen={loadReleases}
+                onNavigate={() => setOpenAtPath(null)}
+              />
             </nav>
             <div className="mt-3 border-t border-line pt-3">
               <p className="mb-2 px-2 font-mono text-[0.65rem] uppercase tracking-wider text-muted">
