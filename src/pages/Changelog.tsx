@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { site } from '../config/site';
 import { releases, sectionLabels } from '../data/releases';
+import { renderInline } from '../lib/markdown';
 import { useSeo } from '../lib/seo';
 
 const tone: Record<string, string> = {
@@ -55,7 +56,9 @@ export function ChangelogPage() {
                 GitHub release →
               </a>
             </div>
-            <p className="mt-1.5 text-[0.85rem] leading-relaxed text-fg-soft">{release.summary}</p>
+            <p className="mt-1.5 text-[0.85rem] leading-relaxed text-fg-soft">
+              {renderInline(release.summary)}
+            </p>
 
             <div className="mt-3 space-y-3">
               {release.sections.map((section) => (
@@ -70,7 +73,7 @@ export function ChangelogPage() {
                         className="flex gap-2 text-[0.82rem] leading-relaxed text-muted"
                       >
                         <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-line-strong" />
-                        {item}
+                        <span>{renderInline(item)}</span>
                       </li>
                     ))}
                   </ul>

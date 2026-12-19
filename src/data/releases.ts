@@ -6,6 +6,7 @@ export interface ReleaseSection {
 export interface Release {
   version: string;
   date: string;
+  title?: string;
   summary: string;
   sections: ReleaseSection[];
 }
@@ -19,24 +20,28 @@ export const releases: Release[] = [
   {
     version: '0.2.0',
     date: '2026-12-19',
+    title: 'Network tools, and copy that tells the truth',
     summary:
-      'Five network tools answered by a small serverless endpoint, a Versions page fed by GitHub, and copy that says exactly what leaves the browser.',
+      'Five network tools with a real endpoint behind each one, a Versions page fed by GitHub, and copy across the site that says exactly what leaves the browser.',
     sections: [
       {
         type: 'added',
         items: [
-          'DNS lookup, IP lookup, HTTP header inspection, TLS certificate inspection and public IP, each answered by a function on this domain instead of a third-party API.',
-          'What each network tool sends: DNS lookup sends the hostname, IP lookup sends the address or hostname you type, HTTP headers sends the URL, TLS certificate sends the hostname, and public IP sends nothing but the request itself.',
-          'Guards on those endpoints: input validation, a per-address rate limit, a request timeout and a size cap, with the upstream answer passed back and nothing stored.',
-          'A Versions page that lists the real GitHub releases, read through an endpoint that caches the answer for a few minutes so the browser never talks to GitHub directly.',
+          '**DNS lookup** (`/api/dns-lookup`): A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV and PTR records for a hostname. Sends the hostname. Asks Google Public DNS, and falls back to Cloudflare if the first does not answer.',
+          '**IP lookup** (`/api/ip-lookup`): country, region, city, coordinates, timezone, ASN, organisation and ISP for an address or hostname. Sends the address or hostname you type.',
+          '**HTTP headers** (`/api/http-headers`): the status line, the response headers and the redirect chain for a URL, up to three redirects, with every destination checked before it is followed. Sends the URL.',
+          '**TLS certificate** (`/api/ssl-certificate`): issuer, subject, validity window, subject alternative names and days remaining for a hostname, and it says so when a certificate has expired or is self-signed. Sends the hostname.',
+          '**Public IP** (`/api/public-ip`): the address your connection arrives from, and whether it is IPv4 or IPv6. Sends nothing but the request itself; no third party is asked.',
+          'Guards on all five: the input is validated before any request leaves the server, each caller gets 20 requests a minute (60 for public IP), an upstream call times out after 7 to 8 seconds instead of hanging, and no query is written anywhere.',
+          "**Versions page** at `/releases`, listing the repository's real GitHub releases through `/api/releases`, which caches the answer at the edge for a few minutes so the browser never calls GitHub directly.",
           'Releases links in the header and the footer.',
         ],
       },
       {
         type: 'changed',
         items: [
-          'Canonical URLs, Open Graph URLs, robots.txt and the sitemap now derive from one configured site URL instead of a hard-coded placeholder.',
-          'The homepage, guide, about page, tools directory, footer and per-tool privacy note describe the network tools as server-assisted, and no longer claim that everything runs in the browser.',
+          'Canonical URLs, Open Graph URLs, `robots.txt` and the sitemap now derive from one configured site URL instead of a hard-coded placeholder.',
+          'The homepage, guide, about page, tools directory, footer and the per-tool privacy note now describe the network tools as server-assisted, and no longer claim that everything runs in the browser.',
           'The guide reads its tool count from the registry and lists the categories in their current order.',
           'Category order: database, Linux, security, web and network, JSON, encoding, generators, regex.',
         ],
@@ -44,15 +49,17 @@ export const releases: Release[] = [
       {
         type: 'fixed',
         items: [
-          'The Nginx helper no longer generates an HTTP-only configuration that redirects to https, and no longer lists www twice in server_name.',
-          'The Nginx helper rejects a domain that cannot work (an IP address, a space, a wildcard, a missing TLD, an illegal character) and explains why, instead of producing a plausible but broken configuration.',
-          'The five serverless functions import their helpers with explicit .js extensions, so the module build stops failing at runtime.',
+          'The Nginx helper no longer generates an HTTP-only configuration that redirects to `https`, and no longer lists `www` twice in `server_name`.',
+          'The Nginx helper rejects a domain that cannot work (an IP address, a space, a wildcard, a missing TLD, an illegal character) and says why, instead of producing a plausible but broken configuration.',
+          'The five serverless functions import their helpers with explicit `.js` extensions, so the module build stops failing at runtime.',
         ],
       },
       {
         type: 'known',
         items: [
           'The network tools answer from this deployment, so a blocked upstream (a GitHub rate limit, a slow DNS server) shows as an error instead of a cached answer.',
+          'The rate limit is counted per running instance, so it slows a single caller down rather than enforcing a global quota.',
+          'DNS answers come from a public resolver, not from your own: a record that exists only on a private resolver will not appear.',
           'Canonical URLs and the sitemap point at the Vercel deployment until a custom domain is configured.',
         ],
       },
@@ -98,9 +105,9 @@ export const releases: Release[] = [
 export const latestRelease = releases[0];
 
 export const sectionLabels: Record<ReleaseSection['type'], string> = {
-  added: 'Added',
-  changed: 'Changed',
-  fixed: 'Fixed',
-  security: 'Security',
-  known: 'Known limitations',
+  added: '✨ Added',
+  changed: '🔧 Changed',
+  fixed: '🐛 Fixed',
+  security: '🔒 Security',
+  known: '⚠️ Known limitations',
 };

@@ -1,9 +1,9 @@
 import { useCallback, useEffect } from 'react';
-import type { ReactNode } from 'react';
 import { ExternalLink, RefreshCw, Tag } from 'lucide-react';
 import { site } from '../config/site';
 import { useSeo } from '../lib/seo';
 import { useApiCall } from '../features/web-tools/network-ui';
+import { renderMarkdown } from '../lib/markdown';
 
 interface ReleaseEntry {
   tag: string;
@@ -13,66 +13,6 @@ interface ReleaseEntry {
   prerelease: boolean;
   draft: boolean;
   notes: string;
-}
-
-/** Renders the release notes as they are: headings, bullets and paragraphs. */
-function renderNotes(notes: string): ReactNode[] {
-  const nodes: ReactNode[] = [];
-  let bullets: string[] = [];
-
-  const flush = () => {
-    if (bullets.length === 0) return;
-    nodes.push(
-      <ul key={`ul-${nodes.length}`} className="mt-1.5 list-disc space-y-1 pl-4">
-        {bullets.map((item, index) => (
-          <li key={index}>{item}</li>
-        ))}
-      </ul>,
-    );
-    bullets = [];
-  };
-
-  for (const raw of notes.split('\n')) {
-    const line = raw.trimEnd();
-    if (!line.trim()) {
-      flush();
-      continue;
-    }
-    if (line.startsWith('### ')) {
-      flush();
-      nodes.push(
-        <h3
-          key={`h-${nodes.length}`}
-          className="mt-3 text-[0.68rem] uppercase tracking-wider text-muted"
-        >
-          {line.slice(4)}
-        </h3>,
-      );
-      continue;
-    }
-    if (line.startsWith('## ') || line.startsWith('# ')) {
-      flush();
-      const text = line.replace(/^#+\s+/, '');
-      nodes.push(
-        <h3 key={`h-${nodes.length}`} className="mt-3 text-[0.72rem] font-semibold text-fg">
-          {text}
-        </h3>,
-      );
-      continue;
-    }
-    if (line.startsWith('- ') || line.startsWith('* ')) {
-      bullets.push(line.slice(2));
-      continue;
-    }
-    flush();
-    nodes.push(
-      <p key={`p-${nodes.length}`} className="mt-1.5">
-        {line}
-      </p>,
-    );
-  }
-  flush();
-  return nodes;
 }
 
 function formatDate(value: string | null): string {
@@ -220,7 +160,7 @@ export function ReleasesPage() {
                 </div>
                 {release.notes ? (
                   <div className="mt-3 text-[0.78rem] leading-relaxed text-fg-soft">
-                    {renderNotes(release.notes)}
+                    {renderMarkdown(release.notes)}
                   </div>
                 ) : (
                   <p className="mt-2 text-[0.8rem] text-muted">This release has no notes.</p>

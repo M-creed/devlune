@@ -18,7 +18,9 @@ const lines: string[] = [
 ];
 
 for (const release of releases) {
-  lines.push(`## [${release.version}] - ${release.date}`, '', release.summary, '');
+  lines.push(`## [${release.version}] - ${release.date}`, '');
+  if (release.title) lines.push(`**${release.title}**`, '');
+  lines.push(release.summary, '');
   for (const section of release.sections) {
     lines.push(`### ${sectionLabels[section.type]}`, '');
     for (const item of section.items) lines.push(`- ${item}`);
