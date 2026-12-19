@@ -125,7 +125,7 @@ export function ToolPage() {
           </div>
         ) : (
           <div className="p-6">
-            <h2 className="text-base font-semibold">This tool is not available yet</h2>
+            <h2 className="h-section">This tool is not available yet</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
               {tool.plannedNote} It is listed here so the roadmap is honest about what exists. Every
               tool marked as available works fully today.
@@ -141,7 +141,7 @@ export function ToolPage() {
         <div>
           {guide ? (
             <section className="card-c" aria-labelledby="how-to-use">
-              <h2 id="how-to-use" className="text-[0.9rem] font-semibold">
+              <h2 id="how-to-use" className="h-section">
                 How to use it
               </h2>
               <ol className="mt-2 space-y-1.5">
@@ -172,7 +172,7 @@ export function ToolPage() {
 
         <aside className="space-y-3">
           <section className="card-c">
-            <h2 className="text-[0.85rem] font-semibold">Privacy</h2>
+            <h2 className="h-section">Privacy</h2>
             <p className="text-[0.78rem] leading-relaxed text-muted">
               {!available
                 ? 'When this tool ships, requests will go through the DevLune backend proxy, and the page will say exactly which external service is contacted.'
@@ -184,7 +184,7 @@ export function ToolPage() {
 
           {related.length > 0 ? (
             <section className="card-c">
-              <h2 className="text-[0.85rem] font-semibold">Related</h2>
+              <h2 className="h-section">Related</h2>
               <ul className="space-y-1">
                 {related.map((item) => (
                   <li key={item.slug}>

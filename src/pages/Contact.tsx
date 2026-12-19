@@ -14,7 +14,7 @@ export function ContactPage() {
   return (
     <div className="container-page py-10 sm:py-14">
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-3xl font-semibold tracking-tight">Contact</h1>
+        <h1 className="h-page">Contact</h1>
         <p className="mt-3 text-base leading-relaxed text-fg-soft">
           DevLune is a small open-source project, so all communication happens in the public issue
           tracker. That keeps answers searchable for everyone who hits the same problem.
@@ -28,7 +28,7 @@ export function ContactPage() {
             className="card group p-5 transition-colors hover:border-brand-line hover:bg-surface-2"
           >
             <MessageSquare size={20} className="text-brand" />
-            <h2 className="mt-3 text-base font-semibold">Report a bug or suggest a tool</h2>
+            <h2 className="mt-3 h-section">Report a bug or suggest a tool</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted">
               Open an issue with the tool name, what you expected and what happened. Include the
               input if it is not sensitive.
@@ -40,7 +40,7 @@ export function ContactPage() {
 
           <div className="card p-5">
             <ShieldAlert size={20} className="text-brand" />
-            <h2 className="mt-3 text-base font-semibold">Security issues</h2>
+            <h2 className="mt-3 h-section">Security issues</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted">
               If you find a vulnerability, please do not open a public issue. Use GitHub's private
               vulnerability reporting on the repository instead, and give the project time to

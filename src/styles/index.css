@@ -375,17 +375,41 @@
     background: var(--surface-2);
   }
 
+  /* One heading scale for every page that carries long text. */
+  .h-page {
+    font-size: 1.875rem;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  @media (min-width: 640px) {
+    .h-page {
+      font-size: 2.25rem;
+    }
+  }
+  .h-section {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .h-sub {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
   .prose-page h2 {
-    font-size: 1.15rem;
-    font-weight: 650;
-    margin-top: 2rem;
-    margin-bottom: 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
   }
   .prose-page h3 {
-    font-size: 1rem;
-    font-weight: 650;
-    margin-top: 1.4rem;
-    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 1.25rem;
+    margin-bottom: 0.35rem;
   }
   .prose-page p,
   .prose-page li {
@@ -757,7 +781,7 @@
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 1.5rem;
 }
-.foot-grid-c h4 {
+.foot-grid-c .foot-label {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.1em;

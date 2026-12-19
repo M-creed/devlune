@@ -55,7 +55,7 @@ export function LicensePage() {
     <div className="container-page py-8 sm:py-10">
       <div className="max-w-3xl">
         <p className="font-mono text-[0.7rem] text-muted">license</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">MIT License</h1>
+        <h1 className="mt-2 h-page">MIT License</h1>
         <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">
           DevLune is open source under the MIT licence. It is one of the most permissive licences
           available: you can use the code for almost anything, including commercial work, as long as
@@ -64,7 +64,7 @@ export function LicensePage() {
         </p>
 
         <section className="card-c mt-6" aria-labelledby="plain">
-          <h2 id="plain" className="text-[0.95rem] font-semibold">
+          <h2 id="plain" className="h-section">
             What it means in practice
           </h2>
           <div className="mt-3 grid gap-4 sm:grid-cols-3">
@@ -113,7 +113,7 @@ export function LicensePage() {
 
         <section className="mt-5" aria-labelledby="text">
           <div className="mb-2 flex flex-wrap items-center gap-3">
-            <h2 id="text" className="text-[0.95rem] font-semibold">
+            <h2 id="text" className="h-section">
               The full licence
             </h2>
             <a

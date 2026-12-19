@@ -15,7 +15,7 @@ export function AboutPage() {
   return (
     <div className="container-page py-10 sm:py-14">
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-3xl font-semibold tracking-tight">About DevLune</h1>
+        <h1 className="h-page">About DevLune</h1>
         <p className="mt-4 text-base leading-relaxed text-fg-soft">
           DevLune is a free developer toolkit: a single place for the small, repetitive tasks that
           break focus, such as formatting a JSON payload, decoding a token, generating a UUID or

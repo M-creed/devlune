@@ -86,7 +86,7 @@ export function HomePage() {
 
       <section className="container-page py-10 sm:py-12">
         <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 className="text-[1.05rem] font-semibold tracking-tight">Popular tools</h2>
+          <h2 className="h-section">Popular tools</h2>
           <p className="text-[0.8rem] text-muted">The ones developers reach for most often.</p>
           <Link to="/tools" className="ml-auto font-mono text-[0.72rem] text-brand hover:underline">
             All tools →
@@ -101,7 +101,7 @@ export function HomePage() {
 
       <section className="container-page pb-10 sm:pb-12">
         <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 className="text-[1.05rem] font-semibold tracking-tight">Browse by category</h2>
+          <h2 className="h-section">Browse by category</h2>
           <p className="text-[0.8rem] text-muted">Eight focused groups.</p>
           <Link
             to="/categories"
@@ -134,7 +134,7 @@ export function HomePage() {
       <section className="strip py-9">
         <div className="container-page">
           <div className="mb-4 flex flex-wrap items-baseline gap-x-3">
-            <h2 className="text-[1.05rem] font-semibold tracking-tight">Why DevLune?</h2>
+            <h2 className="h-section">Why DevLune?</h2>
             <p className="text-[0.8rem] text-muted">
               Most tools ask you to paste data into someone else's server.
             </p>
@@ -153,7 +153,7 @@ export function HomePage() {
       <section className="container-page py-10">
         <div className="card-c cta-card">
           <div>
-            <h2 className="text-[1rem] font-semibold">Missing a tool you use every day?</h2>
+            <h2 className="h-section">Missing a tool you use every day?</h2>
             <p className="mt-1 text-[0.82rem] text-muted">
               DevLune is open source. Open an issue with the tool you need and it can be considered
               for the next release.

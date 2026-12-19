@@ -4,14 +4,6 @@ import { releases, sectionLabels } from '../data/releases';
 import { renderInline } from '../lib/markdown';
 import { useSeo } from '../lib/seo';
 
-const tone: Record<string, string> = {
-  added: 'badge badge-ok',
-  changed: 'badge badge-brand',
-  fixed: 'badge',
-  security: 'badge badge-warn',
-  known: 'badge',
-};
-
 export function ChangelogPage() {
   useSeo({
     title: 'Changelog',
@@ -24,7 +16,7 @@ export function ChangelogPage() {
     <div className="container-page py-8 sm:py-10">
       <div className="max-w-2xl">
         <p className="font-mono text-[0.7rem] text-muted">changelog</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">What changed</h1>
+        <h1 className="mt-2 h-page">What changed</h1>
         <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">
           Every release, with what was added and what is still missing. These are the same notes
           that ship with the GitHub release for each version, generated from one source so the site
@@ -56,21 +48,22 @@ export function ChangelogPage() {
                 GitHub release →
               </a>
             </div>
-            <p className="mt-1.5 text-[0.85rem] leading-relaxed text-fg-soft">
+            {release.title ? (
+              <p className="mt-2 text-[0.9rem] font-semibold text-fg">{release.title}</p>
+            ) : null}
+            <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">
               {renderInline(release.summary)}
             </p>
 
             <div className="mt-3 space-y-3">
               {release.sections.map((section) => (
                 <section key={section.type}>
-                  <h3 className={`${tone[section.type] ?? 'badge'} mb-1.5`}>
-                    {sectionLabels[section.type]}
-                  </h3>
-                  <ul className="space-y-1">
+                  <h3 className="h-sub mb-1.5">{sectionLabels[section.type]}</h3>
+                  <ul className="space-y-1.5">
                     {section.items.map((item) => (
                       <li
                         key={item}
-                        className="flex gap-2 text-[0.82rem] leading-relaxed text-muted"
+                        className="flex gap-2 text-[0.85rem] leading-relaxed text-muted"
                       >
                         <span className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-line-strong" />
                         <span>{renderInline(item)}</span>

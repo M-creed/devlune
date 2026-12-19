@@ -49,7 +49,7 @@ export function ReleasesPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-2xl">
           <p className="font-mono text-[0.7rem] text-muted">releases</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Versions</h1>
+          <h1 className="mt-2 h-page">Versions</h1>
           <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">
             Every published version, read live from the repository's GitHub releases. The notes
             below are the release notes themselves, not a summary written for this page.
@@ -80,7 +80,7 @@ export function ReleasesPage() {
 
         {!loading && error ? (
           <div className="card-c">
-            <h2 className="flex items-center gap-2 text-[0.95rem] font-semibold">
+            <h2 className="h-section flex items-center gap-2">
               <Tag size={15} className="text-warn" />
               Could not load the versions
             </h2>
@@ -105,7 +105,7 @@ export function ReleasesPage() {
 
         {!loading && !error && releases.length === 0 ? (
           <div className="card-c">
-            <h2 className="flex items-center gap-2 text-[0.95rem] font-semibold">
+            <h2 className="h-section flex items-center gap-2">
               <Tag size={15} className="text-muted" />
               No releases yet
             </h2>

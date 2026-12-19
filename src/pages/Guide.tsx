@@ -42,9 +42,7 @@ export function GuidePage() {
     <div className="container-page py-8 sm:py-10">
       <div className="max-w-3xl">
         <p className="font-mono text-[0.7rem] text-muted">guide</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-          How to use DevLune
-        </h1>
+        <h1 className="mt-2 h-page">How to use DevLune</h1>
         <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
           DevLune is a set of small developer tools that open in a browser tab. There is nothing to
           install and no account to create. Most tools run entirely in your browser and never send
@@ -57,7 +55,7 @@ export function GuidePage() {
       <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="space-y-4">
           <section className="card-c" aria-labelledby="what">
-            <h2 id="what" className="text-[0.95rem] font-semibold">
+            <h2 id="what" className="h-section">
               What DevLune is
             </h2>
             <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">
@@ -78,7 +76,7 @@ export function GuidePage() {
           </section>
 
           <section className="card-c" aria-labelledby="using">
-            <h2 id="using" className="text-[0.95rem] font-semibold">
+            <h2 id="using" className="h-section">
               Running a tool
             </h2>
             <ol className="mt-2 space-y-2.5">
@@ -97,7 +95,7 @@ export function GuidePage() {
           </section>
 
           <section className="card-c" aria-labelledby="local">
-            <h2 id="local" className="flex items-center gap-2 text-[0.95rem] font-semibold">
+            <h2 id="local" className="h-section flex items-center gap-2">
               <Lock size={15} className="text-ok" /> What runs locally, and what does not
             </h2>
             <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">
@@ -142,7 +140,7 @@ export function GuidePage() {
           </section>
 
           <section className="card-c" aria-labelledby="shortcuts">
-            <h2 id="shortcuts" className="flex items-center gap-2 text-[0.95rem] font-semibold">
+            <h2 id="shortcuts" className="h-section flex items-center gap-2">
               <Keyboard size={15} className="text-brand" /> Keyboard shortcuts
             </h2>
             <table className="mt-2 w-full text-left text-[0.83rem]">
@@ -170,7 +168,7 @@ export function GuidePage() {
           </section>
 
           <section className="card-c" aria-labelledby="contribute">
-            <h2 id="contribute" className="flex items-center gap-2 text-[0.95rem] font-semibold">
+            <h2 id="contribute" className="h-section flex items-center gap-2">
               <Plus size={15} className="text-brand" /> Adding a tool or reporting a problem
             </h2>
             <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">
@@ -218,7 +216,7 @@ export function GuidePage() {
 
         <aside className="space-y-3">
           <section className="card-c">
-            <h2 className="flex items-center gap-2 text-[0.85rem] font-semibold">
+            <h2 className="h-section flex items-center gap-2">
               <Search size={14} className="text-brand" /> Start somewhere
             </h2>
             <ul className="mt-1.5 space-y-1">
@@ -241,7 +239,7 @@ export function GuidePage() {
             </ul>
           </section>
           <section className="card-c">
-            <h2 className="text-[0.85rem] font-semibold">What changed</h2>
+            <h2 className="h-section">What changed</h2>
             <p className="text-[0.8rem] leading-relaxed text-muted">
               Every release is documented on the{' '}
               <Link to="/changelog" className="text-brand hover:underline">

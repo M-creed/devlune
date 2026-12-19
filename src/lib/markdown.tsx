@@ -9,6 +9,29 @@ import type { ReactNode } from 'react';
  * inline code and bold.
  */
 
+/** Section names the release notes use, so every version reads the same. */
+const SECTION_LABELS: Array<[RegExp, string]> = [
+  [/^added$/i, '✨ Added'],
+  [/^changed$/i, '🔧 Changed'],
+  [/^fixed$/i, '🐛 Fixed'],
+  [/^security$/i, '🔒 Security'],
+  [/^known limitations$/i, '⚠️ Known limitations'],
+  [/^deprecated$/i, '⚠️ Deprecated'],
+  [/^removed$/i, '🗑️ Removed'],
+];
+
+const HAS_EMOJI = /^\p{Extended_Pictographic}/u;
+
+/** Gives a plain section name the same emoji every release uses. */
+export function normalizeLabel(text: string): string {
+  const clean = text.trim();
+  if (HAS_EMOJI.test(clean)) return clean;
+  for (const [pattern, label] of SECTION_LABELS) {
+    if (pattern.test(clean)) return label;
+  }
+  return clean;
+}
+
 export type InlineToken =
   | { type: 'text'; value: string }
   | { type: 'code'; value: string }
@@ -67,7 +90,9 @@ export function renderMarkdown(markdown: string): ReactNode[] {
     nodes.push(
       <ul key={`ul-${nodes.length}`} className="mt-1.5 list-disc space-y-1.5 pl-4">
         {bullets.map((item, index) => (
-          <li key={index}>{renderInline(item)}</li>
+          <li key={index} className="text-[0.85rem] leading-relaxed text-muted">
+            {renderInline(item)}
+          </li>
         ))}
       </ul>,
     );
@@ -110,15 +135,22 @@ export function renderMarkdown(markdown: string): ReactNode[] {
       continue;
     }
 
+    if (line.startsWith('#### ')) {
+      flushBullets();
+      nodes.push(
+        <h4 key={`h4-${nodes.length}`} className="h-sub mt-3">
+          {renderInline(normalizeLabel(line.slice(5)))}
+        </h4>,
+      );
+      continue;
+    }
+
     if (line.startsWith('### ')) {
       flushBullets();
       nodes.push(
-        <h4
-          key={`h4-${nodes.length}`}
-          className="mt-4 text-[0.72rem] font-semibold uppercase tracking-wider text-fg-soft"
-        >
-          {line.slice(4)}
-        </h4>,
+        <h3 key={`h3-${nodes.length}`} className="h-sub mt-4">
+          {renderInline(normalizeLabel(line.slice(4)))}
+        </h3>,
       );
       continue;
     }
@@ -126,7 +158,7 @@ export function renderMarkdown(markdown: string): ReactNode[] {
     if (line.startsWith('## ') || line.startsWith('# ')) {
       flushBullets();
       nodes.push(
-        <h3 key={`h3-${nodes.length}`} className="mt-4 text-[0.92rem] font-semibold text-fg">
+        <h3 key={`h3-${nodes.length}`} className="h-section mt-5">
           {renderInline(line.replace(/^#+\s+/, ''))}
         </h3>,
       );
@@ -139,8 +171,16 @@ export function renderMarkdown(markdown: string): ReactNode[] {
     }
 
     flushBullets();
+    if (/^\*\*[^*]+\*\*$/.test(line.trim())) {
+      nodes.push(
+        <p key={`p-${nodes.length}`} className="mt-2 text-[0.9rem] font-semibold text-fg">
+          {line.trim().slice(2, -2)}
+        </p>,
+      );
+      continue;
+    }
     nodes.push(
-      <p key={`p-${nodes.length}`} className="mt-2">
+      <p key={`p-${nodes.length}`} className="mt-2 text-[0.85rem] leading-relaxed text-muted">
         {renderInline(line)}
       </p>,
     );

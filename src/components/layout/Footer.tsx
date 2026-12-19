@@ -20,7 +20,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4>Tools</h4>
+            <h2 className="foot-label">Tools</h2>
             {availableTools.slice(0, 4).map((tool) => (
               <Link key={tool.slug} to={`/tools/${tool.slug}`}>
                 {tool.name}
@@ -29,7 +29,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4>Product</h4>
+            <h2 className="foot-label">Product</h2>
             <Link to="/tools">All tools</Link>
             <Link to="/categories">Categories</Link>
             <Link to="/guide">Guide</Link>
@@ -39,7 +39,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4>Legal</h4>
+            <h2 className="foot-label">Legal</h2>
             <Link to="/privacy">Privacy policy</Link>
             <Link to="/terms">Terms of use</Link>
             <Link to="/license">License</Link>

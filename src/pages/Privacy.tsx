@@ -13,7 +13,7 @@ export function PrivacyPage() {
   return (
     <div className="container-page py-10 sm:py-14">
       <div className="prose-page mx-auto max-w-3xl">
-        <h1 className="text-3xl font-semibold tracking-tight">Privacy policy</h1>
+        <h1 className="h-page">Privacy policy</h1>
         <p className="mt-2 text-sm text-muted">Last updated: 19 December 2026</p>
 
         <h2>The short version</h2>

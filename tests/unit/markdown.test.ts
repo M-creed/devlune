@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseInline } from '../../src/lib/markdown';
+import { normalizeLabel, parseInline } from '../../src/lib/markdown';
 
 describe('parseInline', () => {
   it('returns one text token for plain text', () => {
@@ -41,5 +41,27 @@ describe('parseInline', () => {
   it('does not treat empty markers as formatting', () => {
     expect(parseInline('****')).toEqual([{ type: 'text', value: '****' }]);
     expect(parseInline('``')).toEqual([{ type: 'text', value: '``' }]);
+  });
+});
+
+describe('normalizeLabel', () => {
+  it('gives a plain section name the emoji the notes use', () => {
+    expect(normalizeLabel('Added')).toBe('✨ Added');
+    expect(normalizeLabel('Changed')).toBe('🔧 Changed');
+    expect(normalizeLabel('Fixed')).toBe('🐛 Fixed');
+    expect(normalizeLabel('Known limitations')).toBe('⚠️ Known limitations');
+  });
+
+  it('leaves an already labelled heading alone', () => {
+    expect(normalizeLabel('✨ Added')).toBe('✨ Added');
+    expect(normalizeLabel('⚠️ Known limitations')).toBe('⚠️ Known limitations');
+  });
+
+  it('leaves a heading it does not know alone', () => {
+    expect(normalizeLabel('Guards on all five')).toBe('Guards on all five');
+  });
+
+  it('trims stray whitespace', () => {
+    expect(normalizeLabel('  Fixed ')).toBe('🐛 Fixed');
   });
 });

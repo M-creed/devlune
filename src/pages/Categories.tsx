@@ -36,7 +36,7 @@ export function CategoriesPage() {
                   <CategoryIcon category={category.id} size={19} />
                 </span>
                 <div>
-                  <h2 id={`category-${category.id}`} className="text-base font-semibold">
+                  <h2 id={`category-${category.id}`} className="h-section">
                     {category.name}
                   </h2>
                   <p className="text-xs text-muted">

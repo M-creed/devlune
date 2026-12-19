@@ -160,7 +160,7 @@ export function ToolsDirectoryPage() {
 
       {plannedTools.length > 0 ? (
         <section className="mt-12" aria-labelledby="planned-heading">
-          <h2 id="planned-heading" className="text-lg font-semibold">
+          <h2 id="planned-heading" className="h-section">
             Planned tools
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
