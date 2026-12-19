@@ -22,7 +22,7 @@ export const site = {
   releases: 'https://github.com/M-creed/devlune/releases',
   author: 'DevLune contributors',
   license: 'MIT',
-  version: '0.1.0',
+  version: '0.2.0',
 } as const;
 
 export function absoluteUrl(path: string): string {
