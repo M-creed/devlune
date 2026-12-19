@@ -18,7 +18,10 @@ export interface ToolMeta {
   /** Longer copy used for the page intro and the meta description. */
   summary: string;
   keywords: string[];
-  /** Where the data goes. Every shipped tool runs locally. */
+  /**
+   * Where the data goes. Local tools never leave the browser; the five network
+   * tools send one query to a DevLune endpoint and nothing is stored there.
+   */
   processing: ProcessingMode;
   status: ToolStatus;
   /** Set for tools that still need the serverless backend. */
@@ -414,8 +417,8 @@ export const tools: ToolMeta[] = [
       'Look up DNS records for a domain through a DNS-over-HTTPS resolver, with record types, values and TTLs.',
     keywords: ['dns lookup', 'mx record', 'txt record', 'dns checker'],
     processing: 'external',
-    status: 'planned',
-    plannedNote: 'Needs the serverless backend so requests are validated and rate-limited.',
+    status: 'available',
+    isNew: true,
   },
   {
     slug: 'ip-lookup',
@@ -426,8 +429,8 @@ export const tools: ToolMeta[] = [
       'Validate an IPv4 or IPv6 address and show its version plus approximate network information such as ASN, organisation and country.',
     keywords: ['ip lookup', 'ipv4', 'ipv6', 'asn', 'ip geolocation'],
     processing: 'external',
-    status: 'planned',
-    plannedNote: 'Needs the serverless backend and a geolocation data source.',
+    status: 'available',
+    isNew: true,
   },
   {
     slug: 'http-headers-checker',
@@ -438,8 +441,8 @@ export const tools: ToolMeta[] = [
       'Fetch a URL through a server-side proxy and display the status code, content type and security headers it returns.',
     keywords: ['http headers', 'response headers', 'security headers check'],
     processing: 'external',
-    status: 'planned',
-    plannedNote: 'Needs the serverless backend: browsers cannot read arbitrary response headers.',
+    status: 'available',
+    isNew: true,
   },
   {
     slug: 'ssl-certificate-checker',
@@ -450,8 +453,8 @@ export const tools: ToolMeta[] = [
       'Inspect the TLS certificate a host presents: issuer, subject, validity dates and chain information where available.',
     keywords: ['ssl certificate', 'tls certificate', 'certificate expiry', 'https check'],
     processing: 'external',
-    status: 'planned',
-    plannedNote: 'Needs the serverless backend to open the TLS connection.',
+    status: 'available',
+    isNew: true,
   },
   {
     slug: 'my-public-ip',
@@ -462,8 +465,8 @@ export const tools: ToolMeta[] = [
       'Display the public IP address your browser is using, with a clear note about the external request it makes.',
     keywords: ['what is my ip', 'public ip', 'my ip address'],
     processing: 'external',
-    status: 'planned',
-    plannedNote: 'Needs the serverless backend so the lookup goes through one audited endpoint.',
+    status: 'available',
+    isNew: true,
   },
 ];
 

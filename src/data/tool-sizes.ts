@@ -26,5 +26,10 @@ export const toolSizes: Record<string, number> = {
   "password-strength-checker": 3,
   "security-headers-reference": 3,
   "hash-identifier": 3,
-  "url-parser": 4
+  "url-parser": 4,
+  "dns-lookup": 6,
+  "ip-lookup": 4,
+  "http-headers-checker": 6,
+  "ssl-certificate-checker": 6,
+  "my-public-ip": 3
 };

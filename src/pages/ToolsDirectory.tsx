@@ -51,8 +51,9 @@ export function ToolsDirectoryPage() {
       <div className="max-w-2xl">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">All tools</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          {availableTools.length} working tools across {categories.length} categories. Every one
-          runs in your browser, with no account and no upload.
+          {availableTools.length} working tools across {categories.length} categories. No account,
+          no tracking, and nothing you type is stored. Most run entirely in your browser; the five
+          network tools use one endpoint on our server, and each of those says so on its page.
         </p>
       </div>
 

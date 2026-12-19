@@ -12,7 +12,7 @@ const reasons = [
   { title: 'Free, no limits', body: 'No trial, no card, no usage cap and no premium tier.' },
   {
     title: 'Local by default',
-    body: 'Every tool runs in your browser. Input never leaves the tab.',
+    body: 'Most tools never leave your browser. The five network tools use one endpoint and store nothing.',
   },
   { title: 'No account', body: 'Favourites and recents live in your own browser storage.' },
   { title: 'Open source', body: 'MIT licensed, so you can read exactly what runs.' },
@@ -23,6 +23,7 @@ export function HomePage() {
 
   const popular = availableTools.filter((tool) => tool.popular).slice(0, 8);
   const total = availableTools.length;
+  const localCount = availableTools.filter((tool) => tool.processing === 'local').length;
 
   return (
     <>
@@ -30,7 +31,7 @@ export function HomePage() {
         <div className="container-page">
           <div className="mx-auto max-w-3xl text-center">
             <span className="cmd-pill">
-              <span className="p">❯</span> devlune tools --local-only
+              <span className="p">❯</span> devlune tools --list
               <span className="ok">✓ {total} tools</span>
             </span>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] sm:text-5xl lg:text-[3.4rem]">
@@ -57,7 +58,7 @@ export function HomePage() {
                 <span className="text-ok">●</span> {total} working tools
               </span>
               <span>
-                <span className="text-ok">●</span> 100% local processing
+                <span className="text-ok">●</span> {localCount} run fully offline
               </span>
               <span>
                 <span className="text-ok">●</span> MIT licensed
@@ -73,7 +74,7 @@ export function HomePage() {
             <span className="ok">✓</span> no accounts
           </span>
           <span>
-            <span className="ok">✓</span> no uploads
+            <span className="ok">✓</span> no stored queries
           </span>
           <span>
             <span className="ok">✓</span> no trackers

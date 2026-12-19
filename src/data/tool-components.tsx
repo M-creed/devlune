@@ -35,4 +35,9 @@ export const toolComponents: Record<string, LazyExoticComponent<ComponentType>> 
   'security-headers-reference': lazy(() => import('../features/security-tools/SecurityHeaders')),
   'hash-identifier': lazy(() => import('../features/security-tools/HashIdentifier')),
   'url-parser': lazy(() => import('../features/web-tools/UrlParser')),
+  'dns-lookup': lazy(() => import('../features/web-tools/DnsLookup')),
+  'ip-lookup': lazy(() => import('../features/web-tools/IpLookup')),
+  'http-headers-checker': lazy(() => import('../features/web-tools/HttpHeadersChecker')),
+  'ssl-certificate-checker': lazy(() => import('../features/web-tools/SslCertificateChecker')),
+  'my-public-ip': lazy(() => import('../features/web-tools/MyPublicIp')),
 };

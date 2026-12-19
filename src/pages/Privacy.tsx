@@ -18,17 +18,27 @@ export function PrivacyPage() {
 
         <h2>The short version</h2>
         <p>
-          DevLune has no accounts and no analytics. Everything you type into a tool is processed in
-          your browser and is never uploaded to us. The only information the site keeps is stored
-          locally in your own browser: your theme choice, your favourites and a short list of
-          recently opened tools.
+          DevLune has no accounts and no analytics. Most tools process everything in your browser
+          and never send it anywhere. The five network tools are the exception: they send one query
+          to our own endpoint, which answers it and keeps no copy. The only information the site
+          keeps is stored locally in your own browser: your theme choice, your favourites and a
+          short list of recently opened tools.
         </p>
 
         <h2>What we process</h2>
         <ul>
           <li>
-            <strong>Tool input.</strong> Text you paste into a tool is handled in your browser by
-            that tool's code. It is not transmitted to DevLune and it is not stored.
+            <strong>Tool input, local tools.</strong> Text you paste into a local tool is handled in
+            your browser by that tool's code. It is not transmitted to DevLune and it is not stored.
+          </li>
+          <li>
+            <strong>Server-assisted queries.</strong> Five tools cannot run in a browser on their
+            own: DNS Lookup, IP Lookup, HTTP Headers Checker, SSL/TLS Certificate Checker and My
+            Public IP. For those, the query you enter (a domain, an IP address, a URL or a host
+            name) is sent to a DevLune endpoint at <code>/api</code> on this domain. The endpoint
+            validates it, refuses loopback, private, link-local and cloud metadata addresses, makes
+            the lookup or connection, and returns the answer. It does not log the query, store it,
+            or tie it to an identifier, and the answer is never cached between visitors.
           </li>
           <li>
             <strong>Local preferences.</strong> The site stores three values in your browser's
@@ -45,23 +55,46 @@ export function PrivacyPage() {
 
         <h2>External requests</h2>
         <p>
-          None of the tools available today contact an external service. The application loads its
-          own JavaScript, CSS and icon files from this domain only.
+          Local tools contact nothing. The application loads its own JavaScript, CSS and icon files
+          from this domain only.
         </p>
         <p>
-          Five network tools are on the roadmap and are clearly labelled as planned: DNS lookup, IP
-          lookup, HTTP headers, TLS certificate information and public IP. When they ship, each page
-          will state which external service it contacts, what is sent, and why. They will run
-          through a DevLune backend that validates and rate-limits requests.
+          The five server-assisted tools make their requests from our endpoint, not from your
+          browser:
+        </p>
+        <ul>
+          <li>
+            <strong>DNS Lookup</strong> asks Google Public DNS over HTTPS, with Cloudflare as a
+            fallback. The domain and record type are sent.
+          </li>
+          <li>
+            <strong>IP Lookup</strong> asks ipwho.is, with ip-api.com as a fallback. The address you
+            enter is sent.
+          </li>
+          <li>
+            <strong>HTTP Headers Checker</strong> and <strong>SSL/TLS Certificate Checker</strong>{' '}
+            contact the host you name directly. Only the URL or host name is used.
+          </li>
+          <li>
+            <strong>My Public IP</strong> contacts no third party: the address comes from the
+            request itself.
+          </li>
+        </ul>
+        <p>
+          Each tool page repeats this under the input, names the source it used under the result,
+          and the endpoints rate-limit requests per instance to stop abuse.
         </p>
 
         <h2>Hosting and server logs</h2>
         <p>
-          The site is served as static files by Vercel. Like any web host, Vercel processes standard
-          request information such as your IP address, the page requested, the time and your
-          browser's user agent, and may keep short-lived logs for security and abuse prevention.
-          DevLune does not add its own logging, and no tool input ever reaches the server because
-          tool input is never sent to the server in the first place.
+          The site is served by Vercel. Like any web host, Vercel processes standard request
+          information such as your IP address, the page requested, the time and your browser's user
+          agent, and may keep short-lived logs for security and abuse prevention. DevLune adds no
+          logging of its own, and the endpoints store nothing they are asked. One honest caveat:
+          those platform logs can include the request URL, and for the five server-assisted tools
+          the query is part of that URL. That is the same kind of record any web request produces,
+          and it is why the input for those tools is limited to a domain, address, URL or host name
+          rather than arbitrary text.
         </p>
 
         <h2>Your control over local data</h2>

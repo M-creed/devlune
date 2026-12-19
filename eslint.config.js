@@ -29,7 +29,11 @@ export default tseslint.config(
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   {
-    files: ['scripts/**/*.ts', 'vite.config.ts'],
+    files: ['scripts/**/*.ts', 'api/**/*.ts', 'vite.config.ts'],
     languageOptions: { globals: { ...globals.node } },
+  },
+  {
+    files: ['src/features/web-tools/network-ui.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
   },
 );

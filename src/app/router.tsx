@@ -10,6 +10,7 @@ import { TermsPage } from '../pages/Terms';
 import { ContactPage } from '../pages/Contact';
 import { GuidePage } from '../pages/Guide';
 import { ChangelogPage } from '../pages/Changelog';
+import { ReleasesPage } from '../pages/Releases';
 import { LicensePage } from '../pages/License';
 import { NotFoundPage } from '../pages/NotFound';
 
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
       { path: 'contact', element: <ContactPage /> },
       { path: 'guide', element: <GuidePage /> },
       { path: 'changelog', element: <ChangelogPage /> },
+      { path: 'releases', element: <ReleasesPage /> },
       { path: 'license', element: <LicensePage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

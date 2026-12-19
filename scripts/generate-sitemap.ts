@@ -7,7 +7,10 @@ import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { availableTools } from '../src/data/tool-meta';
 
-const baseUrl = (process.env.VITE_SITE_URL ?? 'https://devlune.vercel.app').replace(/\/+$/, '');
+const baseUrl = (process.env.VITE_SITE_URL ?? 'https://devlune-tool.vercel.app').replace(
+  /\/+$/,
+  '',
+);
 const today = new Date().toISOString().slice(0, 10);
 
 const staticPaths = [
@@ -16,6 +19,7 @@ const staticPaths = [
   '/categories',
   '/guide',
   '/changelog',
+  '/releases',
   '/about',
   '/privacy',
   '/terms',

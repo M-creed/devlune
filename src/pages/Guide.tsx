@@ -33,7 +33,7 @@ export function GuidePage() {
   useSeo({
     title: 'Guide',
     description:
-      'How to use DevLune: finding a tool, running it, keyboard shortcuts, why every tool runs locally, and how to add a tool or report a problem.',
+      'How to use DevLune: finding a tool, running it, keyboard shortcuts, what runs locally and what uses the server, and how to add a tool or report a problem.',
     path: '/guide',
   });
 
@@ -95,7 +95,7 @@ export function GuidePage() {
 
           <section className="card-c" aria-labelledby="local">
             <h2 id="local" className="flex items-center gap-2 text-[0.95rem] font-semibold">
-              <Lock size={15} className="text-ok" /> Why everything runs locally
+              <Lock size={15} className="text-ok" /> What runs locally, and what does not
             </h2>
             <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">
               Each tool is JavaScript that runs in the page you are looking at. Formatting JSON is{' '}
@@ -112,8 +112,20 @@ export function GuidePage() {
             </p>
             <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">
               You do not have to take that on trust. Open your browser's developer tools, switch to
-              the Network tab, and use a tool: you will see no request carrying your input. The site
-              loads its own files and nothing else.
+              the Network tab, and use a local tool: you will see no request carrying your input.
+              The site loads its own files and nothing else.
+            </p>
+            <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">
+              Five network tools are the exception, because a browser cannot make DNS queries, read
+              another site's response headers or open a TLS connection on its own: DNS Lookup, IP
+              Lookup, HTTP Headers Checker, SSL/TLS Certificate Checker and My Public IP. Each of
+              those sends one query to a DevLune endpoint under{' '}
+              <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-[0.78rem]">
+                /api
+              </code>
+              , which validates the input, refuses private and internal addresses, and keeps no log
+              and no copy of the query. The page for each of those tools names the service it
+              contacts and what is sent.
             </p>
             <p className="mt-2 text-[0.85rem] leading-relaxed text-muted">
               The only data the site stores is in your own browser: your theme, your favourites and

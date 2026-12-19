@@ -8,7 +8,7 @@ export function AboutPage() {
   useSeo({
     title: 'About',
     description:
-      'Why DevLune exists: a free, privacy-first developer toolkit that runs in the browser, with no accounts, no tracking and no uploads.',
+      'Why DevLune exists: a free, privacy-first developer toolkit, local-first by design, with no accounts, no tracking and no stored queries.',
     path: '/about',
   });
 

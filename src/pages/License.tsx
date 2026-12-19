@@ -106,8 +106,8 @@ export function LicensePage() {
             </div>
           </div>
           <p className="mt-4 text-[0.8rem] leading-relaxed text-muted">
-            This paragraph is a summary for convenience, not a substitute for the licence. If the two
-            ever disagree, the licence text below wins.
+            This paragraph is a summary for convenience, not a substitute for the licence. If the
+            two ever disagree, the licence text below wins.
           </p>
         </section>
 

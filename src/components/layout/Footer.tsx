@@ -15,7 +15,7 @@ export function Footer() {
               <span className="font-semibold tracking-tight">{site.name}</span>
             </Link>
             <p className="mt-2.5 max-w-[30ch] text-[0.8rem] leading-relaxed text-muted">
-              {site.shortDescription} No account, no uploads, no tracking.
+              {site.shortDescription} No account, no tracking, no stored queries.
             </p>
           </div>
 
@@ -34,6 +34,7 @@ export function Footer() {
             <Link to="/categories">Categories</Link>
             <Link to="/guide">Guide</Link>
             <Link to="/changelog">Changelog</Link>
+            <Link to="/releases">Releases</Link>
             <Link to="/about">About</Link>
           </div>
 

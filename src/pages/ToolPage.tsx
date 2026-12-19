@@ -76,7 +76,11 @@ export function ToolPage() {
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               {available ? (
-                <span className="badge badge-ok">● runs in your browser</span>
+                tool.processing === 'local' ? (
+                  <span className="badge badge-ok">● runs in your browser</span>
+                ) : (
+                  <span className="badge badge-ok">● server-assisted</span>
+                )
               ) : (
                 <span className="badge badge-warn">planned</span>
               )}
@@ -109,7 +113,9 @@ export function ToolPage() {
             <span className="on">{tool.slug}</span>
             {related[0] ? <span>{related[0].slug}</span> : null}
           </span>
-          <span className="ml-auto hidden sm:inline">runs locally · v0.1</span>
+          <span className="ml-auto hidden sm:inline">
+            {tool.processing === 'local' ? 'runs locally' : 'server-assisted'} · v0.1
+          </span>
         </div>
         {available && Component ? (
           <div className="p-3 sm:p-4">
@@ -168,9 +174,11 @@ export function ToolPage() {
           <section className="card-c">
             <h2 className="text-[0.85rem] font-semibold">Privacy</h2>
             <p className="text-[0.78rem] leading-relaxed text-muted">
-              {available
-                ? 'Processing happens in this tab. Nothing is uploaded, logged or stored by DevLune.'
-                : 'When this tool ships, requests will go through the DevLune backend proxy, and the page will say exactly which external service is contacted.'}
+              {!available
+                ? 'When this tool ships, requests will go through the DevLune backend proxy, and the page will say exactly which external service is contacted.'
+                : tool.processing === 'local'
+                  ? 'Processing happens in this tab. Nothing is uploaded, logged or stored by DevLune.'
+                  : 'This tool asks a DevLune endpoint on this domain, which makes the request and keeps no copy of it. The input panel above says exactly what is sent and which service answers.'}
             </p>
           </section>
 

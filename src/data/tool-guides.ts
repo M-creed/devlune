@@ -258,4 +258,60 @@ export const toolGuides: Record<string, ToolGuide> = {
     steps: ['Paste a URL.', 'Press Parse.', 'Read each component and the query parameter table.'],
     notes: ['Relative URLs are reported as such, because they have no origin of their own.'],
   },
+
+  'dns-lookup': {
+    steps: [
+      'Type a domain name, for example example.com.',
+      'Pick the record type you want: A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV or PTR.',
+      'Press Look up and read the records, their TTL values and the resolver status.',
+    ],
+    notes: [
+      'Browsers cannot make DNS queries themselves, so the lookup runs through a DevLune endpoint that asks a DNS-over-HTTPS resolver: Google Public DNS first, Cloudflare as a fallback.',
+      'NXDOMAIN means the name does not exist. An empty answer with NOERROR means the name exists but has no record of that type.',
+    ],
+  },
+  'ip-lookup': {
+    steps: [
+      'Enter an IPv4 address such as 1.1.1.1, or an IPv6 address such as 2606:4700:4700::1111.',
+      'Press Look up.',
+      'Read the address version, country, region, city, ASN, organisation and ISP.',
+    ],
+    notes: [
+      'The address is validated before anything is sent, and an invalid address is rejected without a request.',
+      'Geolocation is approximate and usually resolves to a city or an ISP. It is often wrong for mobile networks and VPNs, and it never reveals a street address.',
+    ],
+  },
+  'http-headers-checker': {
+    steps: [
+      'Enter a URL, or just a host name, which is upgraded to https.',
+      'Press Check.',
+      'Read the status line, the final URL after redirects, the security headers that are present and the ones that are missing.',
+    ],
+    notes: [
+      "A browser cannot read another site's response headers, so the request is made by a DevLune endpoint. Only the status line and headers are returned: the page body is never downloaded and cookie values are never sent back, only their names.",
+      'The endpoint refuses loopback, private, link-local and cloud metadata addresses, follows at most three redirects and validates each one.',
+    ],
+  },
+  'ssl-certificate-checker': {
+    steps: [
+      'Enter a host name, for example example.com.',
+      'Press Check.',
+      'Read the subject, issuer, validity dates, days remaining, hostname check and the certificate chain.',
+    ],
+    notes: [
+      "The report says exactly what was observed. A trusted chain means the certificate verified against the server's trust store; if it did not, the reason is shown rather than hidden.",
+      'Port 443 is always used, and private or internal addresses are refused before any connection is opened.',
+    ],
+  },
+  'my-public-ip': {
+    steps: [
+      'Open the tool: the address is read automatically.',
+      'Press Check again after switching networks or a VPN.',
+      'Use Copy to take the address with you.',
+    ],
+    notes: [
+      'The address is the one the server sees, which may be a router, a mobile network or a VPN rather than your device.',
+      'Nothing is stored: the endpoint reads the address from the connection and returns it in the same response.',
+    ],
+  },
 };
