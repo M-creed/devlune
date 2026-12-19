@@ -962,6 +962,13 @@ export const legalStrings = {
 /** Release notes and changelog copy, keyed by the English sentence. */
 export const changelogStrings = {
   ar: {
+    'Version pages that load in production': 'صفحات الإصدارات تفتح في بيئة الإنتاج',
+    'Two fixes from the release day: version pages returned a 404 in production, and the English-only notice read backwards on Arabic pages.':
+      'إصلاحان من يوم الإصدار: صفحات الإصدارات كانت تُرجع 404 في بيئة الإنتاج، وتنبيه «الإنجليزية فقط» كان يُقرأ معكوسًا في الصفحات العربية.',
+    "**Version pages in production.** `/releases/v0.2.0` worked on a local preview and returned Vercel's own 404 on the live site, because the rewrite rule skipped every path containing a dot and a version tag has two. Every path now reaches the app except `/api` and the real static files: `assets`, `icons`, `favicon.svg`, `robots.txt`, `sitemap.xml` and `site.webmanifest`.":
+      '**صفحات الإصدارات في بيئة الإنتاج.** كان `/releases/v0.2.0` يعمل في المعاينة المحلية ويُرجع صفحة 404 الخاصة بـVercel على الموقع الحقيقي، لأن قاعدة إعادة التوجيه كانت تتجاوز كل مسار يحتوي على نقطة، ووسم الإصدار فيه نقطتان. الآن كل مسار يصل إلى التطبيق ما عدا `/api` والملفات الثابتة الحقيقية: `assets` و`icons` و`favicon.svg` و`robots.txt` و`sitemap.xml` و`site.webmanifest`.',
+    '**The English-only notice.** On a translated page it now follows the direction of the page it sits in, so it no longer reads backwards in Arabic.':
+      '**تنبيه «الإنجليزية فقط».** صار في الصفحة المترجمة يتبع اتجاه الصفحة التي يوجد فيها، فلم يعد يُقرأ معكوسًا في العربية.',
     'Network tools, and copy that tells the truth': 'أدوات الشبكة، ونصوص تقول الحقيقة',
     'Five network tools with a real endpoint behind each one, a Versions page fed by GitHub, and copy across the site that says exactly what leaves the browser.':
       'خمس أدوات شبكة لكل واحدة نقطة حقيقية خلفها، وصفحة إصدارات تُغذّى من GitHub، ونصوص في الموقع كله تقول بالضبط ما يخرج من المتصفح.',
@@ -1036,6 +1043,13 @@ export const changelogStrings = {
       'أدوات DNS واستعلام IP وترويسات HTTP وشهادة TLS والـIP العام مذكورة كخطة ولم تُنفَّذ: تحتاج خلفية بلا سيرفر تتحقق من المدخلات وتحدّ عدد الطلبات.',
   } as Record<string, string>,
   zh: {
+    'Version pages that load in production': '生产环境中的版本页面可以打开了',
+    'Two fixes from the release day: version pages returned a 404 in production, and the English-only notice read backwards on Arabic pages.':
+      '发布当天的两个修复：版本页面在生产环境返回 404，以及「仅英文」提示在阿拉伯语页面上方向反了。',
+    "**Version pages in production.** `/releases/v0.2.0` worked on a local preview and returned Vercel's own 404 on the live site, because the rewrite rule skipped every path containing a dot and a version tag has two. Every path now reaches the app except `/api` and the real static files: `assets`, `icons`, `favicon.svg`, `robots.txt`, `sitemap.xml` and `site.webmanifest`.":
+      '**生产环境中的版本页面。** `/releases/v0.2.0` 在本地预览正常，在正式网站上却返回 Vercel 自己的 404，因为重写规则跳过了所有含点号的路径，而版本标签里有两个点。现在除了 `/api` 和真正的静态文件（`assets`、`icons`、`favicon.svg`、`robots.txt`、`sitemap.xml`、`site.webmanifest`），所有路径都会进入应用。',
+    '**The English-only notice.** On a translated page it now follows the direction of the page it sits in, so it no longer reads backwards in Arabic.':
+      '**「仅英文」提示。** 在翻译过的页面上，它现在跟随所在页面的方向，因此在阿拉伯语页面里不会再反向阅读。',
     'Network tools, and copy that tells the truth': '网络工具，以及说实话的文案',
     'Five network tools with a real endpoint behind each one, a Versions page fed by GitHub, and copy across the site that says exactly what leaves the browser.':
       '五个网络工具，每个背后都有一个真实接口；一个由 GitHub 提供数据的版本页面；以及全站说明白究竟有什么离开浏览器的文案。',

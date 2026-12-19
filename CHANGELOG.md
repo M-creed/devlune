@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 This file is generated from `src/data/releases.ts` by `npm run changelog`.
 
+## [0.2.1] - 2026-12-19
+
+**Version pages that load in production**
+
+Two fixes from the release day: version pages returned a 404 in production, and the English-only notice read backwards on Arabic pages.
+
+### 🐛 Fixed
+
+- **Version pages in production.** `/releases/v0.2.0` worked on a local preview and returned Vercel's own 404 on the live site, because the rewrite rule skipped every path containing a dot and a version tag has two. Every path now reaches the app except `/api` and the real static files: `assets`, `icons`, `favicon.svg`, `robots.txt`, `sitemap.xml` and `site.webmanifest`.
+- **The English-only notice.** On a translated page it now follows the direction of the page it sits in, so it no longer reads backwards in Arabic.
+
 ## [0.2.0] - 2026-12-19
 
 **Network tools, and copy that tells the truth**
