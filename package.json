@@ -1,7 +1,7 @@
 {
   "name": "devlune",
   "private": true,
-  "version": "0.2.1",
+  "version": "0.3.0",
   "type": "module",
   "description": "A free, privacy-first developer toolkit. Everything developers need, in one place.",
   "license": "MIT",

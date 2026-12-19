@@ -6,6 +6,34 @@ All notable changes to this project are documented here. The format follows
 
 This file is generated from `src/data/releases.ts` by `npm run changelog`.
 
+## [0.3.0] - 2026-12-19
+
+**A page per release, and the site in Arabic and Simplified Chinese**
+
+Every version has a page of its own, a language menu switches the whole site between English, Arabic and Simplified Chinese, and the tools, the legal pages and the release notes are translated.
+
+### ✨ Added
+
+- **A page per version.** Each entry in the header's Releases menu opens `/releases/vX.Y.Z`, a page with that release alone: the tag, the name, the date, the latest badge, the GitHub link, the full notes and chips to the other versions. All versions still lists every release together, and the older `/releases#rel-vX.Y.Z` links still land on the list.
+- A version that does not exist shows a clear 'version not found' panel with a link back to all versions, instead of an empty page.
+- **A language menu** in the header, next to the theme toggle: English, العربية and 简体中文. Each language is written in its own script, the current one is ticked, and the choice is remembered in the browser.
+- The whole site follows the language, `lang` and `dir` included. Arabic flips the layout to right-to-left, down to the navigation, the spacing, the arrows and the dropdowns; Chinese stays left-to-right; English stays the default.
+- The menu is a real button with `aria-expanded` and `aria-controls`, opens with Enter or Space, moves with the arrow keys, closes on Escape and returns focus, and its items are `menuitemradio` with `aria-checked`.
+- On a phone the language menu is a row of three buttons in the side menu, under Releases.
+- Translated: the header, the footer, search, the home page, the tools directory, the categories, the tool pages, the releases list and the version pages, the changelog, about, contact, the guide, the 404 page, the names and descriptions of all 32 tools and the 8 categories, and the inside of every tool: labels, buttons, placeholders, output boxes and the how-to steps.
+- Privacy, Terms and License are translated as well. The MIT licence text itself stays in English, because it is the legal instrument and a translated copy would not be the licence.
+- Search understands the translated names, so searching منسّق or 格式化 finds the JSON formatter.
+- Release notes are translated too. They live in `src/data/releases.ts`, the same file that generates `CHANGELOG.md`, so a version added there is translated on the site at once; `npm run check:notes` prints any version still missing a translation.
+
+### 🔧 Changed
+
+- The 'this part is English only' notices are gone, because the text they warned about is now translated.
+- Technical terms stay in Latin script in every language: JSON, DNS, `/api` and the endpoint paths.
+
+### ⚠️ Known limitations
+
+- A release published on GitHub before its notes are added to `src/data/releases.ts` shows the English notes and says the translation is not in yet.
+
 ## [0.2.1] - 2026-12-19
 
 **Version pages that load in production**

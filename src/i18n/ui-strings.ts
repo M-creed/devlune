@@ -962,6 +962,36 @@ export const legalStrings = {
 /** Release notes and changelog copy, keyed by the English sentence. */
 export const changelogStrings = {
   ar: {
+    'A page per release, and the site in Arabic and Simplified Chinese':
+      'صفحة لكل إصدار، والموقع بالعربية والصينية المبسّطة',
+    'Every version has a page of its own, a language menu switches the whole site between English, Arabic and Simplified Chinese, and the tools, the legal pages and the release notes are translated.':
+      'كل إصدار له صفحته الخاصة، وقائمة لغات تُبدّل الموقع كله بين الإنجليزية والعربية والصينية المبسّطة، والأدوات والصفحات القانونية وملاحظات الإصدارات مترجمة.',
+    "**A page per version.** Each entry in the header's Releases menu opens `/releases/vX.Y.Z`, a page with that release alone: the tag, the name, the date, the latest badge, the GitHub link, the full notes and chips to the other versions. All versions still lists every release together, and the older `/releases#rel-vX.Y.Z` links still land on the list.":
+      '**صفحة لكل إصدار.** كل عنصر في قائمة الإصدارات في الهيدر يفتح `/releases/vX.Y.Z`، صفحة فيها ذلك الإصدار وحده: الوسم والاسم والتاريخ وشارة الأحدث ورابط GitHub والملاحظات كاملة وشرائح تنقلك إلى الإصدارات الأخرى. أما «كل الإصدارات» فما زالت تسرد كل الإصدارات معًا، وروابط `/releases#rel-vX.Y.Z` القديمة تصل إلى القائمة كما كانت.',
+    "A version that does not exist shows a clear 'version not found' panel with a link back to all versions, instead of an empty page.":
+      'الإصدار غير الموجود يعرض لوحة واضحة تقول إن الإصدار غير موجود، مع رابط للرجوع إلى كل الإصدارات، بدل صفحة فارغة.',
+    '**A language menu** in the header, next to the theme toggle: English, العربية and 简体中文. Each language is written in its own script, the current one is ticked, and the choice is remembered in the browser.':
+      '**قائمة لغات** في الهيدر، بجوار زر الوضع الليلي: English والعربية و简体中文. كل لغة مكتوبة بخطها، واللغة الحالية معلَّمة بعلامة، والاختيار محفوظ في المتصفح.',
+    'The whole site follows the language, `lang` and `dir` included. Arabic flips the layout to right-to-left, down to the navigation, the spacing, the arrows and the dropdowns; Chinese stays left-to-right; English stays the default.':
+      'الموقع كله يتبع اللغة، بما في ذلك `lang` و`dir`. العربية تقلب التصميم إلى اليمين-يسار، حتى التنقل والمسافات والأسهم والقوائم المنسدلة؛ والصينية تبقى من اليسار إلى اليمين؛ والإنجليزية تبقى الأساس.',
+    'The menu is a real button with `aria-expanded` and `aria-controls`, opens with Enter or Space, moves with the arrow keys, closes on Escape and returns focus, and its items are `menuitemradio` with `aria-checked`.':
+      'القائمة زر حقيقي يحمل `aria-expanded` و`aria-controls`، تُفتح بـEnter أو Space، وتُتنقَّل بمفاتيح الأسهم، وتُغلق بـEscape وتعيد التركيز إلى الزر، وعناصرها من نوع `menuitemradio` مع `aria-checked`.',
+    'On a phone the language menu is a row of three buttons in the side menu, under Releases.':
+      'على الهاتف تظهر قائمة اللغات كصف من ثلاثة أزرار داخل القائمة الجانبية، تحت الإصدارات.',
+    'Translated: the header, the footer, search, the home page, the tools directory, the categories, the tool pages, the releases list and the version pages, the changelog, about, contact, the guide, the 404 page, the names and descriptions of all 32 tools and the 8 categories, and the inside of every tool: labels, buttons, placeholders, output boxes and the how-to steps.':
+      'المترجم: الهيدر والفوتر والبحث والصفحة الرئيسية ودليل الأدوات والفئات وصفحات الأدوات وقائمة الإصدارات وصفحات الإصدارات وسجل التغييرات وصفحة عن الموقع والتواصل والدليل وصفحة 404، وأسماء ووصف كل الأدوات الـ32 والفئات الثماني، وداخل كل أداة: التسميات والأزرار والخانات وصناديق النتائج وخطوات الاستخدام.',
+    'Privacy, Terms and License are translated as well. The MIT licence text itself stays in English, because it is the legal instrument and a translated copy would not be the licence.':
+      'صفحات الخصوصية والشروط والترخيص مترجمة أيضًا. أما نص ترخيص MIT نفسه فيبقى بالإنجليزية، لأنه الصك القانوني، والنسخة المترجمة منه لا تكون هي الترخيص.',
+    'Search understands the translated names, so searching منسّق or 格式化 finds the JSON formatter.':
+      'البحث يفهم الأسماء المترجمة، فالبحث بكلمة «منسّق» أو «格式化» يجد منسّق JSON.',
+    'Release notes are translated too. They live in `src/data/releases.ts`, the same file that generates `CHANGELOG.md`, so a version added there is translated on the site at once; `npm run check:notes` prints any version still missing a translation.':
+      'ملاحظات الإصدارات مترجمة كذلك. مكانها `src/data/releases.ts`، وهو الملف نفسه الذي يولّد `CHANGELOG.md`، فأي إصدار يُضاف هناك يُترجم على الموقع في الحال؛ و`npm run check:notes` يطبع أي إصدار ما زالت ترجمته ناقصة.',
+    "The 'this part is English only' notices are gone, because the text they warned about is now translated.":
+      'اختفى تنبيه «هذا الجزء بالإنجليزية فقط»، لأن النص الذي كان يحذّر منه صار مترجمًا.',
+    'Technical terms stay in Latin script in every language: JSON, DNS, `/api` and the endpoint paths.':
+      'المصطلحات التقنية تبقى بالحروف اللاتينية في كل لغة: JSON وDNS و`/api` ومسارات الـendpoints.',
+    'A release published on GitHub before its notes are added to `src/data/releases.ts` shows the English notes and says the translation is not in yet.':
+      'الإصدار الذي يُنشر على GitHub قبل إضافة ملاحظاته إلى `src/data/releases.ts` يعرض الملاحظات الإنجليزية ويقول إن الترجمة لم تصل بعد.',
     'Version pages that load in production': 'صفحات الإصدارات تفتح في بيئة الإنتاج',
     'Two fixes from the release day: version pages returned a 404 in production, and the English-only notice read backwards on Arabic pages.':
       'إصلاحان من يوم الإصدار: صفحات الإصدارات كانت تُرجع 404 في بيئة الإنتاج، وتنبيه «الإنجليزية فقط» كان يُقرأ معكوسًا في الصفحات العربية.',
@@ -1043,6 +1073,36 @@ export const changelogStrings = {
       'أدوات DNS واستعلام IP وترويسات HTTP وشهادة TLS والـIP العام مذكورة كخطة ولم تُنفَّذ: تحتاج خلفية بلا سيرفر تتحقق من المدخلات وتحدّ عدد الطلبات.',
   } as Record<string, string>,
   zh: {
+    'A page per release, and the site in Arabic and Simplified Chinese':
+      '每个版本一个页面，网站支持阿拉伯语和简体中文',
+    'Every version has a page of its own, a language menu switches the whole site between English, Arabic and Simplified Chinese, and the tools, the legal pages and the release notes are translated.':
+      '每个版本都有自己的页面，语言菜单可在英语、阿拉伯语和简体中文之间切换整个网站，工具、法律页面和版本说明也都已翻译。',
+    "**A page per version.** Each entry in the header's Releases menu opens `/releases/vX.Y.Z`, a page with that release alone: the tag, the name, the date, the latest badge, the GitHub link, the full notes and chips to the other versions. All versions still lists every release together, and the older `/releases#rel-vX.Y.Z` links still land on the list.":
+      '**每个版本一个页面。** 顶栏「版本」菜单中的每一项会打开 `/releases/vX.Y.Z`，页面只显示该版本：标签、名称、日期、「最新」标记、GitHub 链接、完整说明，以及跳转到其他版本的按钮。而「所有版本」仍然一起列出全部版本，旧的 `/releases#rel-vX.Y.Z` 链接也照旧落到列表上。',
+    "A version that does not exist shows a clear 'version not found' panel with a link back to all versions, instead of an empty page.":
+      '不存在的版本会显示清楚的「找不到该版本」面板，并附上返回全部版本的链接，而不是一个空白页面。',
+    '**A language menu** in the header, next to the theme toggle: English, العربية and 简体中文. Each language is written in its own script, the current one is ticked, and the choice is remembered in the browser.':
+      '**语言菜单**位于顶栏、深色模式按钮旁边：English、العربية 和 简体中文。每种语言用自己的文字书写，当前语言带勾选标记，选择会保存在浏览器里。',
+    'The whole site follows the language, `lang` and `dir` included. Arabic flips the layout to right-to-left, down to the navigation, the spacing, the arrows and the dropdowns; Chinese stays left-to-right; English stays the default.':
+      '整个网站都跟随所选语言，包括 `lang` 和 `dir`。阿拉伯语会把布局翻转为从右到左，导航、间距、箭头和下拉菜单都跟着变；中文保持从左到右；英语仍是默认语言。',
+    'The menu is a real button with `aria-expanded` and `aria-controls`, opens with Enter or Space, moves with the arrow keys, closes on Escape and returns focus, and its items are `menuitemradio` with `aria-checked`.':
+      '菜单是一个真正的按钮，带有 `aria-expanded` 和 `aria-controls`，可用 Enter 或空格打开，用方向键移动，按 Escape 关闭并把焦点送回按钮，菜单项使用 `menuitemradio` 和 `aria-checked`。',
+    'On a phone the language menu is a row of three buttons in the side menu, under Releases.':
+      '在手机上，语言菜单是侧边菜单里的一行三个按钮，位于「版本」下面。',
+    'Translated: the header, the footer, search, the home page, the tools directory, the categories, the tool pages, the releases list and the version pages, the changelog, about, contact, the guide, the 404 page, the names and descriptions of all 32 tools and the 8 categories, and the inside of every tool: labels, buttons, placeholders, output boxes and the how-to steps.':
+      '已翻译：顶栏、页脚、搜索、首页、工具目录、分类、工具页面、版本列表与版本页面、更新日志、关于、联系、指南、404 页面、全部 32 个工具和 8 个分类的名称与描述，以及每个工具内部：标签、按钮、占位提示、结果框和使用步骤。',
+    'Privacy, Terms and License are translated as well. The MIT licence text itself stays in English, because it is the legal instrument and a translated copy would not be the licence.':
+      '隐私政策、服务条款和许可证也已翻译。MIT 许可证正文本身保持英文，因为它是法律文本，翻译副本并不构成许可证。',
+    'Search understands the translated names, so searching منسّق or 格式化 finds the JSON formatter.':
+      '搜索能识别翻译后的名称，搜索「منسّق」或「格式化」都能找到 JSON 格式化工具。',
+    'Release notes are translated too. They live in `src/data/releases.ts`, the same file that generates `CHANGELOG.md`, so a version added there is translated on the site at once; `npm run check:notes` prints any version still missing a translation.':
+      '版本说明同样已翻译。它们存放在 `src/data/releases.ts`，也就是生成 `CHANGELOG.md` 的同一个文件，所以在那里添加的版本会立刻在网站上以三种语言显示；`npm run check:notes` 会列出仍缺翻译的版本。',
+    "The 'this part is English only' notices are gone, because the text they warned about is now translated.":
+      '「此部分仅英文」的提示已删除，因为它所提醒的文字现在已经翻译。',
+    'Technical terms stay in Latin script in every language: JSON, DNS, `/api` and the endpoint paths.':
+      '技术名词在每种语言里都保留拉丁字母：JSON、DNS、`/api` 以及接口路径。',
+    'A release published on GitHub before its notes are added to `src/data/releases.ts` shows the English notes and says the translation is not in yet.':
+      '如果某个版本先在 GitHub 上发布、之后才把说明加进 `src/data/releases.ts`，页面会显示英文说明，并注明翻译尚未到位。',
     'Version pages that load in production': '生产环境中的版本页面可以打开了',
     'Two fixes from the release day: version pages returned a 404 in production, and the English-only notice read backwards on Arabic pages.':
       '发布当天的两个修复：版本页面在生产环境返回 404，以及「仅英文」提示在阿拉伯语页面上方向反了。',
