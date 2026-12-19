@@ -1,0 +1,27 @@
+name: Tool request
+description: Suggest a tool for DevLune
+labels: [enhancement]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What task does it replace?
+      description: Describe the workflow and what you use today.
+    validations:
+      required: true
+  - type: dropdown
+    id: local
+    attributes:
+      label: Can it run entirely in the browser?
+      options:
+        - 'Yes'
+        - 'No, it needs a network request'
+        - 'Not sure'
+    validations:
+      required: true
