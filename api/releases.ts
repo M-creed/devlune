@@ -51,7 +51,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       signal: AbortSignal.timeout(7000),
       headers: {
         accept: 'application/vnd.github+json',
-        'user-agent': 'DevLuneBot/0.1 (+https://devlune-tool.vercel.app)',
+        'user-agent': 'DevLuneBot/0.1 (+https://devlune.is-a.si)',
         'x-github-api-version': '2022-11-28',
       },
     });
