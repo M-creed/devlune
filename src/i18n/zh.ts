@@ -74,7 +74,7 @@ export const zh: Dictionary = {
     terms: '使用条款',
     license: '许可证',
     feedback: '反馈',
-    builtFor: '为开发者而做，没有追踪器',
+    builtFor: '为开发者而做，没有 Cookie',
   },
 
   counts: {
