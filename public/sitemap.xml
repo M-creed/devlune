@@ -1,259 +1,259 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://devlune-tool.vercel.app/</loc>
+    <loc>https://devlune.is-a.si/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools</loc>
+    <loc>https://devlune.is-a.si/tools</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/categories</loc>
+    <loc>https://devlune.is-a.si/categories</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/guide</loc>
+    <loc>https://devlune.is-a.si/guide</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/changelog</loc>
+    <loc>https://devlune.is-a.si/changelog</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/releases</loc>
+    <loc>https://devlune.is-a.si/releases</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/about</loc>
+    <loc>https://devlune.is-a.si/about</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/privacy</loc>
+    <loc>https://devlune.is-a.si/privacy</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/terms</loc>
+    <loc>https://devlune.is-a.si/terms</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/license</loc>
+    <loc>https://devlune.is-a.si/license</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/contact</loc>
+    <loc>https://devlune.is-a.si/contact</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/json-formatter</loc>
+    <loc>https://devlune.is-a.si/tools/json-formatter</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/json-validator</loc>
+    <loc>https://devlune.is-a.si/tools/json-validator</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/json-minifier</loc>
+    <loc>https://devlune.is-a.si/tools/json-minifier</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/json-viewer</loc>
+    <loc>https://devlune.is-a.si/tools/json-viewer</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/base64-encoder</loc>
+    <loc>https://devlune.is-a.si/tools/base64-encoder</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/url-encoder</loc>
+    <loc>https://devlune.is-a.si/tools/url-encoder</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/html-entity-encoder</loc>
+    <loc>https://devlune.is-a.si/tools/html-entity-encoder</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/unicode-converter</loc>
+    <loc>https://devlune.is-a.si/tools/unicode-converter</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/uuid-generator</loc>
+    <loc>https://devlune.is-a.si/tools/uuid-generator</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/password-generator</loc>
+    <loc>https://devlune.is-a.si/tools/password-generator</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/lorem-ipsum-generator</loc>
+    <loc>https://devlune.is-a.si/tools/lorem-ipsum-generator</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/timestamp-converter</loc>
+    <loc>https://devlune.is-a.si/tools/timestamp-converter</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/color-converter</loc>
+    <loc>https://devlune.is-a.si/tools/color-converter</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/hash-generator</loc>
+    <loc>https://devlune.is-a.si/tools/hash-generator</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/regex-tester</loc>
+    <loc>https://devlune.is-a.si/tools/regex-tester</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/sql-formatter</loc>
+    <loc>https://devlune.is-a.si/tools/sql-formatter</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/mongodb-objectid-decoder</loc>
+    <loc>https://devlune.is-a.si/tools/mongodb-objectid-decoder</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/sql-explainer</loc>
+    <loc>https://devlune.is-a.si/tools/sql-explainer</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/cron-generator</loc>
+    <loc>https://devlune.is-a.si/tools/cron-generator</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/file-permissions-calculator</loc>
+    <loc>https://devlune.is-a.si/tools/file-permissions-calculator</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/nginx-config-helper</loc>
+    <loc>https://devlune.is-a.si/tools/nginx-config-helper</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/linux-command-reference</loc>
+    <loc>https://devlune.is-a.si/tools/linux-command-reference</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/jwt-decoder</loc>
+    <loc>https://devlune.is-a.si/tools/jwt-decoder</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/password-strength-checker</loc>
+    <loc>https://devlune.is-a.si/tools/password-strength-checker</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/security-headers-reference</loc>
+    <loc>https://devlune.is-a.si/tools/security-headers-reference</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/hash-identifier</loc>
+    <loc>https://devlune.is-a.si/tools/hash-identifier</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/url-parser</loc>
+    <loc>https://devlune.is-a.si/tools/url-parser</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/dns-lookup</loc>
+    <loc>https://devlune.is-a.si/tools/dns-lookup</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/ip-lookup</loc>
+    <loc>https://devlune.is-a.si/tools/ip-lookup</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/http-headers-checker</loc>
+    <loc>https://devlune.is-a.si/tools/http-headers-checker</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/ssl-certificate-checker</loc>
+    <loc>https://devlune.is-a.si/tools/ssl-certificate-checker</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://devlune-tool.vercel.app/tools/my-public-ip</loc>
+    <loc>https://devlune.is-a.si/tools/my-public-ip</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
