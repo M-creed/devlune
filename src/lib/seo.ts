@@ -37,8 +37,18 @@ export function useSeo({ title, description, path, type = 'website', noindex }: 
     setMeta('meta[property="og:type"]', 'property', 'og:type', type);
     setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', site.name);
     setMeta('meta[property="og:image"]', 'property', 'og:image', image);
-    setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(site.ogImageWidth));
-    setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(site.ogImageHeight));
+    setMeta(
+      'meta[property="og:image:width"]',
+      'property',
+      'og:image:width',
+      String(site.ogImageWidth),
+    );
+    setMeta(
+      'meta[property="og:image:height"]',
+      'property',
+      'og:image:height',
+      String(site.ogImageHeight),
+    );
     setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', site.ogImageAlt);
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image);

@@ -73,8 +73,8 @@ The dev server prints the local URL, usually http://localhost:5173.
 
 ## Environment
 
-| Variable        | Purpose                                                           | Default                      |
-| --------------- | ----------------------------------------------------------------- | ---------------------------- |
+| Variable        | Purpose                                                           | Default                   |
+| --------------- | ----------------------------------------------------------------- | ------------------------- |
 | `VITE_SITE_URL` | Public origin used for canonical URLs, Open Graph and the sitemap | `https://devlune.is-a.si` |
 
 No secret is needed to run or build the site. Never commit `.env` files; `.env.example` documents
