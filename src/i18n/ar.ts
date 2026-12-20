@@ -100,7 +100,7 @@ export const ar: Dictionary = {
     mitLicensed: 'برخصة MIT',
     stripNoAccounts: 'بلا حسابات',
     stripNoStored: 'بلا تخزين لاستعلاماتك',
-    stripNoTrackers: 'بلا متتبّعات',
+    stripNoTrackers: 'بلا كوكيز',
     stripFavourites: 'المفضلة والأدوات الأخيرة تبقى في متصفحك',
     popularTitle: 'الأدوات الأكثر استخدامًا',
     popularSub: 'التي يعود إليها المطوّرون أكثر من غيرها.',
