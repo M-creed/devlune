@@ -16,12 +16,12 @@ export function PrivacyPage() {
     <div className="container-page py-10 sm:py-14">
       <div className="prose-page mx-auto max-w-3xl" dir="ltr">
         <h1 className="h-page">{tr('Privacy policy')}</h1>
-        <p className="mt-2 text-sm text-muted">{tr('Last updated: 19 December 2026')}</p>
+        <p className="mt-2 text-sm text-muted">{tr('Last updated: 20 December 2026')}</p>
 
         <h2>{tr('The short version')}</h2>
         <p>
           {tr(
-            'DevLune has no accounts and no analytics. Most tools process everything in your browser and never send it anywhere. The five network tools are the exception: they send one query to our own endpoint, which answers it and keeps no copy. The only information the site keeps is stored locally in your own browser: your theme choice, your favourites and a short list of recently opened tools.',
+            'DevLune has no accounts, and it does not follow you around the web. It counts page views with Vercel Web Analytics, a cookieless counter that records totals rather than people. Most tools process everything in your browser and never send it anywhere. The five network tools are the exception: they send one query to our own endpoint, which answers it and keeps no copy. The only information the site keeps in your own browser is your theme choice, your favourites and a short list of recently opened tools.',
           )}
         </p>
 
@@ -54,9 +54,9 @@ export function PrivacyPage() {
             )}
           </li>
           <li>
-            <strong>{tr('No tracking.')}</strong>{' '}
+            <strong>{tr('Page views.')}</strong>{' '}
             {tr(
-              'There are no analytics scripts, advertising scripts, third-party fonts, tracking pixels or social embeds on this site.',
+              'The site counts page views with Vercel Web Analytics. A visit records the page address, the site you arrived from, your approximate location (country and city), your browser, operating system and device type, and the time. Vercel tells visits apart with a temporary hash of the request instead of a cookie, and discards it within 24 hours. The numbers are aggregate: they are not tied to an account, to your IP address or to anything you type into a tool, with one exception. The text you type in the tools directory search box is part of the page address, so it is recorded with that view. There are no advertising scripts, third-party fonts, tracking pixels or social embeds on this site.',
             )}
           </li>
         </ul>
@@ -64,7 +64,7 @@ export function PrivacyPage() {
         <h2>{tr('External requests')}</h2>
         <p>
           {tr(
-            'Local tools contact nothing. The application loads its own JavaScript, CSS and icon files from this domain only.',
+            'Local tools contact nothing. The application loads its own JavaScript, CSS and icon files from this domain only, including the page-view script.',
           )}
         </p>
         <p>
@@ -109,7 +109,7 @@ export function PrivacyPage() {
         <h2>{tr('Your control over local data')}</h2>
         <p>
           {tr(
-            'You can clear everything DevLune stores in two ways: use the "Clear local preferences" button on the tools directory, or clear site data for this domain in your browser settings. Both remove your theme choice, favourites and recent tools immediately. Nothing is kept on a server, so there is nothing else to delete.',
+            'You can clear everything DevLune stores in two ways: use the "Clear local preferences" button on the tools directory, or clear site data for this domain in your browser settings. Both remove your theme choice, favourites and recent tools immediately. The page-view totals are the only thing kept on a server, and they are not linked to you, so there is nothing else to delete.',
           )}
         </p>
 
