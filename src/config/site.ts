@@ -21,6 +21,11 @@ export const site = {
   githubIssues: 'https://github.com/M-creed/devlune/issues',
   releases: 'https://github.com/M-creed/devlune/releases',
   author: 'DevLune contributors',
+  /** Social share image (Open Graph / Twitter). Served from public/. */
+  ogImage: '/og-image.png',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'DevLune - free developer toolkit',
   license: 'MIT',
   version: '0.3.0',
 } as const;
