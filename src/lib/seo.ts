@@ -27,6 +27,7 @@ export function useSeo({ title, description, path, type = 'website', noindex }: 
   useEffect(() => {
     const fullTitle = title === site.name ? title : `${title} - ${site.name}`;
     const url = absoluteUrl(path);
+    const image = absoluteUrl(site.ogImage);
     document.title = fullTitle;
 
     setMeta('meta[name="description"]', 'name', 'description', description);
@@ -35,7 +36,13 @@ export function useSeo({ title, description, path, type = 'website', noindex }: 
     setMeta('meta[property="og:url"]', 'property', 'og:url', url);
     setMeta('meta[property="og:type"]', 'property', 'og:type', type);
     setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', site.name);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', image);
+    setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(site.ogImageWidth));
+    setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(site.ogImageHeight));
+    setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', site.ogImageAlt);
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image);
+    setMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', site.ogImageAlt);
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
