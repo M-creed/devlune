@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { Header } from './Header';
 import { WindowChrome } from './WindowChrome';
 import { Footer } from './Footer';
@@ -20,6 +21,11 @@ function ScrollToTop() {
   return null;
 }
 
+function RouteAnalytics() {
+  const { pathname, search } = useLocation();
+  return <Analytics route={pathname} path={`${pathname}${search}`} />;
+}
+
 export function RootLayout() {
   const { t } = useI18n();
   return (
@@ -31,6 +37,7 @@ export function RootLayout() {
         {t.a11y.skipToContent}
       </a>
       <ScrollToTop />
+      <RouteAnalytics />
       <WindowChrome />
       <Header />
       <main id="main" className="flex-1">
