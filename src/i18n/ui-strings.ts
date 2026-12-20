@@ -723,10 +723,10 @@ export const toolStrings = {
 export const legalStrings = {
   ar: {
     'Privacy policy': 'سياسة الخصوصية',
-    'Last updated: 19 December 2026': 'آخر تحديث: 19 ديسمبر 2026',
+    'Last updated: 20 December 2026': 'آخر تحديث: 20 ديسمبر 2026',
     'The short version': 'باختصار',
-    'DevLune has no accounts and no analytics. Most tools process everything in your browser and never send it anywhere. The five network tools are the exception: they send one query to our own endpoint, which answers it and keeps no copy. The only information the site keeps is stored locally in your own browser: your theme choice, your favourites and a short list of recently opened tools.':
-      'DevLune بلا حسابات وبلا تحليلات. معظم الأدوات تعالج كل شيء في متصفحك ولا ترسله إلى أي مكان. أدوات الشبكة الخمس هي الاستثناء: ترسل استعلامًا واحدًا إلى نقطتنا، وهي تجيب عنه ولا تحتفظ بنسخة. المعلومات الوحيدة التي يحفظها الموقع مخزّنة محليًا في متصفحك: اختيار المظهر، والمفضلة، وقائمة قصيرة بالأدوات المفتوحة حديثًا.',
+    'DevLune has no accounts, and it does not follow you around the web. It counts page views with Vercel Web Analytics, a cookieless counter that records totals rather than people. Most tools process everything in your browser and never send it anywhere. The five network tools are the exception: they send one query to our own endpoint, which answers it and keeps no copy. The only information the site keeps in your own browser is your theme choice, your favourites and a short list of recently opened tools.':
+      'DevLune بلا حسابات، ولا يتتبّعك في تنقّلك على الويب. يعدّ زيارات الصفحات بـVercel Web Analytics، وهو عدّاد بلا كوكيز يسجّل إجماليات لا أشخاصًا. معظم الأدوات تعالج كل شيء في متصفحك ولا ترسله إلى أي مكان. أدوات الشبكة الخمس هي الاستثناء: ترسل استعلامًا واحدًا إلى نقطتنا، وهي تجيب عنه ولا تحتفظ بنسخة. المعلومات الوحيدة التي يحفظها الموقع في متصفحك هي اختيار المظهر، والمفضلة، وقائمة قصيرة بالأدوات المفتوحة حديثًا.',
     'What we process': 'ما نعالجه',
     'Tool input, local tools.': 'مدخلات الأدوات المحلية.',
     "Text you paste into a local tool is handled in your browser by that tool's code. It is not transmitted to DevLune and it is not stored.":
@@ -743,12 +743,12 @@ export const legalStrings = {
     '(the tools you starred) and': '(الأدوات التي أضفتها للمفضلة) و',
     '(up to eight recently opened tools). These are not cookies and they are not sent anywhere.':
       '(حتى ثماني أدوات مفتوحة حديثًا). هذه ليست كوكيز ولا تُرسل إلى أي مكان.',
-    'No tracking.': 'لا تتبّع.',
-    'There are no analytics scripts, advertising scripts, third-party fonts, tracking pixels or social embeds on this site.':
-      'لا توجد في هذا الموقع سكربتات تحليلات أو إعلانات، ولا خطوط من طرف ثالث، ولا بكسلات تتبّع، ولا تضمينات شبكات اجتماعية.',
+    'Page views.': 'زيارات الصفحات.',
+    'The site counts page views with Vercel Web Analytics. A visit records the page address, the site you arrived from, your approximate location (country and city), your browser, operating system and device type, and the time. Vercel tells visits apart with a temporary hash of the request instead of a cookie, and discards it within 24 hours. The numbers are aggregate: they are not tied to an account, to your IP address or to anything you type into a tool, with one exception. The text you type in the tools directory search box is part of the page address, so it is recorded with that view. There are no advertising scripts, third-party fonts, tracking pixels or social embeds on this site.':
+      'يعدّ الموقع زيارات الصفحات بـVercel Web Analytics. تسجّل الزيارة عنوان الصفحة، والموقع الذي وصلت منه، وموقعك التقريبي (البلد والمدينة)، ومتصفحك ونظام تشغيلك ونوع جهازك، والوقت. يميّز Vercel بين الزيارات ببصمة مؤقتة مشتقّة من الطلب بدلًا من كوكي، ويتخلّص منها خلال 24 ساعة. الأرقام إجمالية: لا ترتبط بحساب ولا بعنوان IP ولا بما تكتبه في أي أداة، باستثناء واحد: النص الذي تكتبه في مربع البحث في دليل الأدوات جزء من عنوان الصفحة، فيُسجَّل مع الزيارة. لا توجد في هذا الموقع سكربتات إعلانات، ولا خطوط من طرف ثالث، ولا بكسلات تتبّع، ولا تضمينات شبكات اجتماعية.',
     'External requests': 'الطلبات الخارجية',
-    'Local tools contact nothing. The application loads its own JavaScript, CSS and icon files from this domain only.':
-      'الأدوات المحلية لا تتصل بأي جهة. التطبيق يحمّل ملفات JavaScript وCSS والأيقونات الخاصة به من هذا النطاق فقط.',
+    'Local tools contact nothing. The application loads its own JavaScript, CSS and icon files from this domain only, including the page-view script.':
+      'الأدوات المحلية لا تتصل بأي جهة. التطبيق يحمّل ملفات JavaScript وCSS والأيقونات الخاصة به من هذا النطاق فقط، بما في ذلك سكربت عدّ الزيارات.',
     'The five server-assisted tools make their requests from our endpoint, not from your browser:':
       'أدوات الشبكة الخمس تنفّذ طلباتها من نقطتنا، لا من متصفحك:',
     'asks Google Public DNS over HTTPS, with Cloudflare as a fallback. The domain and record type are sent.':
@@ -765,8 +765,8 @@ export const legalStrings = {
     "The site is served by Vercel. Like any web host, Vercel processes standard request information such as your IP address, the page requested, the time and your browser's user agent, and may keep short-lived logs for security and abuse prevention. DevLune adds no logging of its own, and the endpoints store nothing they are asked. One honest caveat: those platform logs can include the request URL, and for the five server-assisted tools the query is part of that URL. That is the same kind of record any web request produces, and it is why the input for those tools is limited to a domain, address, URL or host name rather than arbitrary text.":
       'الموقع يُقدَّم عبر Vercel. وكأي مستضيف ويب، تعالج Vercel معلومات الطلب القياسية مثل عنوان IP والصفحة المطلوبة والوقت ومعرّف المتصفح، وقد تحتفظ بسجلات قصيرة الأجل لأغراض الأمان ومنع الإساءة. لا يضيف DevLune أي تسجيل من عنده، والنقاط لا تحفظ شيئًا مما يُطلب منها. وهنا ملاحظة صريحة: تلك السجلات قد تتضمن رابط الطلب، وفي أدوات الشبكة الخمس يكون الاستعلام جزءًا من ذلك الرابط. هذا نفس نوع السجل الذي ينتجه أي طلب ويب، ولهذا يقتصر إدخال تلك الأدوات على نطاق أو عنوان أو رابط أو اسم مضيف، لا على نص حر.',
     'Your control over local data': 'تحكّمك في البيانات المحلية',
-    'You can clear everything DevLune stores in two ways: use the "Clear local preferences" button on the tools directory, or clear site data for this domain in your browser settings. Both remove your theme choice, favourites and recent tools immediately. Nothing is kept on a server, so there is nothing else to delete.':
-      'يمكنك مسح كل ما يحفظه DevLune بطريقتين: زر «مسح التفضيلات المحلية» في دليل الأدوات، أو مسح بيانات الموقع لهذا النطاق من إعدادات متصفحك. كلاهما يزيل المظهر والمفضلة والأدوات الأخيرة فورًا. لا شيء محفوظ على أي سيرفر، فلا يوجد شيء آخر لتحذفه.',
+    'You can clear everything DevLune stores in two ways: use the "Clear local preferences" button on the tools directory, or clear site data for this domain in your browser settings. Both remove your theme choice, favourites and recent tools immediately. The page-view totals are the only thing kept on a server, and they are not linked to you, so there is nothing else to delete.':
+      'يمكنك مسح كل ما يحفظه DevLune بطريقتين: زر «مسح التفضيلات المحلية» في دليل الأدوات، أو مسح بيانات الموقع لهذا النطاق من إعدادات المتصفح. كلاهما يزيل اختيار المظهر والمفضلة والأدوات الحديثة فورًا. إجماليات زيارات الصفحات هي الشيء الوحيد المحفوظ على سيرفر، وهي غير مرتبطة بك، لذا لا يوجد شيء آخر لحذفه.',
     Children: 'الأطفال',
     'DevLune is a developer tool intended for a general professional audience and is not directed at children under 13.':
       'DevLune أداة للمطوّرين موجّهة لجمهور مهني عام، وليست موجّهة للأطفال تحت 13 عامًا.',
@@ -841,10 +841,10 @@ export const legalStrings = {
   } as Record<string, string>,
   zh: {
     'Privacy policy': '隐私政策',
-    'Last updated: 19 December 2026': '最后更新：2026 年 12 月 19 日',
+    'Last updated: 20 December 2026': '最后更新：2026 年 12 月 20 日',
     'The short version': '简述',
-    'DevLune has no accounts and no analytics. Most tools process everything in your browser and never send it anywhere. The five network tools are the exception: they send one query to our own endpoint, which answers it and keeps no copy. The only information the site keeps is stored locally in your own browser: your theme choice, your favourites and a short list of recently opened tools.':
-      'DevLune 没有账号系统，也不做统计分析。大多数工具完全在你的浏览器里处理，不会把内容发送到任何地方。五个网络工具是例外：它们向我们的接口发送一次查询，接口回答后不保留副本。网站唯一保存的信息就在你自己的浏览器里：主题选择、收藏，以及一小段最近打开的工具。',
+    'DevLune has no accounts, and it does not follow you around the web. It counts page views with Vercel Web Analytics, a cookieless counter that records totals rather than people. Most tools process everything in your browser and never send it anywhere. The five network tools are the exception: they send one query to our own endpoint, which answers it and keeps no copy. The only information the site keeps in your own browser is your theme choice, your favourites and a short list of recently opened tools.':
+      'DevLune 没有账号系统，也不会在网络上一路跟踪你。它用 Vercel Web Analytics 统计页面浏览量，这是一个不使用 Cookie 的计数器，记录的是总数而不是某个人。大多数工具完全在你的浏览器里处理，不会把内容发送到任何地方。五个网络工具是例外：它们向我们的接口发送一次查询，接口回答后不保留副本。网站保存在你自己浏览器里的信息只有主题选择、收藏，以及一小段最近打开的工具。',
     'What we process': '我们处理哪些内容',
     'Tool input, local tools.': '工具输入，本地工具。',
     "Text you paste into a local tool is handled in your browser by that tool's code. It is not transmitted to DevLune and it is not stored.":
@@ -861,12 +861,12 @@ export const legalStrings = {
     '(the tools you starred) and': '（你收藏的工具）以及',
     '(up to eight recently opened tools). These are not cookies and they are not sent anywhere.':
       '（最多八个最近打开的工具）。它们不是 Cookie，也不会被发送到任何地方。',
-    'No tracking.': '不做追踪。',
-    'There are no analytics scripts, advertising scripts, third-party fonts, tracking pixels or social embeds on this site.':
-      '本站没有统计分析脚本、广告脚本、第三方字体、追踪像素或社交嵌入。',
+    'Page views.': '页面浏览量。',
+    'The site counts page views with Vercel Web Analytics. A visit records the page address, the site you arrived from, your approximate location (country and city), your browser, operating system and device type, and the time. Vercel tells visits apart with a temporary hash of the request instead of a cookie, and discards it within 24 hours. The numbers are aggregate: they are not tied to an account, to your IP address or to anything you type into a tool, with one exception. The text you type in the tools directory search box is part of the page address, so it is recorded with that view. There are no advertising scripts, third-party fonts, tracking pixels or social embeds on this site.':
+      '网站用 Vercel Web Analytics 统计页面浏览量。每次访问会记录页面地址、你从哪个站点进来、大致位置（国家和城市）、浏览器、操作系统、设备类型和时间。Vercel 用一个临时的请求哈希而不是 Cookie 来区分访问，并在 24 小时内丢弃该哈希。这些数字是汇总值：不与账号、你的 IP 地址或你在工具里输入的内容关联，只有一个例外：你在工具目录搜索框里输入的文字是页面地址的一部分，会随这次浏览被记录。本站没有广告脚本、第三方字体、追踪像素或社交嵌入。',
     'External requests': '外部请求',
-    'Local tools contact nothing. The application loads its own JavaScript, CSS and icon files from this domain only.':
-      '本地工具不与任何外部服务通信。应用只从本域名加载自己的 JavaScript、CSS 和图标文件。',
+    'Local tools contact nothing. The application loads its own JavaScript, CSS and icon files from this domain only, including the page-view script.':
+      '本地工具不与任何外部服务通信。应用只从本域名加载自己的 JavaScript、CSS 和图标文件，包括统计页面浏览的脚本。',
     'The five server-assisted tools make their requests from our endpoint, not from your browser:':
       '五个服务器辅助工具由我们的接口发起请求，而不是你的浏览器：',
     'asks Google Public DNS over HTTPS, with Cloudflare as a fallback. The domain and record type are sent.':
@@ -883,8 +883,8 @@ export const legalStrings = {
     "The site is served by Vercel. Like any web host, Vercel processes standard request information such as your IP address, the page requested, the time and your browser's user agent, and may keep short-lived logs for security and abuse prevention. DevLune adds no logging of its own, and the endpoints store nothing they are asked. One honest caveat: those platform logs can include the request URL, and for the five server-assisted tools the query is part of that URL. That is the same kind of record any web request produces, and it is why the input for those tools is limited to a domain, address, URL or host name rather than arbitrary text.":
       '本站由 Vercel 提供。与任何网站托管商一样，Vercel 会处理标准的请求信息，例如你的 IP 地址、请求的页面、时间和浏览器标识，并可能保留短期日志用于安全和防滥用。DevLune 自己不做任何记录，接口也不保存被请求的内容。这里如实说明一点：这些平台日志可能包含请求的 URL，而五个服务器辅助工具的查询就是 URL 的一部分。这是任何网页请求都会产生的同类记录，也正是这些工具只接受域名、地址、URL 或主机名、而不接受任意文本的原因。',
     'Your control over local data': '你对本地数据的控制',
-    'You can clear everything DevLune stores in two ways: use the "Clear local preferences" button on the tools directory, or clear site data for this domain in your browser settings. Both remove your theme choice, favourites and recent tools immediately. Nothing is kept on a server, so there is nothing else to delete.':
-      '清除 DevLune 保存的所有内容有两种方式：使用工具目录里的「清除本地偏好」按钮，或者在浏览器设置里清除本域名的站点数据。两种方式都会立即删除主题选择、收藏和最近使用。服务器上不保存任何内容，所以没有别的需要删除。',
+    'You can clear everything DevLune stores in two ways: use the "Clear local preferences" button on the tools directory, or clear site data for this domain in your browser settings. Both remove your theme choice, favourites and recent tools immediately. The page-view totals are the only thing kept on a server, and they are not linked to you, so there is nothing else to delete.':
+      '清除 DevLune 保存的所有内容有两种方式：使用工具目录里的「清除本地偏好」按钮，或者在浏览器设置里清除本域名的站点数据。两种方式都会立即删除主题选择、收藏和最近使用。页面浏览的汇总数字是唯一保存在服务器上的东西，而且它们与你无关，所以没有别的需要删除。',
     Children: '儿童',
     'DevLune is a developer tool intended for a general professional audience and is not directed at children under 13.':
       'DevLune 是面向一般专业人群的开发者工具，并非面向 13 岁以下儿童。',
