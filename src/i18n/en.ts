@@ -74,7 +74,7 @@ export const en = {
     terms: 'Terms of use',
     license: 'License',
     feedback: 'Feedback',
-    builtFor: 'built for developers, no trackers',
+    builtFor: 'built for developers, no cookies',
   },
 
   counts: {
