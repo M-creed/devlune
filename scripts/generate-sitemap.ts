@@ -7,7 +7,7 @@ import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { availableTools } from '../src/data/tool-meta';
 
-const baseUrl = (process.env.VITE_SITE_URL ?? 'https://devlune-tool.vercel.app').replace(
+const baseUrl = (process.env.VITE_SITE_URL ?? 'https://devlune.is-a.si').replace(
   /\/+$/,
   '',
 );
