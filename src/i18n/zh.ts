@@ -101,7 +101,7 @@ export const zh: Dictionary = {
     mitLicensed: 'MIT 许可',
     stripNoAccounts: '无需账号',
     stripNoStored: '不保存查询',
-    stripNoTrackers: '没有追踪器',
+    stripNoTrackers: '没有 Cookie',
     stripFavourites: '收藏和最近使用都留在你的浏览器里',
     popularTitle: '热门工具',
     popularSub: '开发者最常使用的几个。',
