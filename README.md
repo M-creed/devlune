@@ -13,7 +13,7 @@ entirely in your browser. No account, no uploads, no tracking, no ads.
 
 ## Live site
 
-https://devlune.vercel.app
+https://devlune.is-a.si
 
 The site URL lives in one place: the `VITE_SITE_URL` environment variable. Canonical links, Open
 Graph tags, `robots.txt` and `sitemap.xml` are all generated from it, so moving to a custom domain
@@ -75,7 +75,7 @@ The dev server prints the local URL, usually http://localhost:5173.
 
 | Variable        | Purpose                                                           | Default                      |
 | --------------- | ----------------------------------------------------------------- | ---------------------------- |
-| `VITE_SITE_URL` | Public origin used for canonical URLs, Open Graph and the sitemap | `https://devlune.vercel.app` |
+| `VITE_SITE_URL` | Public origin used for canonical URLs, Open Graph and the sitemap | `https://devlune.is-a.si` |
 
 No secret is needed to run or build the site. Never commit `.env` files; `.env.example` documents
 the variables instead.
