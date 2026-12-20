@@ -6,7 +6,7 @@
  * links, Open Graph tags, the sitemap and robots.txt all derive from it.
  */
 const rawUrl =
-  (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://devlune-tool.vercel.app';
+  (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://devlune.is-a.si';
 
 export const site = {
   name: 'DevLune',
