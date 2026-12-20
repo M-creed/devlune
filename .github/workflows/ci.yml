@@ -20,4 +20,4 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          VITE_SITE_URL: https://devlune-tool.vercel.app
+          VITE_SITE_URL: https://devlune.is-a.si
