@@ -74,7 +74,7 @@ export const ar: Dictionary = {
     terms: 'شروط الاستخدام',
     license: 'الترخيص',
     feedback: 'الملاحظات',
-    builtFor: 'مبني للمطوّرين، بلا متتبّعات',
+    builtFor: 'مبني للمطوّرين، بلا كوكيز',
   },
 
   counts: {
