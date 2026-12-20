@@ -101,7 +101,7 @@ export const en = {
     mitLicensed: 'MIT licensed',
     stripNoAccounts: 'no accounts',
     stripNoStored: 'no stored queries',
-    stripNoTrackers: 'no trackers',
+    stripNoTrackers: 'no cookies',
     stripFavourites: 'favourites & recents stay in your browser',
     popularTitle: 'Popular tools',
     popularSub: 'The ones developers reach for most often.',
