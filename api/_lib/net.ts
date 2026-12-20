@@ -210,7 +210,7 @@ export interface SafeResponse {
 }
 
 const REDIRECT_STATUS = new Set([301, 302, 303, 307, 308]);
-const USER_AGENT = 'DevLuneBot/0.1 (+https://devlune-tool.vercel.app)';
+const USER_AGENT = 'DevLuneBot/0.1 (+https://devlune.is-a.si)';
 
 function singleRequest(
   target: ParsedTarget,
